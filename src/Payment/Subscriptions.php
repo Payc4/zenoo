@@ -16,6 +16,13 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  * The paywall is on only when Stripe is ready (key and webhook secret) and a price is set
  * (SUBSCRIPTION_PRICE_ID, a Stripe Price, or SUBSCRIPTION_PRICE_EUR for an inline monthly price),
  * so a half-configured site never locks people out with no way to pay. PAYWALL=off switches it off.
+ *
+ * VAT: SUBSCRIPTION_PRICE_EUR is what the customer pays, VAT included (tax_behavior "inclusive"):
+ * Stripe never adds tax on top. To show the VAT on Stripe's receipts and invoices, either
+ * - SUBSCRIPTION_TAX_RATE_ID: a Stripe Tax Rate (e.g. "PVM 21 %", inclusive), or
+ * - STRIPE_AUTOMATIC_TAX=1: Stripe Tax works out the VAT by the customer's country (Stripe Tax must
+ *   be set up in the Stripe account first).
+ * With SUBSCRIPTION_PRICE_ID, the Stripe Price itself must be set to "inclusive".
  */
 final class Subscriptions
 {
@@ -30,6 +37,8 @@ final class Subscriptions
         #[Autowire('%env(default::SUBSCRIPTION_PRICE_EUR)%')] private readonly ?string $priceEur,
         #[Autowire('%env(default::PAYWALL)%')] private readonly ?string $paywall,
         #[Autowire('%env(default::TRIAL_BADGE_UNTIL)%')] private readonly ?string $badgeUntil,
+        #[Autowire('%env(default::SUBSCRIPTION_TAX_RATE_ID)%')] private readonly ?string $taxRateId = null,
+        #[Autowire('%env(default::STRIPE_AUTOMATIC_TAX)%')] private readonly ?string $automaticTax = null,
     ) {
     }
 
@@ -80,6 +89,7 @@ final class Subscriptions
                 'unit_amount' => (int) round(($this->monthlyPrice() ?? 0) * 100),
                 'recurring' => ['interval' => 'month'],
                 'product_data' => ['name' => 'ZENOO app'],
+                'tax_behavior' => 'inclusive', // €9.99 is the final price, VAT included
             ]];
         $metadata = array_filter(['user_id' => $user?->getId(), 'quiz' => $submissionToken, 'locale' => $locale], fn ($v) => $v !== null && $v !== '');
         $params = [
@@ -93,6 +103,15 @@ final class Subscriptions
             'success_url' => $this->urls->generate('app_trial_done', [], UrlGeneratorInterface::ABSOLUTE_URL) . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => $cancelUrl,
         ];
+        $taxRate = trim((string) $this->taxRateId);
+        if ($taxRate !== '') {
+            $params['subscription_data']['default_tax_rates'] = [$taxRate];
+        } elseif (\in_array(strtolower(trim((string) $this->automaticTax)), ['1', 'true', 'on', 'yes'], true)) {
+            $params['automatic_tax'] = ['enabled' => 'true'];
+            if ($user?->getStripeCustomerId()) {
+                $params['customer_update'] = ['address' => 'auto']; // Stripe Tax needs the address
+            }
+        }
         if ($user?->getStripeCustomerId()) {
             $params['customer'] = $user->getStripeCustomerId();
         } elseif ($user || $email) {

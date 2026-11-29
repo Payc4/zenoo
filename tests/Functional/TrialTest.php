@@ -19,6 +19,7 @@ final class TrialTest extends AppTestCase
     protected function tearDown(): void
     {
         unset($_SERVER['SUBSCRIPTION_PRICE_EUR'], $_ENV['SUBSCRIPTION_PRICE_EUR'], $_SERVER['TRIAL_BADGE_UNTIL'], $_ENV['TRIAL_BADGE_UNTIL'], $_SERVER['PAYWALL'], $_ENV['PAYWALL']);
+        unset($_SERVER['SUBSCRIPTION_TAX_RATE_ID'], $_ENV['SUBSCRIPTION_TAX_RATE_ID'], $_SERVER['STRIPE_AUTOMATIC_TAX'], $_ENV['STRIPE_AUTOMATIC_TAX']);
         parent::tearDown();
     }
 
@@ -218,5 +219,37 @@ final class TrialTest extends AppTestCase
         $this->client->request('GET', '/account');
         $this->assertSelectorTextContains('#plan', 'Your plan has ended.');
         $this->assertSelectorExists('#plan a[href="/trial"]');
+    }
+
+    public function testThePriceIncludesVat(): void
+    {
+        $this->member();
+        $start = function (): array {
+            $crawler = $this->client->request('GET', '/trial');
+            $this->client->submit($crawler->selectButton('Start free trial')->form());
+            return $this->lastCheckout();
+        };
+
+        // €9.99 is the final price: Stripe never adds VAT on top.
+        $params = $start();
+        $this->assertSame('999', $params['line_items'][0]['price_data']['unit_amount']);
+        $this->assertSame('inclusive', $params['line_items'][0]['price_data']['tax_behavior']);
+        $this->assertArrayNotHasKey('automatic_tax', $params);
+        $this->assertArrayNotHasKey('default_tax_rates', $params['subscription_data']);
+
+        // A Stripe Tax Rate puts the VAT on the receipts.
+        $_SERVER['SUBSCRIPTION_TAX_RATE_ID'] = $_ENV['SUBSCRIPTION_TAX_RATE_ID'] = 'txr_pvm21';
+        static::ensureKernelShutdown();
+        $this->client = static::createClient();
+        $this->client->loginUser($this->em->getRepository(User::class)->findOneBy([]));
+        $this->assertSame(['txr_pvm21'], $start()['subscription_data']['default_tax_rates']);
+
+        // Or Stripe Tax, by the customer's country.
+        unset($_SERVER['SUBSCRIPTION_TAX_RATE_ID'], $_ENV['SUBSCRIPTION_TAX_RATE_ID']);
+        $_SERVER['STRIPE_AUTOMATIC_TAX'] = $_ENV['STRIPE_AUTOMATIC_TAX'] = '1';
+        static::ensureKernelShutdown();
+        $this->client = static::createClient();
+        $this->client->loginUser($this->em->getRepository(User::class)->findOneBy([]));
+        $this->assertSame('true', $start()['automatic_tax']['enabled'] ?? null);
     }
 }

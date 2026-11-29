@@ -1,5 +1,9 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-11-30'
+  title: 'The plan price includes VAT'
+  items:
+    - '€9.99 a month is the final price, VAT included: Stripe never adds tax on top. Receipts can show the VAT once a tax rate is set in Stripe.'
 - date: '2026-11-27'
   title: 'Owner account for admins, and tips emails that reach the people who asked'
   items:
