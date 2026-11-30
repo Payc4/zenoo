@@ -1,10 +1,11 @@
 # ZENOO
 
-The ZENOO account site: pet parents create an account, log in, manage their details,
-take the Bowl Score quiz and buy a product through Stripe.
+The ZENOO app (app.zenoo.lt): pet parents take the Bowl Score quiz, start a free month and then a
+€9.99 monthly plan through Stripe, and get their dog's dashboard, the AI coach and the Dog Wellness
+Course in English, Lithuanian, Ukrainian and Polish.
 
-Built on the same stack as Accept Your Wealth: **Symfony 7.3 (PHP 8.2+), MySQL 8,
-Stripe Checkout, Amazon SES, EasyAdmin, Docker on Coolify**. The look follows the
+Stack: **Symfony 7.3 (PHP 8.2+), MySQL 8, Stripe Checkout and Billing, Klaviyo for email,
+Claude for the coach, EasyAdmin, Docker on Coolify**. The look follows the
 ZENOO Design System: forest `#445942`, sun `#f7a223`, cream, Inter Tight 800 headlines
 in capitals, Inter body copy, 24px corners and no shadows.
 
@@ -25,7 +26,9 @@ in capitals, Inter body copy, 24px corners and no shadows.
 | **Courses** (`/courses`) | The ZENOO Dog Wellness Course: 30 lessons in each of the four languages, 9 screens each, played one screen at a time. Logged-in pet parents only. Progress, quiz answers and written answers are saved; finished lessons and a day streak show on the course list. See below. |
 | **Course studio** (`/admin/course-studio`) | Admins edit courses and lessons screen by screen with a live phone preview, publish them, and upload Agota's audio or generate it with ElevenLabs. |
 | **Chat** (`/chat`) | A Claude-powered chatbot in its own tab. Logged-in pet parents only, **one chat per person**, **60 messages per day** (admins unlimited). Replies stream in as they're written, the chat is saved, and "Clear chat" empties it. See below. |
-| **Admin** (`/admin`) | Overview, products, purchases (read-only) and pet parents (create, edit, set passwords, grant Admin). |
+| **Free trial and plan** | After the quiz the Bowl Score is free; the rest opens with a free month, then €9.99 a month (VAT included) through Stripe Checkout. The dashboard, coach and lessons are locked without a trial or plan (`PaywallSubscriber`); only the first plan has the free month. Stripe's webhook keeps each account in step, and members manage billing in Stripe's customer portal. Settings: `SUBSCRIPTION_PRICE_EUR`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_AUTOMATIC_TAX` (DEPLOY.md). |
+| **Emails** | With `KLAVIYO_PRIVATE_KEY` set, every site email is a Klaviyo event ("ZENOO Welcome", "ZENOO Password Reset", ...) sent by a "ZENOO ·" flow in Klaviyo; the templates are in `docs/klaviyo/`. `/admin/email-test` sends one of each to the admin. The "tips and offers" choice becomes Klaviyo email-marketing consent. |
+| **Admin** (`/admin`) | Overview, products, purchases (read-only), pet parents, the course studio and What's new. The owner (`ADMIN_EMAIL` in Coolify) is the only one who can make other accounts admins; other admins manage pet parents. |
 
 Security basics: CSRF tokens on every form, hashed passwords (Symfony `auto`), login
 throttling, no account enumeration on the login-link and reset forms, webhook signature

@@ -1,6 +1,6 @@
 # Deploying ZENOO on Coolify
 
-This is the same setup as Accept Your Wealth: one Docker image (nginx, PHP-FPM and the
+One Docker image (nginx, PHP-FPM and the
 email worker, run by supervisord) built from the `Dockerfile`, plus a MySQL 8 database.
 On every start the container waits for the database and runs the migrations, so a deploy
 needs no manual steps.
