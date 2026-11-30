@@ -48,3 +48,6 @@
 !/public/uploads/private/dogs/.gitkeep
 /public/uploads/dogs/
 /public/uploads/private/
+
+# Contentsquare verifier reports
+/.cs-wizard/

@@ -129,7 +129,7 @@
   <section class="card dog-list">
     <details id="knows-h">
       <summary><span>{{ 'What the coach knows'|trans }}</span><span class="muted">{{ '%n% notes'|trans({'%n%': dog.notes|length}) }}</span></summary>
-      <ul class="dash-knows" data-hj-suppress>
+      <ul class="dash-knows" data-hj-suppress data-cs-mask>
         {% if dog.food %}<li><span class="dash-knows__topic">{{ 'Food'|trans }}</span> <span class="dash-knows__text">{{ (dog.food.brand ~ ' ' ~ dog.food.product)|trim }}</span></li>{% endif %}
         {% for i, n in dog.notes|reverse(true) %}
           <li>

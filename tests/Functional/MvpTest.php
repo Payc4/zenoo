@@ -178,6 +178,19 @@ final class MvpTest extends AppTestCase
         $this->assertSame(1234567, (new TrackingExtension(new RequestStack(), null, null, '1234567'))->config()['hotjar']);
         $this->assertNull((new TrackingExtension(new RequestStack(), null, null, '<script>'))->config()['hotjar']);
 
+        // Contentsquare: on by default with the zenoo tag, only a hex tag ID is accepted, "off" switches it off.
+        $this->assertSame('e2debb6f29d78', (new TrackingExtension(new RequestStack(), null, null, null, 'E2DEBB6F29D78'))->config()['contentsquare']);
+        $this->assertNull((new TrackingExtension(new RequestStack(), null, null, null, 'off'))->config()['contentsquare']);
+        $this->assertNull((new TrackingExtension(new RequestStack(), null, null, null, '"><script>'))->config()['contentsquare']);
+        $html = $this->client->request('GET', '/quiz/')->html();
+        $this->assertStringContainsString('"contentsquare":"e2debb6f29d78"', $html);
+        // It's loaded by consent.js only after analytics consent: never straight in the page.
+        $this->assertStringNotContainsString('t.contentsquare.net', $html);
+        $csp = (string) $this->client->getResponse()->headers->get('Content-Security-Policy-Report-Only');
+        $this->assertStringContainsString('https://*.contentsquare.net', $csp);
+        $consent = (string) file_get_contents(static::getContainer()->getParameter('kernel.project_dir') . '/public/consent.js');
+        $this->assertMatchesRegularExpression("/function loadContentsquare\\(\\) \\{\\s*if \\(csLoaded \\|\\| !T\\.contentsquare \\|\\| !allows\\('analytics'\\)\\) return;/", $consent);
+
         // What's new is for admins only: not linked, not in the sitemap, login needed.
         $this->client->request('GET', '/whats-new');
         $this->assertResponseRedirects('/login');

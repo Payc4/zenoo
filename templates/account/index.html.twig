@@ -4,7 +4,7 @@
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 
 {% block body %}
-<div data-hj-suppress>{# personal details: hidden from Hotjar recordings #}
+<div data-hj-suppress data-cs-mask>{# personal details: hidden from Hotjar and Contentsquare recordings #}
 <section class="account-head">
     <div class="wrap">
         {{ include('account/_avatar.html.twig', {user: user}) }}

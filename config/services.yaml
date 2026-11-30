@@ -30,6 +30,8 @@ parameters:
     # QUIZ_SITE_CONFIRM_EMAIL=false: the quiz confirmation link goes only through the Klaviyo flow
     # (KLAVIYO_PRIVATE_KEY); the site's own email is then just the fallback.
     app.quiz.site_confirm_default: true
+    # Contentsquare tag (zenoo.lt project). Loads only with analytics consent (public/consent.js).
+    app.tracking.contentsquare_default: 'e2debb6f29d78'
     # Chatbot (/chat). ANTHROPIC_API_KEY switches it on; the prompt is config/chatbot/system_prompt.md.
     # The coach: Claude Opus 5.5 (always thinks; ClaudeClient leaves room for it). The safety check
     # and the label reader use the fast model (quick, cheap, can be made to answer with one tool).

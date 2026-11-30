@@ -16,6 +16,7 @@ final class TrackingExtension extends AbstractExtension
         #[Autowire('%env(default::TRACKING_GA4_ID)%')] private readonly ?string $ga4,
         #[Autowire('%env(default::TRACKING_META_PIXEL_ID)%')] private readonly ?string $pixel,
         #[Autowire('%env(default::TRACKING_HOTJAR_ID)%')] private readonly ?string $hotjar = null,
+        #[Autowire('%env(default:app.tracking.contentsquare_default:TRACKING_CONTENTSQUARE_ID)%')] private readonly ?string $contentsquare = null,
     ) {
     }
 
@@ -28,7 +29,10 @@ final class TrackingExtension extends AbstractExtension
     {
         // Hotjar (heatmaps, recordings) counts as analytics: it loads only once that is allowed.
         $hotjar = preg_match('/^\d{4,12}$/', (string) $this->hotjar) ? (int) $this->hotjar : null;
-        return ['ga4' => $this->ga4 ?: null, 'pixel' => $this->pixel ?: null, 'hotjar' => $hotjar, 'pixelEvents' => Funnel::PIXEL_EVENTS];
+        // Contentsquare (heatmaps, session replay) is analytics too. Its tag ID is a short hex string;
+        // TRACKING_CONTENTSQUARE_ID=off switches it off.
+        $contentsquare = preg_match('/^[0-9a-f]{8,20}$/', strtolower(trim((string) $this->contentsquare))) ? strtolower(trim((string) $this->contentsquare)) : null;
+        return ['ga4' => $this->ga4 ?: null, 'pixel' => $this->pixel ?: null, 'hotjar' => $hotjar, 'contentsquare' => $contentsquare, 'pixelEvents' => Funnel::PIXEL_EVENTS];
     }
 
     /** @return list<string> */

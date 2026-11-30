@@ -81,7 +81,7 @@
                 </a>
             </div>
         </details>
-        <ul class="chat-side__list" data-hj-suppress>
+        <ul class="chat-side__list" data-hj-suppress data-cs-mask>
             {% for c in sideChats %}
                 {% set on = c.dog.id == dog.id %}
                 <li><a class="chat-side__item{{ on ? ' is-on' }}" href="{{ path('app_chat', {pet: c.dog.id}) }}"{{ on ? ' aria-current="page"' }}>
@@ -133,7 +133,7 @@
         {% endif %}
 
         <div class="chat-scroll" id="chat-scroll">
-            <div class="chat-thread" id="chat-thread" data-hj-suppress>
+            <div class="chat-thread" id="chat-thread" data-hj-suppress data-cs-mask>
                 {% if messages|length == 0 %}
                     <div class="chat-empty" id="chat-empty">
                         <img src="/apple-touch-icon.png" alt="" width="56" height="56">
