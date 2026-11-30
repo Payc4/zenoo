@@ -68,6 +68,29 @@ final class KlaviyoEmailTest extends AppTestCase
         $this->assertSame('ZENOO team', $e['properties']['copy_team']);
     }
 
+    public function testLinksGoToTheMembersOwnAddress(): void
+    {
+        // APP_URL_EN set: English, Ukrainian and Polish members get app.zenoo.com links, Lithuanian
+        // members the main address, so every link opens in the member's language.
+        $_SERVER['APP_URL_EN'] = $_ENV['APP_URL_EN'] = 'https://app.zenoo.com';
+        try {
+            static::ensureKernelShutdown();
+            $this->client = static::createClient();
+            $emails = static::getContainer()->get(EmailService::class);
+            foreach (['en' => 'https://app.zenoo.com', 'pl' => 'https://app.zenoo.com', 'lt' => 'http://localhost'] as $locale => $site) {
+                FakeStripe::$klaviyo = [];
+                $user = $this->createUser("$locale@example.com")->setLocale($locale);
+                $emails->sendWelcomeEmail($user);
+                $p = $this->event()['properties'];
+                $this->assertSame($site, $p['site_url'], $locale);
+                $this->assertSame($site . '/dashboard', $p['dashboard_url'], $locale);
+                $this->assertStringContainsString(preg_replace('#^https?://#', '', $site) . '/login', $p['copy_note'], $locale);
+            }
+        } finally {
+            unset($_SERVER['APP_URL_EN'], $_ENV['APP_URL_EN']);
+        }
+    }
+
     public function testEventTextIsInTheRecipientsLanguage(): void
     {
         $t = static::getContainer()->get(TranslatorInterface::class);

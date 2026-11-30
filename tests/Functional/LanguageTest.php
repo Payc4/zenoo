@@ -57,6 +57,17 @@ final class LanguageTest extends AppTestCase
         $this->assertSelectorExists('html[lang=en]');
     }
 
+    public function testTheComAddressDefaultsToEnglishAndCanSwitch(): void
+    {
+        $this->client->request('GET', '/', [], [], ['HTTP_HOST' => 'app.zenoo.com', 'HTTP_ACCEPT_LANGUAGE' => 'lt-LT,lt']);
+        $this->assertSelectorExists('html[lang=en]');
+        $this->assertCount(4, $this->client->getCrawler()->filter('.lang-switch__menu a'));
+
+        $this->client->request('GET', '/language/lt', [], [], ['HTTP_HOST' => 'app.zenoo.com', 'HTTP_REFERER' => 'https://app.zenoo.com/']);
+        $this->client->request('GET', '/', [], [], ['HTTP_HOST' => 'app.zenoo.com']);
+        $this->assertSelectorExists('html[lang=lt]', 'the flag choice is remembered');
+    }
+
     public function testSelectorRemembersTheChoiceAndGoesBack(): void
     {
         $this->client->request('GET', '/language/lt', [], [], ['HTTP_REFERER' => 'http://localhost/shop?x=1']);

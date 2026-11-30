@@ -64,6 +64,7 @@ class EmailService
         private readonly LocaleExtension $dates,
         private readonly string $mailerDsn = 'null://null',
         private readonly string $delivery = 'auto',
+        private readonly ?SiteUrl $sites = null,
     ) {
     }
 
@@ -284,6 +285,13 @@ class EmailService
     private function send(string $to, string $subject, array $subjectParams, string $template, array $context, string $locale, string $event, array $properties, ?User $user, ?string $firstName = null): void
     {
         $subjectText = $this->translator->trans($subject, $subjectParams, null, $locale);
+        // Links go to the member's own address: app.zenoo.lt in Lithuanian, app.zenoo.com otherwise
+        // (APP_URL_EN, when set), so they open in the right language.
+        $site = $this->sites?->for($locale) ?? rtrim($this->appUrl, '/');
+        if ($this->sites) {
+            $properties = $this->sites->rebase($properties, $locale);
+            $context = $this->sites->rebase($context, $locale);
+        }
 
         if ($this->deliveryFor($locale) === 'klaviyo') {
             $firstName ??= $user?->getFirstName();
@@ -291,7 +299,7 @@ class EmailService
                 'subject' => $subjectText,
                 'first_name' => $firstName,
                 'locale' => $locale,
-                'site_url' => rtrim($this->appUrl, '/'),
+                'site_url' => $site,
             ], ['first_name' => $firstName, 'locale' => $locale]);
             if (!$ok) {
                 throw new \RuntimeException(sprintf('Klaviyo did not accept the "%s" event.', self::EVENTS[$event]));
@@ -305,7 +313,7 @@ class EmailService
             ->subject($subjectText)
             ->htmlTemplate($template)
             ->locale($locale)
-            ->context($context + ['appUrl' => rtrim($this->appUrl, '/')]);
+            ->context($context + ['appUrl' => $site]);
 
         $this->mailer->send($email);
     }

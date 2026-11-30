@@ -20,9 +20,9 @@ use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
  *
  * The language comes from, in order: a "?lang=uk" style link parameter (so a shared link opens in
  * that language; it is then remembered like a flag click), the "zenoo_lang" cookie (set by the flags,
- * LanguageController), then the address and the browser: on a .lt host such as app.zenoo.lt the page
- * is Lithuanian unless the browser prefers Ukrainian or Polish; elsewhere the browser's preferred
- * language, then English.
+ * LanguageController), then the address: a .lt host (app.zenoo.lt) opens in Lithuanian, any other
+ * public address (app.zenoo.com) in English. Only local addresses (localhost, a bare IP) follow the
+ * browser's language. The flags switch to any language on any address.
  * On login: if this browser has a language cookie, that latest choice is saved to the account;
  * otherwise (a new browser) the account's language is used and written to the cookie.
  */
@@ -54,11 +54,15 @@ final class LocaleSubscriber implements EventSubscriberInterface
         if (\in_array($cookie, self::LOCALES, true)) {
             return $cookie;
         }
-        // A Lithuanian address (app.zenoo.lt) opens in Lithuanian, unless the browser asks for
-        // Ukrainian or Polish (getPreferredLanguage gives the first of the list when nothing matches).
-        if (str_ends_with(strtolower($request->getHost()), '.lt')) {
-            return $request->getPreferredLanguage(['lt', 'uk', 'pl']) ?? 'lt';
+        $host = strtolower($request->getHost());
+        // The address decides: app.zenoo.lt is the Lithuanian site, app.zenoo.com the English one.
+        if (str_ends_with($host, '.lt')) {
+            return 'lt';
         }
+        if (str_contains($host, '.') && !filter_var($host, FILTER_VALIDATE_IP)) {
+            return Locale::DEFAULT;
+        }
+        // localhost, a bare IP: the browser's language.
         return $request->getPreferredLanguage(self::LOCALES) ?? Locale::DEFAULT;
     }
 

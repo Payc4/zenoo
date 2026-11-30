@@ -57,11 +57,11 @@ final class UkrainianPolishTest extends AppTestCase
         $this->client->request('GET', '/', [], [], ['HTTP_ACCEPT_LANGUAGE' => 'pl-PL,pl;q=0.9']);
         $this->assertSelectorExists('html[lang=pl]');
 
-        // app.zenoo.lt: Lithuanian, unless the browser asks for Ukrainian or Polish.
-        $this->client->request('GET', '/', [], [], ['HTTP_HOST' => 'app.zenoo.lt', 'HTTP_ACCEPT_LANGUAGE' => 'en-GB,en']);
-        $this->assertSelectorExists('html[lang=lt]');
+        // The address decides, whatever the browser: app.zenoo.lt Lithuanian, app.zenoo.com English.
         $this->client->request('GET', '/', [], [], ['HTTP_HOST' => 'app.zenoo.lt', 'HTTP_ACCEPT_LANGUAGE' => 'pl-PL,pl;q=0.9,en;q=0.5']);
-        $this->assertSelectorExists('html[lang=pl]');
+        $this->assertSelectorExists('html[lang=lt]');
+        $this->client->request('GET', '/', [], [], ['HTTP_HOST' => 'app.zenoo.com', 'HTTP_ACCEPT_LANGUAGE' => 'uk-UA,uk;q=0.9']);
+        $this->assertSelectorExists('html[lang=en]');
     }
 
     /** @dataProvider languages */

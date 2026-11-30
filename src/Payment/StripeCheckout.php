@@ -35,6 +35,7 @@ class StripeCheckout
         private readonly EmailService $emails,
         private readonly LoggerInterface $logger,
         private readonly string $appUrl,
+        private readonly ?\App\Service\SiteUrl $sites = null,
     ) {
     }
 
@@ -43,7 +44,7 @@ class StripeCheckout
     {
         // Same user + product within the same minute → the same session (double clicks).
         $idempotencyKey = sprintf('checkout-%d-%d-%s', $user->getId(), $product->getId(), date('YmdHi'));
-        $session = $this->stripe->createCheckoutSession(self::sessionParams($product, $user, $this->appUrl), $idempotencyKey);
+        $session = $this->stripe->createCheckoutSession(self::sessionParams($product, $user, $this->sites?->for($user->getLocale()) ?? $this->appUrl), $idempotencyKey);
         if (empty($session['url'])) {
             throw new StripeException('Stripe did not return a checkout URL.');
         }
