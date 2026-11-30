@@ -56,12 +56,18 @@ final class DogDataSafetyTest extends AppTestCase
         $this->assertSame(2, $this->em->getRepository(DogProfile::class)->count([]));
     }
 
-    public function testSigningOutClearsTheBrowsersStorage(): void
+    public function testSigningOutIsQuickAndComplete(): void
     {
         $this->createUser();
         $this->loginViaForm('maria@example.com', 'Password123');
         $this->client->request('GET', '/logout');
-        $this->assertSame('"storage"', $this->client->getResponse()->headers->get('Clear-Site-Data'));
+        $this->assertResponseRedirects('/');
+        // No Clear-Site-Data: Chrome can hang for a minute wiping storage while the service worker
+        // is handling the request, so logging out seemed to time out. The quiz drops a signed-out
+        // member's saved answers by itself (public/quiz/app.js, _owner).
+        $this->assertFalse($this->client->getResponse()->headers->has('Clear-Site-Data'));
+        $this->client->request('GET', '/account');
+        $this->assertResponseRedirects('/login');
     }
 
     public function testThePlanNeverWorksAgainstBodyShape(): void
