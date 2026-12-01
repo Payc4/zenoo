@@ -9,6 +9,7 @@ use App\Payment\StripeException;
 use App\Repository\ProductRepository;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,12 +27,18 @@ class ShopController extends AbstractController
         private readonly ProductRepository $products,
         private readonly StripeClient $stripe,
         private readonly LoggerInterface $logger,
+        // Off unless SHOP_VISIBLE=1: the shop and product pages send visitors to the home page.
+        // Checkout's return page and the lesson unlock (sold on /courses) keep working.
+        #[Autowire('%env(bool:default::SHOP_VISIBLE)%')] private readonly bool $visible = false,
     ) {
     }
 
     #[Route('', name: 'app_shop', methods: ['GET'])]
     public function index(): Response
     {
+        if (!$this->visible) {
+            return $this->redirectToRoute('app_homepage');
+        }
         // Nothing is listed until checkout works (Stripe key and webhook secret set): a shop whose
         // Buy button can only fail is worse than an honest "check back soon".
         return $this->render('shop/index.html.twig', [
@@ -73,6 +80,9 @@ class ShopController extends AbstractController
     #[Route('/{slug}', name: 'app_product', requirements: ['slug' => '[a-z0-9-]+'], methods: ['GET'])]
     public function product(string $slug, Request $request): Response
     {
+        if (!$this->visible) {
+            return $this->redirectToRoute('app_homepage');
+        }
         $product = $this->products->findActiveBySlug($slug) ?? throw $this->createNotFoundException();
         $user = $this->getUser();
 

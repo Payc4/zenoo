@@ -65,10 +65,10 @@
                     <a class="nav-tab" href="{{ path('app_chat') }}" {{ route starts with 'app_chat' ? 'aria-current="page"' }}>{{ 'Coach'|trans }}</a>
                     <a class="nav-tab" href="{{ path('app_courses') }}" {{ route starts with 'app_course' ? 'aria-current="page"' }}>{{ 'Learn'|trans }}</a>
                     <a class="nav-tab" href="{{ path('app_dog_tab') }}" {{ route == 'app_dog_tab' ? 'aria-current="page"' }}>{{ myDog.name }}</a>
-                    <a href="{{ path('app_shop') }}" {{ route starts with 'app_shop' or route == 'app_product' ? 'aria-current="page"' }}>{{ 'Shop'|trans }}</a>
+                    {% if shop_visible %}<a href="{{ path('app_shop') }}" {{ route starts with 'app_shop' or route == 'app_product' ? 'aria-current="page"' }}>{{ 'Shop'|trans }}</a>{% endif %}
                 {% else %}
                     {% if app.user %}<a href="{{ path('app_dashboard') }}" {{ route == 'app_dashboard' ? 'aria-current="page"' }}>{{ 'My dog'|trans }}</a>{% endif %}
-                    <a href="{{ path('app_shop') }}" {{ route starts with 'app_shop' or route == 'app_product' ? 'aria-current="page"' }}>{{ 'Shop'|trans }}</a>
+                    {% if shop_visible %}<a href="{{ path('app_shop') }}" {{ route starts with 'app_shop' or route == 'app_product' ? 'aria-current="page"' }}>{{ 'Shop'|trans }}</a>{% endif %}
                     <a href="{{ path('app_quiz') }}">{{ 'Bowl Score quiz'|trans }}</a>
                     <a href="{{ path('app_courses') }}" {{ route starts with 'app_course' ? 'aria-current="page"' }}>{{ 'Courses'|trans }}</a>
                     <a href="{{ path('app_chat') }}" {{ route starts with 'app_chat' ? 'aria-current="page"' }}>{{ 'Chat'|trans }}</a>
@@ -120,7 +120,7 @@
                 <p class="tagline">{{ 'Real Food. Healthy Pet.'|trans }}</p>
             </div>
             <nav aria-label="{{ 'Footer'|trans }}">
-                <a href="{{ path('app_shop') }}">{{ 'Shop'|trans }}</a>
+                {% if shop_visible %}<a href="{{ path('app_shop') }}">{{ 'Shop'|trans }}</a>{% endif %}
                 <a href="{{ path('app_quiz') }}">{{ 'Bowl Score quiz'|trans }}</a>
                 <a href="{{ path('app_method') }}">{{ 'How the Bowl Score works'|trans }}</a>
                 <a href="{{ path('app_privacy_policy') }}">{{ 'Privacy policy'|trans }}</a>

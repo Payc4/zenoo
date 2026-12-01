@@ -1,6 +1,9 @@
 twig:
     file_name_pattern: '*.twig'
     form_themes: ['form_theme.html.twig']
+    globals:
+        # The app's own shop (/shop) is hidden unless SHOP_VISIBLE=1 in Coolify.
+        shop_visible: '%env(bool:default::SHOP_VISIBLE)%'
 
 when@test:
     twig:

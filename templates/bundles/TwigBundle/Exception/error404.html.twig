@@ -8,7 +8,7 @@
         <p class="lead" style="margin:0 auto 24px">{{ 'It may have moved, or the link has a typo.'|trans }}</p>
         <div class="btn-row" style="justify-content:center">
             <a class="btn" href="{{ path('app_homepage') }}">{{ 'Home page'|trans }}</a>
-            <a class="btn btn-outline" href="{{ path('app_shop') }}">{{ 'Shop'|trans }}</a>
+            {% if shop_visible %}<a class="btn btn-outline" href="{{ path('app_shop') }}">{{ 'Shop'|trans }}</a>{% endif %}
         </div>
     </div>
 </section>

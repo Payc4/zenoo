@@ -1,5 +1,9 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-01'
+  title: 'The shop is hidden'
+  items:
+    - 'The app’s own shop is hidden: the Shop links are gone from the menu, the footer, the account page and the 404 page, and /shop or a product address opens the home page. Paying for the plan and unlocking the lessons work as before. Setting SHOP_VISIBLE=1 in Coolify brings it back.'
 - date: '2026-11-30'
   title: 'Logging out no longer hangs; the plan price includes VAT'
   items:

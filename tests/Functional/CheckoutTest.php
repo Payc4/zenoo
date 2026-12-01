@@ -25,6 +25,24 @@ class CheckoutTest extends AppTestCase
         $this->assertSelectorTextContains('.product-layout a.btn', 'Log in to buy');
     }
 
+    public function testTheShopCanBeHidden(): void
+    {
+        $this->createProduct();
+        $_SERVER['SHOP_VISIBLE'] = $_ENV['SHOP_VISIBLE'] = '0';
+        try {
+            $this->client->request('GET', '/shop');
+            $this->assertResponseRedirects('/');
+            $this->client->request('GET', '/shop/test-product');
+            $this->assertResponseRedirects('/');
+
+            $this->client->request('GET', '/');
+            $this->assertSelectorNotExists('a[href="/shop"]');
+            $this->assertSelectorTextNotContains('.nav', 'Shop');
+        } finally {
+            $_SERVER['SHOP_VISIBLE'] = $_ENV['SHOP_VISIBLE'] = '1';
+        }
+    }
+
     public function testCheckoutNeedsLogin(): void
     {
         $this->createProduct();

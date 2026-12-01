@@ -77,7 +77,7 @@
             {% else %}
                 <div class="empty">
                     <p>{{ 'No orders yet.'|trans }}</p>
-                    <a class="btn btn-small" href="{{ path('app_shop') }}">{{ 'Visit the shop'|trans }}</a>
+                    {% if shop_visible %}<a class="btn btn-small" href="{{ path('app_shop') }}">{{ 'Visit the shop'|trans }}</a>{% endif %}
                 </div>
             {% endif %}
         </section>
