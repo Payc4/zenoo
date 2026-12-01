@@ -5,10 +5,9 @@ namespace App\Payment;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * The plan's currency for this visitor: euros by default, US dollars for the US outreach. A link
- * with ?currency=usd (or just ?usd) switches to dollars and ?currency=eur back; the choice is kept
- * in the zn_currency cookie (CurrencySubscriber), so it lasts through the quiz, the account and
- * Stripe Checkout.
+ * The plan's currency for this visit, set by CurrencySubscriber: US dollars on the English address
+ * (app.myzenoo.com), euros on app.zenoo.lt. A ?currency=usd / ?currency=eur link (or ?usd, ?eur)
+ * overrides it and is kept in the zn_currency cookie for 90 days.
  */
 final class Currency
 {

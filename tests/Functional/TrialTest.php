@@ -254,7 +254,30 @@ final class TrialTest extends AppTestCase
         $this->assertSame('true', $start()['automatic_tax']['enabled'] ?? null);
     }
 
-    /** The US outreach: a ?currency=usd link (or ?usd) shows and charges dollars, and stays chosen. */
+    /** app.myzenoo.com is in dollars and app.zenoo.lt in euros; a ?currency= link overrides either. */
+    public function testTheEnglishAddressIsInDollars(): void
+    {
+        $_SERVER['APP_URL_EN'] = $_ENV['APP_URL_EN'] = 'https://app.myzenoo.com';
+        try {
+            $this->member();
+            foreach (['app.myzenoo.com' => '$9.99', 'app.zenoo.lt' => '9,99 €'] as $host => $price) {
+                $this->client->getCookieJar()->clear();
+                $this->client->loginUser($this->em->getRepository(User::class)->findOneBy([]));
+                $this->client->request('GET', "https://$host/trial", [], [], ['HTTPS' => 'on']);
+                $this->assertSelectorTextContains('.trial', $price, $host);
+                $this->client->submit($this->client->getCrawler()->selectButton($host === 'app.zenoo.lt' ? 'Pradėti nemokamą bandymą' : 'Start free trial')->form());
+                $this->assertSame($host === 'app.zenoo.lt' ? 'eur' : 'usd', $this->lastCheckout()['metadata']['currency'], $host);
+            }
+            // A link overrides the address, and is remembered.
+            $this->client->request('GET', 'https://app.myzenoo.com/quiz/?currency=eur', [], [], ['HTTPS' => 'on']);
+            $this->client->request('GET', 'https://app.myzenoo.com/trial', [], [], ['HTTPS' => 'on']);
+            $this->assertSelectorTextContains('.trial', '€9.99');
+        } finally {
+            unset($_SERVER['APP_URL_EN'], $_ENV['APP_URL_EN']);
+        }
+    }
+
+    /** A ?currency=usd link (or ?usd) shows and charges dollars, and stays chosen. */
     public function testADollarLinkGivesADollarCheckout(): void
     {
         $this->member();
@@ -278,7 +301,7 @@ final class TrialTest extends AppTestCase
         $p = $start();
         $this->assertSame('usd', $p['line_items'][0]['price_data']['currency']);
         $this->assertSame('999', $p['line_items'][0]['price_data']['unit_amount']);
-        $this->assertSame('exclusive', $p['line_items'][0]['price_data']['tax_behavior'], 'US prices are before sales tax');
+        $this->assertSame('inclusive', $p['line_items'][0]['price_data']['tax_behavior'], '$9.99 is the final price');
         $this->assertSame('usd', $p['metadata']['currency']);
         $this->assertSame('usd', $p['subscription_data']['metadata']['currency']);
 
