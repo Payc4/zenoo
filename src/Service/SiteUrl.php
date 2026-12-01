@@ -33,17 +33,25 @@ final class SiteUrl
         return rtrim($this->main, '/');
     }
 
-    /** $value with any link to the main address moved to $locale's address (strings and nested arrays). */
+    /**
+     * $value with every link to either address (main or English) moved to $locale's address, in
+     * strings and nested arrays. Links made while visiting the other address (a Lithuanian member
+     * asking for a reset link on app.myzenoo.com) still open on the member's own address.
+     */
     public function rebase(mixed $value, ?string $locale): mixed
     {
-        $from = $this->main();
         $to = $this->for($locale);
-        if ($from === $to) {
+        $toHost = self::host($to);
+        $hosts = array_values(array_unique(array_filter(
+            [self::host($this->main()), self::host(rtrim(trim((string) $this->english), '/'))],
+            fn (string $h) => $h !== '' && $h !== $toHost,
+        )));
+        if ($hosts === []) {
             return $value;
         }
-        $fromHost = preg_replace('#^https?://#', '', $from);
-        $toHost = preg_replace('#^https?://#', '', $to);
-        $swap = static fn (string $s): string => str_replace([$from, $fromHost], [$to, $toHost], $s);
+        usort($hosts, fn ($a, $b) => \strlen($b) <=> \strlen($a));
+        $pattern = '#(https?://)?(?<![\w.-])(' . implode('|', array_map(fn ($h) => preg_quote($h, '#'), $hosts)) . ')(?![\w-])#i';
+        $swap = static fn (string $s): string => preg_replace_callback($pattern, fn ($m) => $m[1] !== '' ? $to : $toHost, $s);
         if (\is_string($value)) {
             return $swap($value);
         }
@@ -56,5 +64,10 @@ final class SiteUrl
         }
 
         return $value;
+    }
+
+    private static function host(string $url): string
+    {
+        return strtolower((string) preg_replace('#^https?://#i', '', $url));
     }
 }

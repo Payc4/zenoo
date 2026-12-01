@@ -23,6 +23,18 @@ final class SiteUrlTest extends TestCase
         $this->assertSame($props, $sites->rebase($props, 'lt'));
     }
 
+    public function testLinksFromTheEnglishAddressGoBackToTheLithuanianOne(): void
+    {
+        // A Lithuanian member asking for a reset link while on app.myzenoo.com: the link still opens
+        // on app.zenoo.lt, in Lithuanian.
+        $sites = new SiteUrl('https://app.zenoo.lt', 'https://app.myzenoo.com');
+        $this->assertSame(
+            ['reset_link' => 'https://app.zenoo.lt/reset-password/abc', 'note' => 'app.zenoo.lt/login', 'other' => 'https://myapp.myzenoo.com.example/x'],
+            $sites->rebase(['reset_link' => 'https://app.myzenoo.com/reset-password/abc', 'note' => 'app.myzenoo.com/login', 'other' => 'https://myapp.myzenoo.com.example/x'], 'lt'),
+        );
+        $this->assertSame('http://app.zenoo.lt/x', str_replace('https', 'http', $sites->rebase('http://APP.MYZENOO.COM/x', 'lt')));
+    }
+
     public function testWithoutAnEnglishAddressEveryoneGetsTheMainOne(): void
     {
         $sites = new SiteUrl('https://app.zenoo.lt', null);
