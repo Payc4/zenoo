@@ -57,6 +57,14 @@ final class LanguageTest extends AppTestCase
         $this->assertSelectorExists('html[lang=en]');
     }
 
+    public function testThePreviewPagesHaveLithuanianTitles(): void
+    {
+        $this->client->request('GET', '/chat', [], [], ['HTTP_HOST' => 'app.zenoo.lt']);
+        $this->assertSelectorTextContains('title', 'ZENOO patarėjas');
+        $this->client->request('GET', '/courses', [], [], ['HTTP_HOST' => 'app.zenoo.lt']);
+        $this->assertSelectorTextContains('title', 'ZENOO kursas');
+    }
+
     public function testTheComAddressDefaultsToEnglishAndCanSwitch(): void
     {
         $this->client->request('GET', '/', [], [], ['HTTP_HOST' => 'app.zenoo.com', 'HTTP_ACCEPT_LANGUAGE' => 'lt-LT,lt']);

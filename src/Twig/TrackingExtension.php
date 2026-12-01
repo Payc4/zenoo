@@ -17,12 +17,26 @@ final class TrackingExtension extends AbstractExtension
         #[Autowire('%env(default::TRACKING_META_PIXEL_ID)%')] private readonly ?string $pixel,
         #[Autowire('%env(default::TRACKING_HOTJAR_ID)%')] private readonly ?string $hotjar = null,
         #[Autowire('%env(default:app.tracking.contentsquare_default:TRACKING_CONTENTSQUARE_ID)%')] private readonly ?string $contentsquare = null,
+        #[Autowire('%kernel.project_dir%')] private readonly ?string $projectDir = null,
     ) {
     }
 
     public function getFunctions(): array
     {
-        return [new TwigFunction('tracking_config', [$this, 'config']), new TwigFunction('tracking_events', [$this, 'events'])];
+        return [
+            new TwigFunction('tracking_config', [$this, 'config']),
+            new TwigFunction('tracking_events', [$this, 'events']),
+            new TwigFunction('public_version', [$this, 'publicVersion']),
+        ];
+    }
+
+    /** A short hash of a file in public/ for ?v=, so browsers fetch it again after a deploy changes it. */
+    public function publicVersion(string $file): string
+    {
+        static $hashes = [];
+        $path = rtrim((string) $this->projectDir, '/') . '/public/' . ltrim($file, '/');
+
+        return $hashes[$path] ??= (is_file($path) ? substr(md5_file($path), 0, 8) : '0');
     }
 
     public function config(): array

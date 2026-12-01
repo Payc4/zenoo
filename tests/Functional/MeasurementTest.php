@@ -59,7 +59,7 @@ final class MeasurementTest extends AppTestCase
         // No GA4/Meta IDs: no banner config with IDs, nothing loads.
         $html = $this->client->request('GET', '/quiz/')->html();
         $this->assertStringContainsString('"ga4":null', $html);
-        $this->assertStringContainsString('/consent.js', $html);
+        $this->assertMatchesRegularExpression('#/consent\.js\?v=[0-9a-f]{8}"#', $html, 'versioned, so a deploy reaches returning visitors');
         $this->assertStringNotContainsString('googletagmanager', $html);
         $this->assertStringNotContainsString('zn_src', implode(';', array_map(fn ($c) => $c->getName(), $this->client->getResponse()->headers->getCookies())));
 
