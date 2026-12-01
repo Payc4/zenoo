@@ -23,6 +23,11 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  * - STRIPE_AUTOMATIC_TAX=1: Stripe Tax works out the VAT by the customer's country (Stripe Tax must
  *   be set up in the Stripe account first).
  * With SUBSCRIPTION_PRICE_ID, the Stripe Price itself must be set to "inclusive".
+ *
+ * US dollars (the US outreach, App\Payment\Currency: a ?currency=usd link): SUBSCRIPTION_PRICE_ID_USD,
+ * a USD Stripe Price, if set; otherwise an inline monthly price of SUBSCRIPTION_PRICE_USD (default
+ * 9.99) on the same Stripe product as the euro price. US prices are tax-exclusive, as is usual there:
+ * Stripe adds sales tax only where the account is registered to collect it.
  */
 final class Subscriptions
 {
@@ -39,6 +44,8 @@ final class Subscriptions
         #[Autowire('%env(default::TRIAL_BADGE_UNTIL)%')] private readonly ?string $badgeUntil,
         #[Autowire('%env(default::SUBSCRIPTION_TAX_RATE_ID)%')] private readonly ?string $taxRateId = null,
         #[Autowire('%env(default::STRIPE_AUTOMATIC_TAX)%')] private readonly ?string $automaticTax = null,
+        #[Autowire('%env(default::SUBSCRIPTION_PRICE_ID_USD)%')] private readonly ?string $priceIdUsd = null,
+        #[Autowire('%env(default:app.subscription.price_usd_default:SUBSCRIPTION_PRICE_USD)%')] private readonly ?string $priceUsd = null,
     ) {
     }
 
@@ -49,11 +56,19 @@ final class Subscriptions
             && ($this->priceId !== null && trim($this->priceId) !== '' || $this->monthlyPrice() !== null);
     }
 
-    /** Monthly price in euros for the page ("then €9.99 a month"), when set as a number. */
-    public function monthlyPrice(): ?float
+    /** Monthly price for the page ("then €9.99 a month"), when set as a number. */
+    public function monthlyPrice(string $currency = Currency::EUR): ?float
     {
-        $v = str_replace(',', '.', trim((string) $this->priceEur));
+        $v = str_replace(',', '.', trim((string) ($currency === Currency::USD ? $this->priceUsd : $this->priceEur)));
         return is_numeric($v) && (float) $v > 0 ? round((float) $v, 2) : null;
+    }
+
+    /** The monthly price as shown ("€9.99", "9,99 €", "$9.99"), or null when it isn't set as a number. */
+    public function priceLabel(string $currency, string $locale): ?string
+    {
+        $price = $this->monthlyPrice($currency);
+
+        return $price === null ? null : Currency::format($price, $currency, $locale);
     }
 
     /** Whether this person may use the app (admins, and everyone while the paywall is off). */
@@ -80,9 +95,9 @@ final class Subscriptions
      * from the quiz, $submissionToken (their quiz result) and $email, and the account is made when
      * they come back (TrialController::done).
      */
-    public function checkoutUrl(?User $user, ?string $submissionToken, ?string $email, string $locale, string $cancelUrl): string
+    public function checkoutUrl(?User $user, ?string $submissionToken, ?string $email, string $locale, string $cancelUrl, string $currency = Currency::EUR): string
     {
-        $item = $this->priceId !== null && trim($this->priceId) !== ''
+        $item = $currency === Currency::USD ? $this->usdItem() : ($this->priceId !== null && trim($this->priceId) !== ''
             ? ['price' => trim($this->priceId), 'quantity' => 1]
             : ['quantity' => 1, 'price_data' => [
                 'currency' => 'eur',
@@ -90,8 +105,8 @@ final class Subscriptions
                 'recurring' => ['interval' => 'month'],
                 'product_data' => ['name' => 'ZENOO app'],
                 'tax_behavior' => 'inclusive', // €9.99 is the final price, VAT included
-            ]];
-        $metadata = array_filter(['user_id' => $user?->getId(), 'quiz' => $submissionToken, 'locale' => $locale], fn ($v) => $v !== null && $v !== '');
+            ]]);
+        $metadata = array_filter(['user_id' => $user?->getId(), 'quiz' => $submissionToken, 'locale' => $locale, 'currency' => $currency], fn ($v) => $v !== null && $v !== '');
         $params = [
             'mode' => 'subscription',
             'line_items' => [$item],
@@ -120,6 +135,30 @@ final class Subscriptions
         $session = $this->stripe->createCheckoutSession($params, 'trial-' . sha1(json_encode($metadata) . date('Y-m-d-H')));
 
         return (string) $session['url'];
+    }
+
+    /** The dollar line item: the USD Stripe Price, or $9.99 a month on the euro price's product. */
+    private function usdItem(): array
+    {
+        if (($id = trim((string) $this->priceIdUsd)) !== '') {
+            return ['price' => $id, 'quantity' => 1];
+        }
+        $product = null;
+        if (($eurId = trim((string) $this->priceId)) !== '') {
+            try {
+                $product = $this->stripe->retrievePrice($eurId)['product'] ?? null;
+                $product = \is_array($product) ? ($product['id'] ?? null) : $product;
+            } catch (StripeException) {
+                $product = null;
+            }
+        }
+
+        return ['quantity' => 1, 'price_data' => [
+            'currency' => 'usd',
+            'unit_amount' => (int) round(($this->monthlyPrice(Currency::USD) ?? 9.99) * 100),
+            'recurring' => ['interval' => 'month'],
+            'tax_behavior' => 'exclusive',
+        ] + (\is_string($product) && $product !== '' ? ['product' => $product] : ['product_data' => ['name' => 'ZENOO app']])];
     }
 
     /** Copies a Stripe subscription (from Checkout, a webhook or a fetch) onto its account. */

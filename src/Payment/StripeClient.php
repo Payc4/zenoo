@@ -61,6 +61,16 @@ class StripeClient
         return $this->request('GET', 'subscriptions/' . $id);
     }
 
+    /** @return array<string, mixed> */
+    public function retrievePrice(string $id): array
+    {
+        if (!preg_match('/^price_[A-Za-z0-9_]+$/', $id)) {
+            throw new StripeException('Invalid price id.', 400);
+        }
+
+        return $this->request('GET', 'prices/' . $id);
+    }
+
     /** A Stripe customer portal page where the customer changes their card or cancels. */
     public function createPortalSession(string $customerId, string $returnUrl): array
     {

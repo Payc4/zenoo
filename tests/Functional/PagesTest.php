@@ -28,7 +28,7 @@ class PagesTest extends AppTestCase
         $this->assertStringContainsString('"sendToKlaviyo":true', $script);
         $this->assertStringContainsString('"klaviyoCompanyId":"SVCcfJ"', $script);
         $this->assertStringContainsString('"klaviyoListId":"Xubzza"', $script);
-        $this->assertSelectorExists('script[src="/quiz/app.js"]');
+        $this->assertSelectorExists('script[src^="/quiz/app.js?v="]');
         $this->assertCount(0, FakeStripe::$requests);
     }
 
@@ -36,11 +36,12 @@ class PagesTest extends AppTestCase
     {
         // styles.css is the ZENOO handoff copy with its fonts served from the site (M8, no Google Fonts); scoring.js was changed on purpose for the
         // 20 Nov 2026 test report (feeding plan follows body shape, puppy growth, score caps: thresholds
-        // to be signed off by a vet). The hashes guard against silent edits: update them with any
+        // to be signed off by a vet). styles.css changed on purpose on 1 Dec 2026: the screen fades in only
+        // for a new question, not on every answer tap (the flicker). The hashes guard against silent edits: update them with any
         // deliberate change. app.js and content.*.js are changed on purpose all the time.
         $expected = [
             'scoring.js' => '1ff6047e83705e0364ef928ee1a2e28461b385e67e5333fd2e31be1126470d53',
-            'styles.css' => 'fe80d3500ef965645811918ba82f77d16cdbc7e0946b09c14666a5336487570b',
+            'styles.css' => '1b372d2e264c7613f118fe920f937a21d8dbb8b8435b0af67b4dc98545d0241d',
         ];
         foreach ($expected as $file => $hash) {
             $this->assertSame($hash, hash_file('sha256', dirname(__DIR__, 2) . '/public/quiz/' . $file), $file . ' differs from the handoff copy');

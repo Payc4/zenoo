@@ -15,8 +15,8 @@
   {{ include('_og.html.twig', {og_title: 'Is your dog eating properly?'|trans, og_description: 'A free 3-minute check of your dog’s bowl, body and day, with a Bowl Score and a daily plan.'|trans}) }}
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/quiz/styles.css">
-  <link rel="stylesheet" href="/quiz/site.css">
+  <link rel="stylesheet" href="/quiz/styles.css?v={{ public_version('quiz/styles.css') }}">
+  <link rel="stylesheet" href="/quiz/site.css?v={{ public_version('quiz/site.css') }}">
   {{ include('_tracking.html.twig') }}
 </head>
 <body>
@@ -29,9 +29,9 @@
     // Market config from HomeController::quiz(): language, Klaviyo account, quiz → account.
     window.ZQ_CONFIG = {{ quizConfig|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }};
   </script>
-  <script src="/quiz/scoring.js"></script>
-  <script src="/quiz/content.{{ locale }}.js"></script>
+  <script src="/quiz/scoring.js?v={{ public_version('quiz/scoring.js') }}"></script>
+  <script src="/quiz/content.{{ locale }}.js?v={{ public_version('quiz/content.' ~ locale ~ '.js') }}"></script>
   {{ include('_photo_picker.html.twig') }}
-  <script src="/quiz/app.js"></script>
+  <script src="/quiz/app.js?v={{ public_version('quiz/app.js') }}"></script>
 </body>
 </html>

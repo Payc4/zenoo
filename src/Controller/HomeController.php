@@ -114,7 +114,7 @@ class HomeController extends AbstractController
                 'user' => $user instanceof User ? ['id' => $user->getId(), 'firstName' => $user->getFirstName(), 'email' => $user->getEmail()] : null,
                 'retake' => $retake,
                 // The free trial (Subscriptions): the score is free, the rest opens with a month's trial.
-                'trial' => $this->trialConfig($subscriptions, $translator, $user instanceof User ? $user : null, $locale, $csrf),
+                'trial' => $this->trialConfig($subscriptions, $translator, $user instanceof User ? $user : null, $locale, $csrf, \App\Payment\Currency::of($request)),
             ],
         ]);
     }
@@ -133,14 +133,14 @@ class HomeController extends AbstractController
     }
 
     /** What the quiz result needs for the free-trial card, in the quiz's language; null when the paywall is off. */
-    private function trialConfig(\App\Payment\Subscriptions $subscriptions, \Symfony\Contracts\Translation\TranslatorInterface $translator, ?User $user, string $locale, CsrfTokenManagerInterface $csrf): ?array
+    private function trialConfig(\App\Payment\Subscriptions $subscriptions, \Symfony\Contracts\Translation\TranslatorInterface $translator, ?User $user, string $locale, CsrfTokenManagerInterface $csrf, string $currency = 'eur'): ?array
     {
         if (!$subscriptions->isEnabled() || ($user !== null && $subscriptions->hasAccess($user, $this->isGranted('ROLE_ADMIN')))) {
             return null;
         }
         $t = fn (string $m, array $p = []) => $translator->trans($m, $p, null, $locale);
         $days = \App\Payment\Subscriptions::TRIAL_DAYS;
-        $price = $subscriptions->monthlyPrice();
+        $price = $subscriptions->priceLabel($currency, $locale);
 
         return [
             'url' => $this->generateUrl('app_trial_start'),
@@ -151,7 +151,7 @@ class HomeController extends AbstractController
             'start' => $t('Start free trial'),
             'saving' => $t('Saving your result…'),
             'terms' => ($price !== null
-                ? $t('Free for %days% days, then €%price% a month. Cancel any time in your account.', ['%days%' => $days, '%price%' => number_format($price, 2, \App\Locale::decimalSeparator($locale), ' ')])
+                ? $t('Free for %days% days, then %price% a month. Cancel any time in your account.', ['%days%' => $days, '%price%' => $price])
                 : $t('Free for %days% days, then a monthly plan. Cancel any time in your account.', ['%days%' => $days]))
                 . ' ' . $t('A card is needed to start; nothing is charged during the free month.'),
         ];

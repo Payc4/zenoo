@@ -3,6 +3,8 @@
 - date: '2026-12-01'
   title: 'The shop is hidden; email links open on the member’s own address'
   items:
+    - 'Dollars for the US outreach: a link with ?currency=usd (for example app.myzenoo.com/quiz/?currency=usd) shows the plan as $9.99 a month and Stripe Checkout charges dollars. The choice is remembered for 90 days; ?currency=eur switches back. Everyone else still sees euros.'
+    - 'Quiz: tapping an answer no longer makes the screen flicker. Only the answer changes; the screen fades in once, when the next question comes.'
     - 'Email links always open on the member’s own address: a Lithuanian member who asks for a password reset or a quiz link while on app.myzenoo.com gets an app.zenoo.lt link, so it opens in Lithuanian (it used to point to app.myzenoo.com).'
     - 'The coach and course preview pages have Lithuanian, Ukrainian and Polish titles.'
     - 'The app’s own shop is hidden: the Shop links are gone from the menu, the footer, the account page and the 404 page, and /shop or a product address opens the home page. Paying for the plan and unlocking the lessons work as before. Setting SHOP_VISIBLE=1 in Coolify brings it back.'

@@ -32,6 +32,8 @@ parameters:
     app.quiz.site_confirm_default: true
     # Contentsquare tag (zenoo.lt project). Loads only with analytics consent (public/consent.js).
     app.tracking.contentsquare_default: 'e2debb6f29d78'
+    # The monthly plan in US dollars (?currency=usd links), unless SUBSCRIPTION_PRICE_USD says otherwise.
+    app.subscription.price_usd_default: '9.99'
     # Chatbot (/chat). ANTHROPIC_API_KEY switches it on; the prompt is config/chatbot/system_prompt.md.
     # The coach: Claude Opus 5.5 (always thinks; ClaudeClient leaves room for it). The safety check
     # and the label reader use the fast model (quick, cheap, can be made to answer with one tool).

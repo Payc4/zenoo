@@ -48,10 +48,10 @@
     </form>
     <p class="small muted trial-terms">
       {% if lapsed %}
-        {% if price %}{{ '€%price% a month from today. Cancel any time in your account.'|trans({'%price%': price|number_format(2, decimal_sep(), ' ')}) }}
+        {% if price %}{{ '%price% a month from today. Cancel any time in your account.'|trans({'%price%': price}) }}
         {% else %}{{ 'A monthly plan from today. Cancel any time in your account.'|trans }}{% endif %}
       {% else %}
-        {% if price %}{{ 'Free for %days% days, then €%price% a month. Cancel any time in your account.'|trans({'%days%': days, '%price%': price|number_format(2, decimal_sep(), ' ')}) }}
+        {% if price %}{{ 'Free for %days% days, then %price% a month. Cancel any time in your account.'|trans({'%days%': days, '%price%': price}) }}
         {% else %}{{ 'Free for %days% days, then a monthly plan. Cancel any time in your account.'|trans({'%days%': days}) }}{% endif %}
         {{ 'A card is needed to start; nothing is charged during the free month.'|trans }}
       {% endif %}

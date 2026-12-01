@@ -557,6 +557,7 @@ ${backOnly()}`,
   }
 
   // ---------- rendering & events ----------
+  let shown = null; // the question on screen ("step:id"); only a new one animates in
   function render() {
     const list = active();
     if (step >= list.length) step = list.length - 1;
@@ -572,13 +573,47 @@ ${backOnly()}`,
       const at = html.lastIndexOf('<div class="zq-nav"');
       html = at >= 0 ? html.slice(0, at) + card + html.slice(at) : html + card;
     }
-    app.innerHTML = `<section class="zq-screen${s.id === 'result' ? ' zq-result' : ''}">${head}${html}</section>`;
+    const screen = `${step}:${s.id}`;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = `<section class="zq-screen${s.id === 'result' ? ' zq-result' : ''}">${head}${html}</section>`;
+    const next = tpl.content.firstElementChild;
+    const current = app.firstElementChild;
+    if (screen === shown && current && current.classList.contains('zq-screen')) {
+      // Same question (an answer was tapped): change only what changed. Rebuilding the whole screen
+      // replayed its fade-in, reloaded the photos and jumped to the top on every tap (the flicker).
+      morph(current, next);
+    } else {
+      next.classList.add('zq-enter');
+      app.replaceChildren(next);
+    }
     bar.style.width = `${(step / (list.length - 1)) * 100}%`;
     refreshNext();
     save();
-    const first = app.querySelector('input[type=text],input[type=number],input[type=email]');
-    if (first && !first.value && s.id !== 'label') first.focus({ preventScroll: true });
-    window.scrollTo({ top: 0 });
+    if (screen !== shown) {
+      shown = screen;
+      const first = app.querySelector('input[type=text],input[type=number],input[type=email]');
+      if (first && !first.value && s.id !== 'label') first.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    }
+  }
+
+  // Updates the screen on show to match the newly rendered one, node by node, so unchanged
+  // elements (photos, the text being typed, the scroll position) stay as they are.
+  function morph(from, to) {
+    if (from.nodeType !== to.nodeType || from.nodeName !== to.nodeName || (from.nodeType === 1 && from.id !== to.id)) { from.replaceWith(to); return; }
+    if (from.nodeType !== 1) { if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue; return; }
+    for (const { name } of [...from.attributes]) if (!to.hasAttribute(name) && name !== 'class') from.removeAttribute(name);
+    for (const { name, value } of [...to.attributes]) if (name !== 'class' && from.getAttribute(name) !== value) from.setAttribute(name, value);
+    // Keep the entry animation's class off: removing it is harmless, adding it would replay it.
+    const cls = to.getAttribute('class') || '';
+    if ((from.getAttribute('class') || '').replace(/\s*\bzq-enter\b/, '') !== cls) { if (cls) from.setAttribute('class', cls); else from.removeAttribute('class'); }
+    const olds = [...from.childNodes]; const news = [...to.childNodes];
+    news.forEach((n, i) => { if (i < olds.length) morph(olds[i], n); else from.appendChild(n); });
+    olds.slice(news.length).forEach((n) => n.remove());
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(from.tagName) && from !== document.activeElement) {
+      if (from.value !== to.value) from.value = to.value;
+      if (from.type === 'checkbox' || from.type === 'radio') from.checked = to.checked;
+    }
   }
 
   // Next is never greyed out (N4): tapped with something missing, it says what, beside the answer.

@@ -91,6 +91,9 @@ final class FakeStripe
                 ? new MockResponse(json_encode($sub))
                 : new MockResponse(json_encode(['error' => ['message' => 'No such subscription']]), ['http_code' => 404]);
         }
+        if ($method === 'GET' && preg_match('#/v1/prices/(price_[A-Za-z0-9_]+)$#', $url, $m)) {
+            return new MockResponse(json_encode(['id' => $m[1], 'object' => 'price', 'currency' => 'eur', 'product' => 'prod_test_coach']));
+        }
         if ($method === 'POST' && str_ends_with($url, '/v1/billing_portal/sessions')) {
             return new MockResponse(json_encode(['id' => 'bps_test_1', 'url' => 'https://billing.stripe.com/p/session/test_1']));
         }

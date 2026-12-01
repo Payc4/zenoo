@@ -20,6 +20,7 @@ final class TrialTest extends AppTestCase
     {
         unset($_SERVER['SUBSCRIPTION_PRICE_EUR'], $_ENV['SUBSCRIPTION_PRICE_EUR'], $_SERVER['TRIAL_BADGE_UNTIL'], $_ENV['TRIAL_BADGE_UNTIL'], $_SERVER['PAYWALL'], $_ENV['PAYWALL']);
         unset($_SERVER['SUBSCRIPTION_TAX_RATE_ID'], $_ENV['SUBSCRIPTION_TAX_RATE_ID'], $_SERVER['STRIPE_AUTOMATIC_TAX'], $_ENV['STRIPE_AUTOMATIC_TAX']);
+        unset($_SERVER['SUBSCRIPTION_PRICE_ID'], $_ENV['SUBSCRIPTION_PRICE_ID'], $_SERVER['SUBSCRIPTION_PRICE_ID_USD'], $_ENV['SUBSCRIPTION_PRICE_ID_USD']);
         parent::tearDown();
     }
 
@@ -251,5 +252,53 @@ final class TrialTest extends AppTestCase
         $this->client = static::createClient();
         $this->client->loginUser($this->em->getRepository(User::class)->findOneBy([]));
         $this->assertSame('true', $start()['automatic_tax']['enabled'] ?? null);
+    }
+
+    /** The US outreach: a ?currency=usd link (or ?usd) shows and charges dollars, and stays chosen. */
+    public function testADollarLinkGivesADollarCheckout(): void
+    {
+        $this->member();
+        $start = function (): array {
+            $crawler = $this->client->request('GET', '/trial');
+            $this->client->submit($crawler->selectButton('Start free trial')->form());
+            return $this->lastCheckout();
+        };
+
+        // Euros by default.
+        $this->client->request('GET', '/trial');
+        $this->assertSelectorTextContains('.trial', '€9.99');
+        $this->assertSame('eur', $start()['line_items'][0]['price_data']['currency']);
+
+        // The link: the quiz's trial card and the trial page say $9.99, and Checkout charges dollars.
+        $this->client->request('GET', '/quiz/?currency=usd');
+        $this->assertStringContainsString('then $9.99 a month', $this->client->getResponse()->getContent());
+        $this->client->request('GET', '/trial');
+        $this->assertSelectorTextContains('.trial', '$9.99');
+        $this->assertSelectorTextNotContains('.trial', '€');
+        $p = $start();
+        $this->assertSame('usd', $p['line_items'][0]['price_data']['currency']);
+        $this->assertSame('999', $p['line_items'][0]['price_data']['unit_amount']);
+        $this->assertSame('exclusive', $p['line_items'][0]['price_data']['tax_behavior'], 'US prices are before sales tax');
+        $this->assertSame('usd', $p['metadata']['currency']);
+        $this->assertSame('usd', $p['subscription_data']['metadata']['currency']);
+
+        // Lithuanian wording puts the sign after the number.
+        $this->client->request('GET', '/trial?lang=lt');
+        $this->assertSelectorTextContains('.trial', '9,99 $');
+        $this->client->request('GET', '/trial?lang=en');
+
+        // With the euro price in Stripe, the dollar price goes on the same product...
+        $_SERVER['SUBSCRIPTION_PRICE_ID'] = $_ENV['SUBSCRIPTION_PRICE_ID'] = 'price_eur_coach';
+        $p = $start();
+        $this->assertSame('prod_test_coach', $p['line_items'][0]['price_data']['product']);
+        // ...and a USD Price set in Coolify is used as it is.
+        $_SERVER['SUBSCRIPTION_PRICE_ID_USD'] = $_ENV['SUBSCRIPTION_PRICE_ID_USD'] = 'price_usd_coach';
+        $this->assertSame(['price' => 'price_usd_coach', 'quantity' => '1'], $start()['line_items'][0]);
+
+        // ?currency=eur switches back; ?usd alone works too.
+        $this->client->request('GET', '/?currency=eur');
+        $this->assertSame(['price' => 'price_eur_coach', 'quantity' => '1'], $start()['line_items'][0]);
+        $this->client->request('GET', '/quiz/?usd');
+        $this->assertSame('price_usd_coach', $start()['line_items'][0]['price']);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Payment\StripeException;
+use App\Payment\Currency;
 use App\Payment\Subscriptions;
 use App\Quiz\QuizAccounts;
 use App\Repository\DogProfileRepository;
@@ -40,7 +41,7 @@ final class TrialController extends AbstractController
     }
 
     #[Route('/trial', name: 'app_trial', methods: ['GET'])]
-    public function index(): Response
+    public function index(Request $request): Response
     {
         $user = $this->getUser();
         if (!$user instanceof User) {
@@ -52,7 +53,7 @@ final class TrialController extends AbstractController
 
         return $this->render('trial/index.html.twig', [
             'dog' => $this->dogs->findForUser($user),
-            'price' => $this->subscriptions->monthlyPrice(),
+            'price' => $this->subscriptions->priceLabel(Currency::of($request), $request->getLocale()),
             'badge' => $this->subscriptions->showBadge(),
             'days' => Subscriptions::TRIAL_DAYS,
             'lapsed' => $user->getSubscriptionStatus() !== null,
@@ -86,7 +87,7 @@ final class TrialController extends AbstractController
         }
         $back = $user ? $this->generateUrl('app_trial', [], 0) : $this->generateUrl('app_quiz', [], 0);
         try {
-            $url = $this->subscriptions->checkoutUrl($user, $submission ? (string) $request->request->get('quiz') : null, $submission?->getEmail(), $request->getLocale(), $back);
+            $url = $this->subscriptions->checkoutUrl($user, $submission ? (string) $request->request->get('quiz') : null, $submission?->getEmail(), $request->getLocale(), $back, Currency::of($request));
         } catch (StripeException $e) {
             $this->logger->error('Trial checkout failed', ['exception' => $e]);
             $this->addFlash('error', 'We couldn’t open the secure checkout. Please try again in a moment.');
