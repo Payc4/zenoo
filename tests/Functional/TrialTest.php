@@ -254,24 +254,24 @@ final class TrialTest extends AppTestCase
         $this->assertSame('true', $start()['automatic_tax']['enabled'] ?? null);
     }
 
-    /** app.myzenoo.com is in dollars and app.zenoo.lt in euros; a ?currency= link overrides either. */
-    public function testTheEnglishAddressIsInDollars(): void
+    /** Euros on both addresses; only a ?usd link switches to dollars. */
+    public function testEurosByDefaultOnBothAddresses(): void
     {
         $_SERVER['APP_URL_EN'] = $_ENV['APP_URL_EN'] = 'https://app.myzenoo.com';
         try {
             $this->member();
-            foreach (['app.myzenoo.com' => '$9.99', 'app.zenoo.lt' => '9,99 €'] as $host => $price) {
+            foreach (['app.myzenoo.com' => '€9.99', 'app.zenoo.lt' => '9,99 €'] as $host => $price) {
                 $this->client->getCookieJar()->clear();
                 $this->client->loginUser($this->em->getRepository(User::class)->findOneBy([]));
                 $this->client->request('GET', "https://$host/trial", [], [], ['HTTPS' => 'on']);
                 $this->assertSelectorTextContains('.trial', $price, $host);
                 $this->client->submit($this->client->getCrawler()->selectButton($host === 'app.zenoo.lt' ? 'Pradėti nemokamą bandymą' : 'Start free trial')->form());
-                $this->assertSame($host === 'app.zenoo.lt' ? 'eur' : 'usd', $this->lastCheckout()['metadata']['currency'], $host);
+                $this->assertSame('eur', $this->lastCheckout()['metadata']['currency'], $host);
             }
-            // A link overrides the address, and is remembered.
-            $this->client->request('GET', 'https://app.myzenoo.com/quiz/?currency=eur', [], [], ['HTTPS' => 'on']);
+            // The US outreach link.
+            $this->client->request('GET', 'https://app.myzenoo.com/quiz/?usd', [], [], ['HTTPS' => 'on']);
             $this->client->request('GET', 'https://app.myzenoo.com/trial', [], [], ['HTTPS' => 'on']);
-            $this->assertSelectorTextContains('.trial', '€9.99');
+            $this->assertSelectorTextContains('.trial', '$9.99');
         } finally {
             unset($_SERVER['APP_URL_EN'], $_ENV['APP_URL_EN']);
         }

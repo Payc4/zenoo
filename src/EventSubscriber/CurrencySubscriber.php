@@ -3,7 +3,6 @@
 namespace App\EventSubscriber;
 
 use App\Payment\Currency;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -11,17 +10,14 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
- * The plan's currency for each visit: the English address (APP_URL_EN, app.myzenoo.com) is in US
- * dollars, every other address (app.zenoo.lt) in euros. A ?currency=eur / ?currency=usd link
- * overrides that for 90 days (see App\Payment\Currency), e.g. to try the other checkout.
+ * The plan's currency for each visit: euros, unless a link asked for dollars (?usd or ?currency=usd,
+ * e.g. app.myzenoo.com/quiz/?usd for the US outreach). That choice is kept for 90 days;
+ * ?currency=eur (or ?eur) switches back. See App\Payment\Currency.
  */
 final class CurrencySubscriber implements EventSubscriberInterface
 {
     private ?string $chosen = null;
 
-    public function __construct(#[Autowire('%env(default::APP_URL_EN)%')] private readonly ?string $englishUrl = null)
-    {
-    }
 
     public static function getSubscribedEvents(): array
     {
@@ -42,8 +38,7 @@ final class CurrencySubscriber implements EventSubscriberInterface
             $request->attributes->set('_currency', $kept);
             return;
         }
-        $english = strtolower((string) parse_url(trim((string) $this->englishUrl), PHP_URL_HOST));
-        $request->attributes->set('_currency', $english !== '' && strtolower($request->getHost()) === $english ? Currency::USD : Currency::EUR);
+        $request->attributes->set('_currency', Currency::EUR);
     }
 
     public function onResponse(ResponseEvent $event): void

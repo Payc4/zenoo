@@ -5,9 +5,9 @@ namespace App\Payment;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * The plan's currency for this visit, set by CurrencySubscriber: US dollars on the English address
- * (app.myzenoo.com), euros on app.zenoo.lt. A ?currency=usd / ?currency=eur link (or ?usd, ?eur)
- * overrides it and is kept in the zn_currency cookie for 90 days.
+ * The plan's currency for this visit, set by CurrencySubscriber: euros by default on every address;
+ * a link with ?usd (or ?currency=usd) switches to US dollars for the US outreach and ?eur
+ * (?currency=eur) back. The choice is kept in the zn_currency cookie for 90 days.
  */
 final class Currency
 {

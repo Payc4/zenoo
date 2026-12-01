@@ -3,7 +3,7 @@
 - date: '2026-12-01'
   title: 'The shop is hidden; email links open on the member’s own address'
   items:
-    - 'app.myzenoo.com is in US dollars: the plan shows as $9.99 a month there and Stripe Checkout charges dollars ($9.99 is the final price, any tax included). app.zenoo.lt stays in euros. A ?currency=eur or ?currency=usd link switches for 90 days. English now has the US flag.'
+    - 'Dollars for the US outreach: euros stay the default everywhere; a link with ?usd (for example app.myzenoo.com/quiz/?usd) shows the plan as $9.99 a month and Stripe Checkout charges dollars ($9.99 is the final price, any tax included). The choice is remembered for 90 days; ?eur switches back. English now has the US flag.'
     - 'Quiz: tapping an answer no longer makes the screen flicker. Only the answer changes; the screen fades in once, when the next question comes.'
     - 'Email links always open on the member’s own address: a Lithuanian member who asks for a password reset or a quiz link while on app.myzenoo.com gets an app.zenoo.lt link, so it opens in Lithuanian (it used to point to app.myzenoo.com).'
     - 'The coach and course preview pages have Lithuanian, Ukrainian and Polish titles.'

@@ -24,11 +24,10 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  *   be set up in the Stripe account first).
  * With SUBSCRIPTION_PRICE_ID, the Stripe Price itself must be set to "inclusive".
  *
- * US dollars (app.myzenoo.com, App\Payment\Currency): SUBSCRIPTION_PRICE_ID_USD, a USD Stripe Price,
- * if set; otherwise an inline monthly price of SUBSCRIPTION_PRICE_USD (default 9.99) on the same
- * Stripe product as the euro price. Like the euro price it is the final price, any tax included, so
- * everyone on app.myzenoo.com pays $9.99 (EU visitors there too). A USD Price in Stripe should be
- * set to "inclusive" as well.
+ * US dollars (a ?usd link, App\Payment\Currency): SUBSCRIPTION_PRICE_ID_USD, a USD Stripe Price, if
+ * set; otherwise an inline monthly price of SUBSCRIPTION_PRICE_USD (default 9.99) on the same Stripe
+ * product as the euro price. Like the euro price it is the final price, any tax included. A USD
+ * Price in Stripe should be set to "inclusive" as well.
  */
 final class Subscriptions
 {
