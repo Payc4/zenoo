@@ -1,5 +1,10 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-02'
+  title: 'Wording'
+  items:
+    - 'The badge on the trial offer says “Special offer” instead of “Cyber Monday Special”.'
+    - 'Home page, How it works: “All free.” is gone from the third step.'
 - date: '2026-12-01'
   title: 'The shop is hidden; email links open on the member’s own address'
   items:

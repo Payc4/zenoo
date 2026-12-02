@@ -60,7 +60,7 @@ final class TrialTest extends AppTestCase
         $this->client->request('GET', '/trial');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.today-score__ring', '52');
-        $this->assertSelectorTextContains('.trial-badge', 'Cyber Monday Special');
+        $this->assertSelectorTextContains('.trial-badge', 'Special offer');
         $this->assertSelectorTextContains('.trial-terms', 'Free for 30 days, then €9.99 a month.');
 
         // The quiz, the account and logging out stay open; the coach answers XHR with 402.

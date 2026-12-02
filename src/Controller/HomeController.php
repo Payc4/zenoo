@@ -145,7 +145,7 @@ class HomeController extends AbstractController
         return [
             'url' => $this->generateUrl('app_trial_start'),
             'csrf' => $csrf->getToken('trial')->getValue(),
-            'badge' => $subscriptions->showBadge() ? $t('Cyber Monday Special') : null,
+            'badge' => $subscriptions->showBadge() ? $t('Special offer') : null,
             'title' => $t('Your recommendations are ready'),
             'text' => $t('Your recommendations, daily plan and lessons open with the free month.'),
             'start' => $t('Start free trial'),

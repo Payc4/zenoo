@@ -77,7 +77,7 @@ final class Subscriptions
         return $isAdmin || !$this->isEnabled() || ($user !== null && $user->hasActiveSubscription());
     }
 
-    /** The "Cyber Monday Special" badge on the trial, until the end of TRIAL_BADGE_UNTIL (default 7 Dec 2026). */
+    /** The "Special offer" badge on the trial, until the end of TRIAL_BADGE_UNTIL (default 7 Dec 2026). */
     public function showBadge(\DateTimeImmutable $now = new \DateTimeImmutable()): bool
     {
         $until = \DateTimeImmutable::createFromFormat('!Y-m-d', trim((string) $this->badgeUntil) ?: '2026-12-07', new \DateTimeZone('Europe/Vilnius'));

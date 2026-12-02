@@ -33,7 +33,7 @@
   {% endif %}
 
   <section class="card trial-offer" aria-labelledby="offer-h">
-    {% if badge and not lapsed %}<p class="trial-badge">{{ 'Cyber Monday Special'|trans }}</p>{% endif %}
+    {% if badge and not lapsed %}<p class="trial-badge">{{ 'Special offer'|trans }}</p>{% endif %}
     {# Only the first plan has the free month (Subscriptions::trialUsed). #}
     <h2 id="offer-h">{{ lapsed ? 'Restart your plan'|trans : 'One month free'|trans }}</h2>
     <ul class="trial-list">
