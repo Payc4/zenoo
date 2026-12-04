@@ -71,6 +71,9 @@ final class TrialTest extends AppTestCase
             . (new \IntlDateFormatter('en', \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format(new \DateTimeImmutable('+30 days')));
         $this->assertSelectorTextContains('.trust', 'Cancel any time');
         $this->assertSelectorTextContains('.trust', 'Mastercard');
+        // Every "Start free trial" button starts the trial (the top one used to be a link to nowhere).
+        $this->assertSelectorCount(2, 'form[action="/trial/start"] button[type=submit]');
+        $this->assertSelectorNotExists('a[href="#plan"]');
         // Sample reviews are for admins only until real ones are added.
         $this->assertSelectorNotExists('.trial-reviews');
 

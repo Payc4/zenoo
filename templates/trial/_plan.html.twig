@@ -1,5 +1,5 @@
 {# The plan card, shown twice on the trial page (after the chart and after the reviews). #}
-<section class="card plan-card" aria-labelledby="{{ id }}-h">
+<section class="card plan-card" id="{{ id }}" aria-labelledby="{{ id }}-h">
   <h2 id="{{ id }}-h">{{ dog ? 'Your plan for %dog%'|trans({'%dog%': dog.name}) : 'Your ZENOO plan'|trans }}</h2>
   <div class="plan-opt">
     {% if not lapsed %}<p class="plan-opt__ribbon">{{ badge ? 'Special offer'|trans : '%days% days free'|trans({'%days%': days}) }}</p>{% endif %}

@@ -32,7 +32,10 @@
       <li><span class="trial-inside__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h2l1.5-2.5 2 5L15 11h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span><strong>{{ 'Recommendations for a longer, healthier life'|trans }}</strong>{{ 'What to change first, and a daily plan.'|trans }}</span></li>
     </ul>
-    <a class="btn btn-block btn-sun trial-head__cta" href="#plan">{{ lapsed ? 'Start my plan'|trans : 'Start free trial'|trans }}</a>
+    <form method="post" action="{{ path('app_trial_start') }}">
+      <input type="hidden" name="_token" value="{{ csrf_token('trial') }}">
+      <button class="btn btn-block btn-sun trial-head__cta" type="submit" data-track="trial_start">{{ lapsed ? 'Start my plan'|trans : 'Start free trial'|trans }}</button>
+    </form>
     <p class="trial-head__terms">{{ lapsed ? 'Cancel any time in your account'|trans : '%days% days free · Cancel any time'|trans({'%days%': days}) }}</p>
   </div>
 </section>
