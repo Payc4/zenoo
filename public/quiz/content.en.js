@@ -227,7 +227,7 @@ window.ZQ_CONTENT = {
       small: 'No right or wrong answers. Just tell us about your dog.',
     },
     name: { title: 'WHAT’S YOUR DOG’S NAME?', placeholder: 'e.g. Bella' },
-    breed: { title: 'WHAT BREED IS {NAME}?', search: 'Search breeds', mixed: 'Mixed breed or not listed', mixedHint: 'we’ll go by size and type' },
+    breed: { title: 'WHAT BREED IS {NAME}?', search: 'Search breeds', mixed: 'Mixed breed or not listed', mixedHint: 'we’ll go by size and type', more: 'Not in the list? Type to search all {n} breeds.', none: 'No breed found. Choose “Mixed breed or not listed”.' },
     mixed: { title: 'TELL US A BIT MORE ABOUT {NAME}', size: 'Size when fully grown', type: 'Closest type' },
     slideBreed: { tag: 'DID YOU KNOW?', mixedTitle: 'EVERY MIX IS ONE OF A KIND', mixedAlt: 'A mixed-breed dog' },
     age: { title: 'HOW OLD IS {NAME}?', years: 'Years', months: 'Months' },

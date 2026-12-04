@@ -36,12 +36,12 @@ class PagesTest extends AppTestCase
     {
         // styles.css is the ZENOO handoff copy with its fonts served from the site (M8, no Google Fonts); scoring.js was changed on purpose for the
         // 20 Nov 2026 test report (feeding plan follows body shape, puppy growth, score caps: thresholds
-        // to be signed off by a vet). styles.css changed on purpose on 1 Dec 2026: the screen fades in only
-        // for a new question, not on every answer tap (the flicker). The hashes guard against silent edits: update them with any
+        // to be signed off by a vet). styles.css changed on purpose on 1 Dec 2026 (the screen fades in only for a
+        // new question, not on every answer tap) and 4 Dec 2026 (the note under the breed list). The hashes guard against silent edits: update them with any
         // deliberate change. app.js and content.*.js are changed on purpose all the time.
         $expected = [
             'scoring.js' => '1ff6047e83705e0364ef928ee1a2e28461b385e67e5333fd2e31be1126470d53',
-            'styles.css' => '1b372d2e264c7613f118fe920f937a21d8dbb8b8435b0af67b4dc98545d0241d',
+            'styles.css' => '2362084a2c766f3d89bf7d7e95af40c41a27b77154ea857d1d67d471316fe327',
         ];
         foreach ($expected as $file => $hash) {
             $this->assertSame($hash, hash_file('sha256', dirname(__DIR__, 2) . '/public/quiz/' . $file), $file . ' differs from the handoff copy');

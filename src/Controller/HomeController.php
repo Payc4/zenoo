@@ -105,6 +105,11 @@ class HomeController extends AbstractController
                 // The "data sent to Klaviyo" panel on the result is for local testing only.
                 'debug' => (bool) $this->getParameter('kernel.debug'),
                 'emailPhotoBase' => 'https://cdn.shopify.com/s/files/1/0863/5265/8779/files/zq-email-',
+                // Breeds with their own photo in public/quiz/assets/photos (breed-<id>.jpg); the others show
+                // the photo for their size. Photos added later are picked up without a code change.
+                'breedPhotos' => array_map(fn (string $f) => substr(basename($f, '.jpg'), 6), glob($this->getParameter('kernel.project_dir') . '/public/quiz/assets/photos/breed-*.jpg') ?: []),
+                // Where a new breed photo is served from, for the quiz email (the first 26 are on the Shopify CDN).
+                'photoBase' => $request->getSchemeAndHttpHost() . '/quiz/assets/photos/',
                 'quizVersion' => 'site-1',
                 // Quiz → account (QuizAccountController)
                 'accountSubmitUrl' => $this->generateUrl('app_quiz_submit'),

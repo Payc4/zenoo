@@ -233,7 +233,7 @@ window.ZQ_CONTENT = {
       small: 'Nie ma tu dobrych ani złych odpowiedzi. Po prostu opowiedz nam o swoim psie.',
     },
     name: { title: 'JAK MA NA IMIĘ TWÓJ PIES?', placeholder: 'np. Bella' },
-    breed: { title: 'JAKIEJ RASY JEST {NAME}?', search: 'Szukaj rasy', mixed: 'Mieszaniec lub rasy nie ma na liście', mixedHint: 'ocenimy po wielkości i typie' },
+    breed: { title: 'JAKIEJ RASY JEST {NAME}?', search: 'Szukaj rasy', mixed: 'Mieszaniec lub rasy nie ma na liście', mixedHint: 'ocenimy po wielkości i typie', more: 'Nie ma na liście? Wpisz nazwę, by przeszukać wszystkie {n} ras.', none: 'Nie znaleziono rasy. Wybierz „Mieszaniec lub rasy nie ma na liście”.' },
     mixed: { title: 'OPOWIEDZ NAM COŚ WIĘCEJ O SWOIM PSIE ({NAME})', size: 'Wielkość po dorośnięciu', type: 'Najbliższy typ' },
     slideBreed: { tag: 'CZY WIESZ?', mixedTitle: 'KAŻDY MIESZANIEC JEST JEDYNY W SWOIM RODZAJU', mixedAlt: 'Pies mieszaniec' },
     age: { title: 'ILE LAT MA {NAME}?', years: 'Lata', months: 'Miesiące' },

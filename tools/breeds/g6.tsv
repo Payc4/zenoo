@@ -1,0 +1,69 @@
+bloodhound	Bloodhound (St. Hubert Hound)	Šv. Huberto šuo (bladhaundas)	Бладгаунд (собака святого Губерта)	Posokowiec św. Huberta (bloodhound)	36	54	4	be	tracker	bloodhound,saint hubert
+brazilian-tracker	Brazilian Tracker	Brazilų pėdsekys	Бразильський слідопит	Rastreador brasileiro	23	29	4	br	largehound
+billy	Billy	Bilis	Біллі	Billy	25	32	5	fr	largehound
+french-tricolour	French Tricolour Hound	Prancūzų trispalvis skalikas	Французька триколірна гонча	Gończy francuski trójbarwny	27	33	5	fr	largehound
+french-white-black	French White and Black Hound	Prancūzų baltai juodas skalikas	Французька біло-чорна гонча	Gończy francuski biało-czarny	30	35	5	fr	largehound
+french-white-orange	French White and Orange Hound	Prancūzų baltai oranžinis skalikas	Французька біло-оранжева гонча	Gończy francuski biało-pomarańczowy	30	35	5	fr	largehound
+gascon-saintongeois	Gascon Saintongeois	Gaskonės-Sentonžo skalikas	Гасконсько-сентонжська гонча	Gończy gaskońsko-saintongeois	30	32	5	fr	largehound
+grand-griffon-vendeen	Grand Griffon Vendéen	Didysis Vandėjos grifonas	Великий вандейський грифон	Grand griffon vendéen	30	35	5	fr	largehound
+gaf-tricolour	Great Anglo-French Tricolour Hound	Didysis anglų-prancūzų trispalvis skalikas	Велика англо-французька триколірна гонча	Duży anglo-francuski gończy trójbarwny	30	35	5	fr	largehound
+gaf-white-orange	Great Anglo-French White and Orange Hound	Didysis anglų-prancūzų baltai oranžinis skalikas	Велика англо-французька біло-оранжева гонча	Duży anglo-francuski gończy biało-pomarańczowy	30	35	5	fr	largehound
+gaf-white-black	Great Anglo-French White and Black Hound	Didysis anglų-prancūzų baltai juodas skalikas	Велика англо-французька біло-чорна гонча	Duży anglo-francuski gończy biało-czarny	30	35	5	fr	largehound
+grand-bleu	Grand Bleu de Gascogne	Didysis mėlynasis Gaskonės skalikas	Велика гасконська блакитна гонча	Duży gończy gaskoński	32	40	5	fr	largehound
+poitevin	Poitevin	Puatevenas	Пуатевен	Gończy z Poitou	30	35	5	fr	largehound
+english-foxhound	English Foxhound	Anglų fokshaundas	Англійський фоксгаунд	Foxhound angielski	29	34	5	gb	foxhound	foxhound
+otterhound	Otterhound	Oterhaundas	Оттергаунд	Otterhound	30	55	4	gb	packhound
+ogar	Polish Hound (Ogar Polski)	Lenkų ogaras	Польський огар	Ogar polski	25	32	4	pl	largehound	ogar
+american-foxhound	American Foxhound	Amerikiečių fokshaundas	Американський фоксгаунд	Foxhound amerykański	29	34	5	us	foxhound	foxhound
+coonhound	Black and Tan Coonhound	Juodai rusvas kunhaundas	Чорно-підпалий кунгаунд	Coonhound czarny podpalany	25	34	4	us	largehound	coonhound
+brandlbracke	Austrian Black and Tan Hound	Austrų juodai rusvas skalikas	Австрійська чорно-підпала гонча	Gończy austriacki	15	22	4	at	packhound	brandlbracke
+styrian-hound	Styrian Coarse-haired Hound	Štirijos šiurkščiaplaukis skalikas	Штирійська жорсткошерста гонча	Gończy styryjski szorstkowłosy	15	18	4	at	largehound
+tyrolean-hound	Tyrolean Hound	Tirolio skalikas	Тірольська гонча	Gończy tyrolski	15	22	4	at	packhound	tiroler bracke
+barak	Bosnian Coarse-haired Hound (Barak)	Bosnių šiurkščiaplaukis skalikas (barakas)	Боснійська жорсткошерста гонча (барак)	Gończy bośniacki szorstkowłosy (barak)	16	24	4	ba	packhound
+istrian-short	Istrian Short-haired Hound	Istrijos trumpaplaukis skalikas	Істрійська короткошерста гонча	Gończy istryjski krótkowłosy	14	20	4	hr	packhound
+istrian-wire	Istrian Coarse-haired Hound	Istrijos šiurkščiaplaukis skalikas	Істрійська жорсткошерста гонча	Gończy istryjski szorstkowłosy	16	24	4	hr	packhound
+posavac	Posavatz Hound	Posavos skalikas	Посавська гонча	Gończy posawski	16	24	4	hr	packhound
+finnish-hound	Finnish Hound	Suomių skalikas	Фінська гонча	Gończy fiński	20	35	4	fi	packhound
+ariegeois	Ariégeois	Arježo skalikas	Ар'єжуа	Gończy z Ariège	25	30	5	fr	packhound
+artois-hound	Artois Hound	Artua skalikas	Артуазька гонча	Gończy z Artois	25	30	4	fr	packhound
+beagle-harrier	Beagle-Harrier	Biglis-harjeras	Бігль-гар'єр	Beagle harrier	19	21	5	fr	packhound
+griffon-bleu	Blue Gascony Griffon	Mėlynasis Gaskonės grifonas	Блакитний гасконський грифон	Gryfon gaskoński niebieski	17	19	4	fr	packhound
+briquet-griffon	Briquet Griffon Vendéen	Vandėjos briketas grifonas	Брике-грифон вандейський	Średni gryfon vendéen	22	24	4	fr	packhound
+griffon-fauve	Fawn Brittany Griffon	Rusvasis Bretanės grifonas	Рудий бретонський грифон	Gryfon płowy bretoński	18	22	4	fr	packhound
+griffon-nivernais	Griffon Nivernais	Nivernė grifonas	Ніверне грифон	Gryfon z Nivernais	23	25	4	fr	largehound
+anglo-francais-petite	Medium-sized Anglo-French Hound	Mažasis anglų-prancūzų skalikas	Середня англо-французька гонча	Średni anglo-francuski gończy	16	20	5	fr	packhound
+porcelaine	Porcelaine	Porselenas	Порселен	Gończy porcelanowy	25	28	5	fr	packhound
+petit-bleu	Petit Bleu de Gascogne	Mažasis mėlynasis Gaskonės skalikas	Мала гасконська блакитна гонча	Mały gończy gaskoński	18	23	5	fr	packhound
+harrier	Harrier	Harjeras	Гар'єр	Harrier	20	27	5	gb	packhound
+hellenic-hound	Hellenic Hound	Graikų skalikas	Грецька гонча	Gończy grecki	17	20	4	gr	packhound
+transylvanian-hound	Transylvanian Hound	Transilvanijos skalikas	Трансильванська гонча	Gończy węgierski (siedmiogrodzki)	25	35	4	hu	largehound	erdelyi kopo
+segugio-rough	Italian Rough-haired Segugio	Italų šiurkščiaplaukis segugis	Італійський жорсткошерстий сегуджіо	Gończy włoski szorstkowłosy	18	28	4	it	packhound	segugio
+segugio-short	Italian Short-haired Segugio	Italų trumpaplaukis segugis	Італійський короткошерстий сегуджіо	Gończy włoski krótkowłosy	18	28	4	it	packhound	segugio
+montenegrin-hound	Montenegrin Mountain Hound	Juodkalnijos kalnų skalikas	Чорногорська гірська гонча	Gończy czarnogórski	20	25	4	me	packhound
+halden-hound	Halden Hound	Haldeno skalikas	Гальденська гонча	Gończy haldeński	23	29	4	no	packhound
+hygen-hound	Hygen Hound	Hygeno skalikas	Гюгенська гонча	Gończy Hygena	20	25	4	no	packhound
+dunker	Norwegian Hound (Dunker)	Norvegų skalikas (dunkeris)	Норвезька гонча (дункер)	Gończy norweski (dunker)	16	25	4	no	packhound
+gonczy-polski	Polish Hunting Dog (Gończy Polski)	Lenkų medžioklinis skalikas	Польська гонча	Gończy polski	20	32	4	pl	largehound
+serbian-hound	Serbian Hound	Serbų skalikas	Сербська гонча	Gończy serbski	20	25	4	rs	packhound
+serbian-tricolour	Serbian Tricolour Hound	Serbų trispalvis skalikas	Сербська триколірна гонча	Gończy serbski trójbarwny	20	25	4	rs	packhound
+slovakian-hound	Slovakian Hound	Slovakų skalikas	Словацький копов	Gończy słowacki	15	20	4	sk	largehound	kopov
+spanish-hound	Spanish Hound (Sabueso Español)	Ispanų skalikas	Іспанська гонча	Gończy hiszpański	20	27	4	es	packhound	sabueso
+hamiltonstovare	Hamiltonstövare	Hamiltono skalikas	Гамільтонстеваре	Gończy Hamiltona	23	27	4	se	packhound
+schillerstovare	Schillerstövare	Šilerio skalikas	Шиллерстеваре	Gończy Schillera	18	25	4	se	packhound
+smalandsstovare	Smålandsstövare	Smalando skalikas	Смоландстеваре	Gończy smalandzki	15	20	4	se	packhound
+swiss-hound	Swiss Hound	Šveicarų skalikas	Швейцарська гонча	Gończy szwajcarski	15	20	4	ch	packhound	schweizer laufhund
+basset-fauve	Basset Fauve de Bretagne	Bretanės rusvasis basetas	Рудий бретонський басет	Basset bretoński	14	18	4	fr	packhound
+basset-bleu	Basset Bleu de Gascogne	Mėlynasis Gaskonės basetas	Блакитний гасконський басет	Basset gaskoński	16	20	3	fr	packhound
+gbgv	Grand Basset Griffon Vendéen	Didysis Vandėjos basetas grifonas	Великий вандейський басет-грифон	Duży basset gryfon vendeeński	18	20	4	fr	packhound
+basset-artesien	Basset Artésien Normand	Artua-Normandijos basetas	Нормандсько-артуазький басет	Basset artezyjsko-normandzki	14	17	3	fr	packhound
+pbgv	Petit Basset Griffon Vendéen	Mažasis Vandėjos basetas grifonas	Малий вандейський басет-грифон	Mały basset gryfon vendeeński	14	18	4	fr	packhound	pbgv
+german-hound	German Hound (Deutsche Bracke)	Vokiečių skalikas	Німецька гонча (дойче бракке)	Gończy niemiecki	16	18	4	de	packhound	bracke
+westphalian-dachsbracke	Westphalian Dachsbracke	Vestfalijos taksinis skalikas	Вестфальська таксоподібна гонча	Westfalski krótkonożny gończy	13	18	4	de	packhound
+basset-hound	Basset Hound	Baseto skalikas	Басет-гаунд	Basset hound	20	29	2	gb	packhound	basset
+drever	Drever	Dreveris	Древер	Drever	14	16	4	se	packhound
+small-swiss-hound	Small Swiss Hound	Mažasis šveicarų skalikas	Малий швейцарський гончак	Mały gończy szwajcarski	12	18	4	ch	packhound	niederlaufhund
+alpine-dachsbracke	Alpine Dachsbracke	Alpių taksinis skalikas	Альпійська таксоподібна гонча	Alpejski gończy krótkonożny	15	18	4	at	tracker
+bavarian-mountain	Bavarian Mountain Scent Hound	Bavarijos kalnų pėdsekys	Баварська гірська гонча	Bawarski posokowiec górski	20	30	4	de	tracker
+hanoverian	Hanoverian Scent Hound	Hanoverio pėdsekys	Ганноверська гонча	Posokowiec hanowerski	30	45	4	de	tracker
+dalmatian	Dalmatian	Dalmatinas	Далматинець	Dalmatyńczyk	24	32	5	hr	carriage	dalmatian
+rhodesian	Rhodesian Ridgeback	Rodezijos ridžbekas	Родезійський ріджбек	Rhodesian ridgeback	32	41	4	za	biggame	ridgeback

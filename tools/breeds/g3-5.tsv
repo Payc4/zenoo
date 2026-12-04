@@ -1,0 +1,80 @@
+australian-terrier	Australian Terrier	Australų terjeras	Австралійський тер'єр	Australian terrier	6	7	4	au	terrier
+silky-terrier	Australian Silky Terrier	Australų šilkinis terjeras	Австралійський шовковистий тер'єр	Australian silky terrier	3.5	5	3	au	ratter	silky
+airedale	Airedale Terrier	Erdelterjeras	Ердельтер'єр	Airedale terrier	18	29	4	gb	terrier	airedale
+bedlington	Bedlington Terrier	Bedlingtono terjeras	Бедлінгтон-тер'єр	Bedlington terrier	8	10	4	gb	terrier
+border-terrier	Border Terrier	Borderterjeras	Бордер-тер'єр	Border terrier	5	7	4	gb	terrier
+fox-smooth	Smooth Fox Terrier	Lygiaplaukis foksterjeras	Гладкошерстий фокстер'єр	Foksterier krótkowłosy	7	9	5	gb	terrier	fox terrier
+fox-wire	Wire Fox Terrier	Šiurkščiaplaukis foksterjeras	Жорсткошерстий фокстер'єр	Foksterier szorstkowłosy	7	9	5	gb	terrier	fox terrier
+lakeland	Lakeland Terrier	Leiklando terjeras	Лейкленд-тер'єр	Lakeland terrier	7	8	4	gb	terrier
+manchester	Manchester Terrier	Mančesterio terjeras	Манчестер-тер'єр	Manchester terrier	5	10	4	gb	ratter
+parson-russell	Parson Russell Terrier	Parson Raselo terjeras	Парсон-рассел-тер'єр	Parson russell terrier	6	9	5	gb	terrier	parson
+welsh-terrier	Welsh Terrier	Velso terjeras	Вельштер'єр	Welsh terrier	9	10	4	gb	terrier
+cairn	Cairn Terrier	Kerno terjeras	Керн-тер'єр	Cairn terrier	6	8	4	gb	terrier
+dandie	Dandie Dinmont Terrier	Dandi Dinmonto terjeras	Денді-динмонт-тер'єр	Dandie dinmont terrier	8	11	3	gb	terrier
+norfolk	Norfolk Terrier	Norfolko terjeras	Норфолк-тер'єр	Norfolk terrier	5	6	4	gb	ratter
+norwich	Norwich Terrier	Noridžo terjeras	Норвіч-тер'єр	Norwich terrier	5	6	4	gb	ratter
+scottie	Scottish Terrier	Škotų terjeras	Скотч-тер'єр	Szkocki terier	8.5	10.5	3	gb	terrier	scottie
+sealyham	Sealyham Terrier	Silihemo terjeras	Сіліхем-тер'єр	Sealyham terrier	8	9	3	gb	terrier
+skye	Skye Terrier	Skajaus terjeras	Скай-тер'єр	Skye terrier	8	11	3	gb	terrier
+westie	West Highland White Terrier	Vakarų Škotijos baltasis terjeras	Вест-хайленд-вайт-тер'єр	West highland white terrier	6	10	4	gb	terrier	westie
+bull-terrier	Bull Terrier	Bulterjeras	Бультер'єр	Bulterier	20	35	4	gb	molosser
+mini-bull-terrier	Miniature Bull Terrier	Nykštukinis bulterjeras	Мініатюрний бультер'єр	Bulterier miniaturowy	9	15	4	gb	molosser
+english-toy-terrier	English Toy Terrier	Anglų toiterjeras	Англійський той-тер'єр	English toy terrier	2.7	3.6	3	gb	ratter
+glen-terrier	Irish Glen of Imaal Terrier	Airių Glen of Imal terjeras	Ірландський глен-оф-імал-тер'єр	Irish glen of imaal terrier	14	16	3	ie	terrier	glen
+wheaten	Irish Soft Coated Wheaten Terrier	Airių minkštaplaukis kviečių spalvos terjeras	Ірландський м'якошерстий пшеничний тер'єр	Irish soft coated wheaten terrier	13	20	4	ie	farm	wheaten
+irish-terrier	Irish Terrier	Airių terjeras	Ірландський тер'єр	Terier irlandzki	11	12	4	ie	terrier
+kerry-blue	Kerry Blue Terrier	Kerio blue terjeras	Керрі-блю-тер'єр	Kerry blue terrier	15	18	4	ie	farm
+japanese-terrier	Japanese Terrier	Japonų terjeras	Японський тер'єр	Terier japoński	2	4	3	jp	companion	nihon teria
+brazilian-terrier	Brazilian Terrier	Brazilų terjeras	Бразильський тер'єр	Terier brazylijski	7	10	5	br	ratter
+jagdterrier	German Hunting Terrier	Vokiečių medžioklinis terjeras	Німецький ягдтер'єр	Niemiecki terier myśliwski	7.5	10	5	de	terrier	jagdterrier,jagd
+czech-terrier	Czech Terrier	Čekų terjeras	Чеський тер'єр	Terier czeski	6	10	3	cz	terrier	cesky
+amstaff	American Staffordshire Terrier	Amerikiečių stafordšyro terjeras	Американський стафордширський тер'єр	Amerykański staffordshire terier	18	32	4	us	molosser	amstaff,am staff
+dachshund-mini	Miniature Dachshund	Nykštukinis taksas	Мініатюрна такса	Jamnik miniaturowy	4	5.5	3	de	terrier	miniature dachshund,teckel,taksas
+dachshund-rabbit	Rabbit Dachshund (Kaninchen)	Triušinis taksas	Кролича такса	Jamnik króliczy	3	4	3	de	terrier	kaninchen,teckel,taksas
+canadian-eskimo	Canadian Eskimo Dog	Kanados eskimų šuo	Канадський ескімоський собака	Kanadyjski pies eskimoski	20	40	5	ca	sled
+greenland	Greenland Dog	Grenlandijos šuo	Гренландський собака	Pies grenlandzki	27	32	5	gl	sled
+malamute	Alaskan Malamute	Aliaskos malamutas	Аляскинський маламут	Alaskan malamute	34	39	5	us	sled	malamute
+finnish-spitz	Finnish Spitz	Suomių špicas	Фінський шпіц	Szpic fiński	7	13	4	fi	nordichunt
+karelian-bear	Karelian Bear Dog	Karelijos lokių šuo	Карельський ведмежий собака	Karelski pies na niedźwiedzie	17	28	5	fi	nordichunt
+elkhound-black	Norwegian Elkhound (black)	Norvegų juodasis briedžių šuo	Норвезький чорний елкгунд	Norweski czarny pies na łosie	18	22	4	no	nordichunt	elkhound
+elkhound-grey	Norwegian Elkhound (grey)	Norvegų pilkasis briedžių šuo	Норвезький сірий елкгунд	Norweski szary pies na łosie	20	25	4	no	nordichunt	elkhound
+lundehund	Norwegian Lundehund	Norvegų lundehundas	Норвезький лундехунд	Lundehund	6	7	4	no	nordichunt
+east-siberian-laika	East Siberian Laika	Rytų Sibiro laika	Східносибірська лайка	Łajka wschodniosyberyjska	18	23	5	ru	nordichunt	laika
+russo-european-laika	Russian-European Laika	Rusų-europinė laika	Російсько-європейська лайка	Łajka rosyjsko-europejska	18	23	5	ru	nordichunt	laika
+west-siberian-laika	West Siberian Laika	Vakarų Sibiro laika	Західносибірська лайка	Łajka zachodniosyberyjska	18	23	5	ru	nordichunt	laika
+jamthund	Swedish Elkhound (Jämthund)	Švedų briedžių šuo (jemthundas)	Шведський елкгунд (ємтхунд)	Szwedzki pies na łosie (jämthund)	25	35	5	se	nordichunt	jamthund
+norrbottenspitz	Norrbottenspitz	Norbotenšpicas	Норботтеншпіц	Szpic z Norrbotten	11	15	4	se	nordichunt
+finnish-lapphund	Finnish Lapphund	Suomių laplandų šuo	Фінський лаппхунд	Fiński lapphund	15	24	4	fi	reindeer	lapphund
+lapponian-herder	Lapponian Herder	Laplandų elnių šuo	Лапландський оленячий собака	Lapoński pies pasterski	25	30	4	fi	reindeer
+icelandic-sheepdog	Icelandic Sheepdog	Islandų aviganis	Ісландська вівчарка	Szpic islandzki	9	14	4	is	herd
+buhund	Norwegian Buhund	Norvegų buhundas	Норвезький бухунд	Norweski buhund	12	18	4	no	herd
+swedish-lapphund	Swedish Lapphund	Švedų laplandų šuo	Шведський лаппхунд	Szwedzki lapphund	15	21	4	se	reindeer	lapphund
+vallhund	Swedish Vallhund	Švedų valhundas	Шведський вальхунд	Szwedzki vallhund	9	14	4	se	cattle
+keeshond	German Spitz (Keeshond / Wolfspitz)	Vokiečių vilkšpicas (keeshondas)	Вольфшпіц (кеесхонд)	Szpic wilczy (keeshond)	15	25	3	de	spitzwatch	keeshond,wolfspitz,spitz,spicas
+spitz-giant	German Spitz (giant)	Didysis vokiečių špicas	Великий німецький шпіц	Szpic niemiecki duży	13	20	3	de	spitzwatch	spitz,grossspitz,spicas
+spitz-medium	German Spitz (medium)	Vidutinis vokiečių špicas	Середній німецький шпіц	Szpic niemiecki średni	7	11	3	de	spitzwatch	spitz,mittelspitz,spicas
+spitz-mini	German Spitz (miniature)	Mažasis vokiečių špicas	Малий німецький шпіц	Szpic niemiecki mały	4	6	3	de	spitzwatch	spitz,kleinspitz,spicas
+volpino	Volpino Italiano	Italų volpinas	Італійський вольпіно	Szpic włoski (volpino)	4	5	3	it	spitzwatch
+chow-chow	Chow Chow	Čau čau	Чау-чау	Chow chow	20	32	2	cn	guard	chow
+eurasier	Eurasier	Eurazieris	Євразієр	Eurasier	18	32	3	de	companion
+akita	Akita	Akita inu	Акіта-іну	Akita	32	50	3	jp	asianhunt	akita inu
+american-akita	American Akita	Amerikiečių akita	Американська акіта	Akita amerykańska	32	59	3	jp	asianhunt	akita
+hokkaido	Hokkaido	Hokaido	Хоккайдо	Hokkaido	20	30	4	jp	asianhunt
+japanese-spitz	Japanese Spitz	Japonų špicas	Японський шпіц	Szpic japoński	5	10	3	jp	companion	spitz
+kai	Kai	Kai inu	Кай-кен	Kai	11	25	4	jp	asianhunt	kai ken
+kishu	Kishu	Kišiu	Кішу	Kishu	13	27	4	jp	asianhunt
+shiba	Shiba	Šiba inu	Сіба-іну	Shiba	8	11	4	jp	asianhunt	shiba inu
+shikoku	Shikoku	Šikoku	Сікоку	Shikoku	15	25	4	jp	asianhunt
+jindo	Korean Jindo	Korėjos džindo šuo	Корейський чиндо	Jindo koreański	15	23	4	kr	asianhunt
+bangkaew	Thai Bangkaew Dog	Tailando bangkeo šuo	Тайський бангкео	Thai bangkaew dog	16	27	4	th	guard
+basenji	Basenji	Basendžis	Басенджі	Basenji	9.5	11	4	caf	primitive
+canaan	Canaan Dog	Kanaano šuo	Ханаанський собака	Pies kanaański	18	25	4	il	guard
+pharaoh	Pharaoh Hound	Faraono šuo	Фараонів собака	Pies faraona	20	25	4	mt	primitive
+xolo	Mexican Hairless Dog (Xoloitzcuintle)	Meksikos plikasis šuo (ksoloickuintlis)	Мексиканська гола собака (ксолоїтцкуїнтлі)	Nagi pies meksykański (xoloitzcuintle)	4	25	3	mx	companion	xolo,xoloitzcuintli
+peruvian	Peruvian Hairless Dog	Peru plikasis šuo	Перуанська гола собака	Nagi pies peruwiański	4	25	3	pe	companion
+cirneco	Cirneco dell'Etna	Etnos cirnekas	Чирнеко-дель-етна	Cirneco dell'etna	8	12	4	it	primitive
+podengo	Portuguese Podengo	Portugalų podengas	Португальський поденгу	Podenco portugalski	4	30	4	pt	primitive
+canarian-warren	Canarian Warren Hound	Kanarų podenkas	Канарський поденко	Podenco kanaryjski	16	22	5	es	primitive	podenco canario
+ibizan	Ibizan Hound	Ibisos podenkas	Івісський поденко	Podenco z Ibizy	20	25	5	es	primitive	podenco ibicenco
+taiwan-dog	Taiwan Dog	Taivano šuo	Тайванський собака	Pies tajwański	12	18	4	tw	primitive	formosan
+thai-ridgeback	Thai Ridgeback	Tailando ridžbekas	Тайський ріджбек	Thai ridgeback dog	16	34	4	th	guard

@@ -1,0 +1,95 @@
+kelpie	Australian Kelpie	Australų kelpis	Австралійський келпі	Kelpie australijski	11	20	5	au	herd	kelpie
+malinois	Belgian Shepherd (Malinois)	Belgų aviganis (malinua)	Бельгійська вівчарка (малінуа)	Owczarek belgijski malinois	20	30	5	be	herd	malinois,malinua,belgian
+groenendael	Belgian Shepherd (Groenendael)	Belgų aviganis (grunendalis)	Бельгійська вівчарка (грюнендаль)	Owczarek belgijski groenendael	20	30	5	be	herd	groenendael,belgian
+tervueren	Belgian Shepherd (Tervueren)	Belgų aviganis (tervurenas)	Бельгійська вівчарка (тервюрен)	Owczarek belgijski tervueren	20	30	5	be	herd	tervueren,tervuren,belgian
+laekenois	Belgian Shepherd (Laekenois)	Belgų aviganis (lakenua)	Бельгійська вівчарка (лакенуа)	Owczarek belgijski laekenois	20	30	5	be	herd	laekenois,belgian
+schipperke	Schipperke	Šipkė	Шипперке	Schipperke	3	9	4	be	guard	schipperke
+croatian-shepherd	Croatian Shepherd Dog	Kroatų aviganis	Хорватська вівчарка	Owczarek chorwacki	13	20	5	hr	herd
+cz-wolfdog	Czechoslovakian Wolfdog	Čekoslovakų vilkšunis	Чехословацький вовчак	Czechosłowacki wilczak	20	32	5	cs	working	wolfdog,vlcak
+beauceron	Beauceron	Bosų aviganis (boseronas)	Босерон	Owczarek francuski beauceron	30	45	5	fr	herd	beauceron
+briard	Briard	Briaras	Бріар	Owczarek francuski briard	30	45	4	fr	herd	briard
+pyrenean-shepherd-long	Pyrenean Sheepdog (long-haired)	Ilgaplaukis Pirėnų aviganis	Довгошерста піренейська вівчарка	Owczarek pirenejski długowłosy	8	15	5	fr	herd
+picardy-shepherd	Picardy Sheepdog	Pikardijos aviganis	Пікардійська вівчарка	Owczarek pikardyjski	23	32	4	fr	herd	berger picard
+pyrenean-shepherd-smooth	Pyrenean Sheepdog (smooth-faced)	Trumpaplaukis Pirėnų aviganis	Короткошерста піренейська вівчарка	Owczarek pirenejski o krótkiej sierści na kufie	8	15	5	fr	herd
+bearded-collie	Bearded Collie	Barzdotasis koli	Бородатий колі	Bearded collie	18	27	5	gb	herd	beardie
+collie-rough	Rough Collie	Ilgaplaukis koli	Довгошерстий колі	Owczarek szkocki długowłosy	18	30	4	gb	herd	collie,lassie
+collie-smooth	Smooth Collie	Trumpaplaukis koli	Короткошерстий колі	Owczarek szkocki krótkowłosy	18	30	4	gb	herd	collie
+oes	Old English Sheepdog	Senoji anglų avių šuo (bobteilas)	Староанглійська вівчарка (бобтейл)	Owczarek staroangielski bobtail	27	45	4	gb	herd	bobtail
+sheltie	Shetland Sheepdog	Šetlando aviganis	Шелті	Owczarek szetlandzki	6	12	4	gb	herd	sheltie
+komondor	Komondor	Komondoras	Комондор	Komondor	40	60	3	hu	flockguard
+kuvasz	Kuvasz	Kuvasas	Кувас	Kuvasz	30	52	3	hu	flockguard
+mudi	Mudi	Mudis	Муді	Mudi	8	13	5	hu	herd
+puli	Puli	Pulis	Пулі	Puli	10	15	4	hu	herd
+pumi	Pumi	Pumis	Пумі	Pumi	8	15	5	hu	herd
+maremma	Maremma and Abruzzes Sheepdog	Abrucų-Maremos aviganis	Мареммо-абруцька вівчарка	Owczarek maremmańsko-abruzyjski	30	45	3	it	flockguard	maremma
+bergamasco	Bergamasco Shepherd	Bergamo aviganis	Бергамська вівчарка	Owczarek bergamaski	26	38	3	it	herd
+pon	Polish Lowland Sheepdog	Lenkų žemumų aviganis	Польська низинна вівчарка	Polski owczarek nizinny	14	22	4	pl	herd	pon
+tatra	Polish Tatra Sheepdog	Lenkų Tatrų aviganis	Польська татранська вівчарка	Polski owczarek podhalański	36	59	3	pl	flockguard	podhalan
+portuguese-sheepdog	Portuguese Sheepdog	Portugalų aviganis	Португальська вівчарка	Owczarek portugalski	17	27	4	pt	herd
+carpathian	Romanian Carpathian Shepherd	Rumunų Karpatų aviganis	Румунська карпатська вівчарка	Owczarek rumuński karpacki	35	55	3	ro	flockguard
+mioritic	Romanian Mioritic Shepherd	Rumunų Mioricos aviganis	Румунська міорицька вівчарка	Owczarek rumuński mioritic	40	60	3	ro	flockguard
+south-russian	South Russian Shepherd	Pietų Rusijos aviganis	Південноросійська вівчарка	Owczarek południoworosyjski	45	55	3	ru	flockguard
+chuvach	Slovakian Chuvach	Slovakų čiuvačas	Словацький чувач	Czuwacz słowacki	31	44	3	sk	flockguard	cuvac
+catalan-sheepdog	Catalan Sheepdog	Katalonų aviganis	Каталонська вівчарка	Owczarek kataloński	16	20	4	es	herd	gos d'atura
+majorca-shepherd	Majorca Shepherd Dog	Maljorkos aviganis	Майоркська вівчарка	Owczarek majorkański	35	40	3	es	flockguard	ca de bestiar
+white-swiss	White Swiss Shepherd	Baltasis šveicarų aviganis	Біла швейцарська вівчарка	Biały owczarek szwajcarski	25	40	4	ch	herd	white shepherd
+schapendoes	Dutch Schapendoes	Olandų šapendusas	Нідерландський шапендус	Holenderski owczarek schapendoes	12	20	4	nl	herd
+dutch-shepherd	Dutch Shepherd	Olandų aviganis	Нідерландська вівчарка	Owczarek holenderski	23	32	5	nl	herd
+saarloos	Saarloos Wolfdog	Sarlo vilkšunis	Вовчак Сарлоса	Wilczak saarlooski	30	45	4	nl	working	wolfdog
+cattle-dog	Australian Cattle Dog	Australų galvijų šuo	Австралійський пастуший собака	Australijski pies pasterski	15	22	5	au	cattle	heeler,blue heeler
+bouvier-ardennes	Bouvier des Ardennes	Ardėnų buvjė	Арденський був'є	Bouvier des Ardennes	22	35	4	be	cattle
+bouvier-flandres	Bouvier des Flandres	Flandrijos buvjė	Фландрський був'є	Bouvier des Flandres	27	40	4	befr	cattle
+corgi-cardigan	Welsh Corgi Cardigan	Velso korgis kardiganas	Вельш-коргі кардиган	Welsh corgi cardigan	11	17	4	gb	cattle	corgi
+corgi-pembroke	Welsh Corgi Pembroke	Velso korgis pembrokas	Вельш-коргі пемброк	Welsh corgi pembroke	10	14	4	gb	cattle	corgi
+affenpinscher	Affenpinscher	Afenpinčeris	Афенпінчер	Affenpinscher	3	6	3	de	ratter
+austrian-pinscher	Austrian Pinscher	Austrų pinčeris	Австрійський пінчер	Pinczer austriacki	12	18	4	at	farm
+farmdog	Danish-Swedish Farmdog	Danų-švedų ūkio šuo	Датсько-шведський фермерський собака	Duńsko-szwedzki pies gospodarski	7	12	4	dkse	farm
+dobermann	Dobermann	Dobermanas	Доберман	Doberman	32	45	5	de	guard	doberman,dobermann
+german-pinscher	German Pinscher	Vokiečių pinčeris	Німецький пінчер	Pinczer średni	11	20	4	de	farm	pinscher
+min-pinscher	Miniature Pinscher	Nykštukinis pinčeris	Мініатюрний пінчер (цвергпінчер)	Pinczer miniaturowy	4	6	4	de	ratter	zwergpinscher,min pin
+giant-schnauzer	Giant Schnauzer	Didysis šnauceris	Різеншнауцер	Sznaucer olbrzym	35	47	5	de	guard	riesenschnauzer
+schnauzer	Standard Schnauzer	Vidutinis šnauceris	Мітельшнауцер	Sznaucer średni	14	20	4	de	farm	mittelschnauzer,schnauzer
+smoushond	Dutch Smoushond	Olandų smoushondas	Нідерландський смоусхонд	Smoushond holenderski	9	10	3	nl	ratter
+black-russian	Black Russian Terrier	Rusų juodasis terjeras	Російський чорний тер'єр	Czarny terier rosyjski	45	60	3	ru	working
+dogo-argentino	Dogo Argentino	Argentinos dogas	Аргентинський дог	Dog argentyński	40	45	4	ar	biggame
+fila	Fila Brasileiro	Brazilų fila	Бразильська філа	Fila brasileiro	40	75	3	br	molosser
+shar-pei	Shar Pei	Šarpėjus	Шарпей	Shar pei	18	29	2	cn	guard	sharpei
+broholmer	Broholmer	Broholmeris	Брохольмер	Broholmer	40	70	2	dk	guard
+dogue-bordeaux	Dogue de Bordeaux	Bordo dogas	Бордоський дог	Dog z Bordeaux	45	68	2	fr	molosser	bordeaux
+boxer	Boxer	Bokseris	Боксер	Bokser	25	35	4	de	guard
+great-dane	Great Dane	Vokiečių dogas	Німецький дог	Dog niemiecki	50	90	3	de	molosser	dane,deutsche dogge
+rottweiler	Rottweiler	Rotveileris	Ротвейлер	Rottweiler	38	60	3	de	cattle	rottie,rotti
+bulldog	English Bulldog	Anglų buldogas	Англійський бульдог	Buldog angielski	22	25	1	gb	molosser	bulldog
+bullmastiff	Bullmastiff	Bulmastifas	Бульмастиф	Bullmastiff	41	59	2	gb	guard
+mastiff	English Mastiff	Anglų mastifas	Англійський мастиф	Mastif angielski	70	100	2	gb	molosser	mastiff
+cane-corso	Cane Corso	Italų korsų šuo (kane korso)	Кане-корсо	Cane corso	40	50	3	it	molosser	corso
+neapolitan	Neapolitan Mastiff	Neapolio mastifas	Неаполітанський мастиф	Mastif neapolitański	50	70	2	it	molosser	mastino
+tosa	Tosa	Tosa inu	Тоса-іну	Tosa	36	61	2	jp	molosser	tosa inu
+sao-miguel	Saint Miguel Cattle Dog	San Miguelio galvijų šuo	Азорський пастуший собака	Pies z Azorów	20	35	4	pt	cattle	fila de sao miguel
+ca-de-bou	Majorca Mastiff (Ca de Bou)	Maljorkos mastifas (ka de bou)	Майоркський мастиф (ка-де-бо)	Mastif majorkański (ca de bou)	30	38	3	es	guard	ca de bou
+presa-canario	Presa Canario	Kanarų dogas	Канарський дог	Dog kanaryjski	40	65	3	es	molosser	presa
+cimarron	Uruguayan Cimarron	Urugvajaus simaronas	Уругвайський сімаррон	Cimarron urugwajski	33	45	4	uy	working
+tornjak	Tornjak	Tornjakas	Торняк	Tornjak	35	60	3	bahr	flockguard
+newfoundland	Newfoundland	Niufaundlendas	Ньюфаундленд	Nowofundland	50	70	2	ca	waterrescue	newfie
+pyrenean-mountain	Pyrenean Mountain Dog	Pirėnų kalnų šuo	Піренейський гірський собака	Pirenejski pies górski	40	60	2	fr	flockguard	great pyrenees,patou
+hovawart	Hovawart	Hovavartas	Ховаварт	Hovawart	25	45	4	de	guard
+leonberger	Leonberger	Leonbergeris	Леонбергер	Leonberger	45	75	3	de	guard
+landseer	Landseer	Landsyras	Ландсір	Landseer	50	70	3	dech	waterrescue
+aidi	Atlas Mountain Dog (Aidi)	Atlaso kalnų šuo (aidi)	Атласький гірський собака (аїді)	Pies z Gór Atlas (aidi)	23	30	4	ma	flockguard
+sharplanina	Sharplanina Shepherd	Šarplaninacas	Шарпланинська вівчарка	Owczarek jugosłowiański szarplaninac	35	50	3	mkrs	flockguard	sarplaninac
+castro-laboreiro	Castro Laboreiro Dog	Kastro Laboreiro šuo	Кастро-лабореро	Pies z Castro Laboreiro	25	40	3	pt	flockguard
+estrela	Estrela Mountain Dog	Estrelos kalnų šuo	Естрельська вівчарка	Owczarek z Serra da Estrela	35	60	3	pt	flockguard
+rafeiro	Rafeiro do Alentejo	Alentežo rafeiras	Рафейру-ду-алентежу	Rafeiro do Alentejo	35	60	2	pt	flockguard
+bucovina	Romanian Bucovina Shepherd	Rumunų Bukovinos aviganis	Румунська буковинська вівчарка	Owczarek rumuński z Bukowiny	45	70	3	ro	flockguard
+caucasian	Caucasian Shepherd	Kaukazo aviganis	Кавказька вівчарка	Owczarek kaukaski	45	75	2	ru	flockguard	kavkaz
+central-asian	Central Asian Shepherd	Vidurinės Azijos aviganis	Середньоазійська вівчарка (алабай)	Owczarek środkowoazjatycki	40	80	2	ru	flockguard	alabai
+karst	Karst Shepherd	Karsto aviganis	Карстова вівчарка	Owczarek kraski	26	42	3	si	flockguard
+pyrenean-mastiff	Pyrenean Mastiff	Pirėnų mastifas	Піренейський мастиф	Mastif pirenejski	55	100	2	es	flockguard
+spanish-mastiff	Spanish Mastiff	Ispanų mastifas	Іспанський мастиф	Mastif hiszpański	52	100	2	es	flockguard
+st-bernard	St. Bernard	Senbernaras	Сенбернар	Bernardyn	64	120	2	ch	mountainrescue	bernardine,st bernard,saint bernard
+tibetan-mastiff	Tibetan Mastiff	Tibeto mastifas	Тибетський мастиф	Mastif tybetański	45	73	2	tibet	flockguard	do khyi
+kangal	Kangal Shepherd	Kangalas	Кангал	Owczarek anatolijski kangal	40	65	3	tr	flockguard	anatolian
+appenzeller	Appenzeller Sennenhund	Apencelio zenenhundas	Аппенцелер зенненгунд	Appenzeller sennenhund	22	32	4	ch	swiss
+bernese	Bernese Mountain Dog	Berno zenenhundas	Бернський зенненгунд	Berneński pies pasterski	36	50	3	ch	swiss	berner
+entlebucher	Entlebucher Sennenhund	Entlebucho zenenhundas	Ентлебухер зенненгунд	Entlebucher sennenhund	20	30	4	ch	swiss
+great-swiss	Greater Swiss Mountain Dog	Didysis šveicarų zenenhundas	Великий швейцарський зенненгунд	Duży szwajcarski pies pasterski	50	64	3	ch	swiss	swissy

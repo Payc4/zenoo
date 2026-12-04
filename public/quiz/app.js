@@ -43,6 +43,16 @@
   const answersToSave = () => { const { email, parentName, marketing, _step, _saved, _owner, _dogId, _new, _rid, _trial, labelScanTriesLeft, ...rest } = a; return rest; };
 
   const U = C.ui; // all screen copy lives in content.<locale>.js
+  // All FCI breeds (breeds.<locale>.js, built by tools/breeds/build.py) after the hand-written ones
+  // in content.<locale>.js. Both are searchable by the English name and nicknames as well.
+  const MORE = window.ZQ_MORE_BREEDS || { breeds: [], also: {}, popular: [] };
+  C.breeds.forEach((b) => { b.also = b.also || MORE.also[b.id] || ''; });
+  MORE.breeds.forEach((b) => { if (!C.breeds.some((x) => x.id === b.id)) C.breeds.push(b); });
+  const POPULAR = new Set(MORE.popular.length ? MORE.popular : C.breeds.map((b) => b.id));
+  // Breeds with their own photo in assets/photos (the server lists them); others show the size photo.
+  const HAS_PHOTO = new Set(CFG.breedPhotos || C.breeds.map((b) => b.id));
+  // The hand-written breeds' email photos are on the Shopify CDN; new photos are served by the app.
+  const CDN_BREEDS = new Set(Object.keys(MORE.also).length ? Object.keys(MORE.also) : C.breeds.map((b) => b.id));
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const name = () => esc(a.name || U.yourDog);
   // English possessive for {poss}; other languages phrase their copy so they don't need it.
@@ -58,8 +68,25 @@
   const sortBreeds = (list) => list.sort((x, y) => x.name.localeCompare(y.name, CFG.locale || undefined));
   // Search ignores case, accents and the kind of apostrophe, so "cihua" finds "Čihuahua" and "тер'єр" finds "тер’єр".
   const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’ʼ`]/g, "'");
-  const breedList = (q) => sortBreeds(C.breeds.filter((b) => fold(b.name).includes(fold(q))));
-  const breedOptions = (q) => opt('breedId', 'mixed', U.breed.mixed, U.breed.mixedHint) + breedList(q).map((b) => opt('breedId', b.id, b.name)).join('');
+  // Nothing typed: the common breeds (and the one picked). Typing searches all of them, names that
+  // start with what was typed first.
+  const breedList = (q) => {
+    const f = fold(q.trim());
+    if (!f) return sortBreeds(C.breeds.filter((b) => POPULAR.has(b.id) || b.id === a.breedId));
+    const rank = (b) => { const n = fold(b.name); return n.startsWith(f) ? 0 : n.split(/[\s(–-]+/).some((w) => w.startsWith(f)) ? 1 : n.includes(f) ? 2 : 3; };
+    return C.breeds.filter((b) => fold(b.name + ' ' + (b.also || '')).includes(f))
+      .sort((x, y) => rank(x) - rank(y) || x.name.localeCompare(y.name, CFG.locale || undefined));
+  };
+  const breedOptions = (q) => {
+    const list = breedList(q);
+    const note = !q.trim() ? U.breed.more : (list.length ? '' : U.breed.none);
+    return opt('breedId', 'mixed', U.breed.mixed, U.breed.mixedHint) + list.map((b) => opt('breedId', b.id, b.name)).join('')
+      + (note ? `<p class="zq-breednote">${fill(note, { n: C.breeds.length })}</p>` : '');
+  };
+  // The breed's photo, or the size photo when the breed has none yet.
+  const breedPhoto = (b) => (b.mixed || !HAS_PHOTO.has(b.id) ? `mixed-${size()}` : `breed-${b.id}`);
+  const breedPhotoUrl = (b) => (!b.mixed && HAS_PHOTO.has(b.id) && !CDN_BREEDS.has(b.id) && CFG.photoBase
+    ? `${CFG.photoBase}breed-${b.id}.jpg` : CFG.emailPhotoBase + (b.mixed || !HAS_PHOTO.has(b.id) || !CDN_BREEDS.has(b.id) ? `mixed-${size()}` : `breed-${b.id}`) + '.jpg');
 
   // ---------- derived data ----------
   function breed() {
@@ -197,7 +224,7 @@
       const b = breed();
       return b.mixed
         ? slide(U.slideBreed.tag, U.slideBreed.mixedTitle, `<p>${C.mixedSlide[a.mixedSize]}</p>`, `mixed-${a.mixedSize}`, U.slideBreed.mixedAlt)
-        : slide(U.slideBreed.tag, b.name.toUpperCase(), `<p>${b.slide}</p>`, `breed-${b.id}`, b.name);
+        : slide(U.slideBreed.tag, b.name.toUpperCase(), `<p>${b.slide}</p>`, breedPhoto(b), b.name);
     },
 
     age: () => `${qhead(tx(U.age.title))}
@@ -393,7 +420,7 @@ ${backOnly()}`,
         [F.weight, `${kgText(+a.weight)} kg`],
         [F.sex, `${female ? F.girl : F.boy} · ${female ? (fixed ? F.spayed : F.notSpayed) : (fixed ? F.neutered : F.notNeutered)}`],
       ];
-      const profile = `<div class="zq-profile">${photo(b.mixed ? `mixed-${size()}` : `breed-${a.breedId}`, b.mixed ? U.slideBreed.mixedAlt : b.name)}
+      const profile = `<div class="zq-profile">${photo(breedPhoto(b), b.mixed ? U.slideBreed.mixedAlt : b.name)}
         <div class="zq-profile-body"><h1>${name().toUpperCase()}</h1>
           <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>`;
       const T = U.result;
@@ -524,7 +551,7 @@ ${backOnly()}`,
       marketing: !CFG.user && !!a.marketing,
       properties: {
         quiz_dog_name: a.name, quiz_breed: b.mixed ? 'mixed' : b.name, quiz_breed_size: size(),
-        quiz_breed_photo_url: CFG.emailPhotoBase + (b.mixed ? `mixed-${size()}` : `breed-${a.breedId}`) + '.jpg',
+        quiz_breed_photo_url: breedPhotoUrl(b),
         quiz_age_years: Math.round(ageYears() * 10) / 10, quiz_life_stage: stage(), quiz_sex: a.sex, quiz_neutered: a.neutered === 'yes',
         quiz_weight_kg: +a.weight, quiz_bcs: a.bcs, quiz_ideal_weight_kg: r.idealKg, quiz_adult_weight_kg: ans.stage === 'puppy' ? S.roundKg(adultKg()) : null,
         quiz_plan_keep: r.keep, quiz_kcal_calculated: r.targetKcal,

@@ -232,7 +232,7 @@ window.ZQ_CONTENT = {
       small: 'Čia nėra teisingų ar neteisingų atsakymų. Tiesiog papasakokite apie savo šunį.',
     },
     name: { title: 'KUO VARDU JŪSŲ ŠUO?', placeholder: 'pvz., Bella' },
-    breed: { title: 'KOKIOS VEISLĖS YRA {NAME}?', search: 'Ieškoti veislės', mixed: 'Mišrūnas arba veislės sąraše nėra', mixedHint: 'vertinsime pagal dydį ir tipą' },
+    breed: { title: 'KOKIOS VEISLĖS YRA {NAME}?', search: 'Ieškoti veislės', mixed: 'Mišrūnas arba veislės sąraše nėra', mixedHint: 'vertinsime pagal dydį ir tipą', more: 'Nėra sąraše? Įrašykite pavadinimą – ieškosime tarp visų {n} veislių.', none: 'Veislė nerasta. Pasirinkite „Mišrūnas arba veislės sąraše nėra“.' },
     mixed: { title: 'PAPASAKOKITE DAUGIAU APIE JŪSŲ ŠUNĮ ({NAME})', size: 'Dydis užaugus', type: 'Artimiausias tipas' },
     slideBreed: { tag: 'AR ŽINOJOTE?', mixedTitle: 'KIEKVIENAS MIŠRŪNAS – VIENINTELIS TOKS', mixedAlt: 'Mišrūnas šuo' },
     age: { title: 'KOKIO AMŽIAUS YRA {NAME}?', years: 'Metai', months: 'Mėnesiai' },

@@ -37,7 +37,7 @@ class DogPhotoUploader
         if ($own = $this->url($dog)) {
             return $own;
         }
-        if (preg_match('/zq-email-([a-z0-9-]+)\.jpg$/', (string) $dog->get('breed_photo_url', ''), $m)
+        if (preg_match('#(?:zq-email-|/quiz/assets/photos/)([a-z0-9-]+)\.jpg$#', (string) $dog->get('breed_photo_url', ''), $m)
             && is_file($this->projectDir . '/public/quiz/assets/photos/' . $m[1] . '.jpg')) {
             return '/quiz/assets/photos/' . $m[1] . '.jpg';
         }

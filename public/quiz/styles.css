@@ -74,6 +74,7 @@ input[type=text], input[type=email], input[type=number], input[type=search] { wi
 select { width: 100%; font: inherit; font-size: 15px; color: var(--forest); background: var(--white); border: 1px solid var(--sage); border-radius: var(--radius-lg); padding: 14px 12px; }
 input:disabled, select:disabled { opacity: .45; }
 .zq-breedlist { max-height: 320px; overflow-y: auto; margin-top: 8px; display: grid; gap: 6px; }
+.zq-breednote { margin: 4px 2px 2px; font-size: 14px; color: var(--muted, #6b6b6b); }
 
 /* Buttons */
 .zq-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
