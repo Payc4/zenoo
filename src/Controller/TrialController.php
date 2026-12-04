@@ -9,6 +9,9 @@ use App\Payment\Subscriptions;
 use App\Quiz\QuizAccounts;
 use App\Repository\DogProfileRepository;
 use App\Repository\QuizSubmissionRepository;
+use App\Service\DogPhotoUploader;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Yaml\Yaml;
 use App\Security\LoginFormAuthenticator;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -37,6 +40,8 @@ final class TrialController extends AbstractController
         private readonly QuizAccounts $accounts,
         private readonly TranslatorInterface $translator,
         private readonly LoggerInterface $logger,
+        private readonly ?DogPhotoUploader $dogPhotos = null,
+        #[Autowire('%kernel.project_dir%')] private readonly string $projectDir = '',
     ) {
     }
 
@@ -47,16 +52,37 @@ final class TrialController extends AbstractController
         if (!$user instanceof User) {
             return $this->redirectToRoute('app_login');
         }
-        if ($this->subscriptions->hasAccess($user, $this->isGranted('ROLE_ADMIN'))) {
+        // Admins have access, so they'd never see this page: /trial?preview shows it to them.
+        $preview = $this->isGranted('ROLE_ADMIN') && $request->query->has('preview');
+        if (!$preview && $this->subscriptions->hasAccess($user, $this->isGranted('ROLE_ADMIN'))) {
             return $this->redirectToRoute('app_dashboard');
         }
 
+        $dog = $this->dogs->findForUser($user);
+        $locale = $request->getLocale();
+        $currency = Currency::of($request);
+        $lapsed = $user->getSubscriptionStatus() !== null;
+        // The dog's two weakest parts of the Bowl Score, for the "Now → Goal" card.
+        $weakest = [];
+        if ($dog) {
+            $subs = array_filter($dog->subScores(), fn ($s) => $s['score'] < $s['max']);
+            usort($subs, fn ($a, $b) => $a['percent'] <=> $b['percent']);
+            $weakest = \array_slice($subs, 0, 2);
+        }
+        $firstCharge = (new \DateTimeImmutable())->modify($lapsed ? 'now' : '+' . Subscriptions::TRIAL_DAYS . ' days');
+
         return $this->render('trial/index.html.twig', [
-            'dog' => $this->dogs->findForUser($user),
-            'price' => $this->subscriptions->priceLabel(Currency::of($request), $request->getLocale()),
+            'dog' => $dog,
+            'photo' => $dog ? $this->dogPhotos?->displayUrl($dog) : null,
+            'weakest' => $weakest,
+            'price' => $this->subscriptions->priceLabel($currency, $locale),
+            'perDay' => $this->subscriptions->perDayLabel($currency, $locale),
+            'firstCharge' => (new \IntlDateFormatter($locale, \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format($firstCharge),
             'badge' => $this->subscriptions->showBadge(),
             'days' => Subscriptions::TRIAL_DAYS,
-            'lapsed' => $user->getSubscriptionStatus() !== null,
+            'lapsed' => $lapsed,
+            'reviews' => $this->reviews($locale),
+            'cards' => array_values(array_filter(['visa', 'mastercard'], fn ($c) => is_file($this->projectDir . "/public/images/payments/$c.svg"))),
         ]);
     }
 
@@ -176,5 +202,20 @@ final class TrialController extends AbstractController
         }
 
         return [$this->accounts->createFrom($submission)[0], true];
+    }
+
+    /**
+     * Reviews for the trial page (config/trial_reviews.yaml). While "public" is false they're samples
+     * to see the layout: only admins see them. Put real reviews in and set "public: true".
+     *
+     * @return array{public: bool, items: list<array{name: string, date: string, text: string}>}
+     */
+    private function reviews(string $locale): array
+    {
+        $file = $this->projectDir . '/config/trial_reviews.yaml';
+        $data = is_file($file) ? (array) Yaml::parseFile($file) : [];
+        $items = (array) ($data['reviews'][$locale] ?? $data['reviews']['en'] ?? []);
+
+        return ['public' => (bool) ($data['public'] ?? false), 'items' => array_values($items)];
     }
 }

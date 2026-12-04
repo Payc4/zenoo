@@ -60,8 +60,19 @@ final class TrialTest extends AppTestCase
         $this->client->request('GET', '/trial');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.today-score__ring', '52');
-        $this->assertSelectorTextContains('.trial-badge', 'Special offer');
-        $this->assertSelectorTextContains('.trial-terms', 'Free for 30 days, then €9.99 a month.');
+        // First screen: what's inside, then the plan card with the price, per day and the first charge date.
+        $this->assertSelectorTextContains('.trial-inside', 'Personal AI coach built with vets');
+        $this->assertSelectorTextContains('.trial-inside', 'Interactive lessons on health and wellness');
+        $this->assertSelectorTextContains('.trial-inside', 'Recommendations for a longer, healthier life');
+        $this->assertSelectorTextContains('.plan-opt__ribbon', 'Special offer');
+        $this->assertSelectorTextContains('.plan-opt', 'Then €9.99 a month');
+        $this->assertSelectorTextContains('.plan-opt__price', '€0.33');
+        $this->assertSelectorTextContains('.plan-note', 'Nothing to pay today. Your first payment of €9.99 is on '
+            . (new \IntlDateFormatter('en', \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format(new \DateTimeImmutable('+30 days')));
+        $this->assertSelectorTextContains('.trust', 'Cancel any time');
+        $this->assertSelectorTextContains('.trust', 'Mastercard');
+        // Sample reviews are for admins only until real ones are added.
+        $this->assertSelectorNotExists('.trial-reviews');
 
         // The quiz, the account and logging out stay open; the coach answers XHR with 402.
         $this->client->request('GET', '/account');
@@ -207,10 +218,10 @@ final class TrialTest extends AppTestCase
         $this->em->flush();
         $crawler = $this->client->request('GET', '/trial');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('#offer-h', 'Restart your plan');
-        $this->assertSelectorNotExists('.trial-badge');
-        $this->assertSelectorTextContains('.trial-terms', '€9.99 a month from today.');
-        $this->assertSelectorTextNotContains('.trial-terms', 'Free for');
+        $this->assertSelectorTextContains('h1', 'Your free month has ended');
+        $this->assertSelectorNotExists('.plan-opt__ribbon');
+        $this->assertSelectorTextContains('.plan-note', 'You pay €9.99 today, then every month.');
+        $this->assertSelectorTextNotContains('.trial', 'Free for');
         $this->client->submit($crawler->selectButton('Start my plan')->form());
         $this->assertStringStartsWith('https://checkout.stripe.com/', (string) $this->client->getResponse()->headers->get('Location'));
         $params = $this->lastCheckout();
@@ -323,5 +334,19 @@ final class TrialTest extends AppTestCase
         $this->assertSame(['price' => 'price_eur_coach', 'quantity' => '1'], $start()['line_items'][0]);
         $this->client->request('GET', '/quiz/?usd');
         $this->assertSame('price_usd_coach', $start()['line_items'][0]['price']);
+    }
+
+    /** Admins see the sample reviews (config/trial_reviews.yaml, public: false) to check the layout. */
+    public function testSampleReviewsAreAdminOnly(): void
+    {
+        $admin = $this->createUser('boss@example.com', 'Password123', ['ROLE_ADMIN']);
+        $this->client->loginUser($admin);
+        $this->client->request('GET', '/trial');
+        $this->assertResponseRedirects('/dashboard', null, 'admins have access');
+        $this->client->request('GET', '/trial?preview');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('.trial-reviews__admin');
+        $this->assertSelectorCount(3, '.review');
+        $this->assertSelectorCount(2, '.plan-card');
     }
 }

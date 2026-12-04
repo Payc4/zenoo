@@ -1,14 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{# The paywall (TrialController::index): the Bowl Score is free, the rest opens with the free trial. #}
+{# The paywall (TrialController::index): the Bowl Score is free, the rest opens with the free trial.
+   Layout: what's inside (first screen on a phone) → Now/Goal → chart → plan → reviews → plan → FAQ. #}
 {% block title %}{{ 'Start your free month'|trans }} · ZENOO{% endblock %}
 {% block importmap %}{{ importmap(['app', 'dashboard']) }}{% endblock %}
+
+{% set subLabels = {protein: 'Protein', carbs: 'Carb load', freshness: 'Freshness', body: 'Body shape', activity: 'Activity', signals: 'Bowl signals', routine: 'Portions & routine'} %}
+{% set goal = dog ? max(80, dog.bowlScore) : 80 %}
+{% set plan = {dog: dog, lapsed: lapsed, badge: badge, days: days, price: price, perDay: perDay, firstCharge: firstCharge, cards: cards} %}
 
 {% block body %}
 <section class="today-head trial-head">
   <div class="wrap">
     {% if dog %}
-      <p class="kicker">{{ 'Bowl Score'|trans }}</p>
       <h1>{{ lapsed ? 'Your free month has ended'|trans : 'Your plan for %dog% is ready'|trans({'%dog%': dog.name}) }}</h1>
       <div class="today-score">
         <span class="today-score__ring" style="--p: {{ dog.bowlScore }}"><span>{{ dog.bowlScore }}</span></span>
@@ -17,12 +21,87 @@
     {% else %}
       <h1>{{ lapsed ? 'Your free month has ended'|trans : 'Start your free month'|trans }}</h1>
     {% endif %}
+
+    {# On top of the Bowl Score: what opens with the plan, on the first screen. #}
+    <p class="trial-inside__kicker">{{ lapsed ? 'With the plan you get'|trans : 'With the free month you get'|trans }}</p>
+    <ul class="trial-inside">
+      <li><span class="trial-inside__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span><strong>{{ 'Personal AI coach built with vets'|trans }}</strong>{{ 'Ask anything about %dog%’s food and health, any time.'|trans({'%dog%': dog ? dog.name : 'your dog'|trans}) }}</span></li>
+      <li><span class="trial-inside__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 7 4 2.5-4 2.5V7Z" fill="currentColor"/></svg></span>
+        <span><strong>{{ 'Interactive lessons on health and wellness'|trans }}</strong>{{ 'Short lessons you can do in a few minutes.'|trans }}</span></li>
+      <li><span class="trial-inside__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h2l1.5-2.5 2 5L15 11h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><strong>{{ 'Recommendations for a longer, healthier life'|trans }}</strong>{{ 'What to change first, and a daily plan.'|trans }}</span></li>
+    </ul>
+    <a class="btn btn-block btn-sun trial-head__cta" href="#plan">{{ lapsed ? 'Start my plan'|trans : 'Start free trial'|trans }}</a>
+    <p class="trial-head__terms">{{ lapsed ? 'Cancel any time in your account'|trans : '%days% days free · Cancel any time'|trans({'%days%': days}) }}</p>
   </div>
 </section>
 
 <div class="wrap today trial">
-  {# The recommendations exist; they show once the trial starts. #}
   {% if dog %}
+    {# Now → Goal: the dog today and where the plan aims. #}
+    <section class="card nowgoal" aria-label="{{ 'Now and goal'|trans }}">
+      <div class="nowgoal__photos">
+        {% if photo %}
+          <img class="nowgoal__img nowgoal__img--now" src="{{ photo }}" alt="">
+          <img class="nowgoal__img" src="{{ photo }}" alt="{{ dog.name }}">
+        {% else %}
+          <span class="nowgoal__img nowgoal__img--now nowgoal__img--blank"></span><span class="nowgoal__img nowgoal__img--blank"></span>
+        {% endif %}
+        <span class="nowgoal__tag">{{ 'Now'|trans }}</span>
+        <span class="nowgoal__tag nowgoal__tag--goal">{{ 'Goal'|trans }}</span>
+        <svg class="nowgoal__arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M6 6l14 14L6 34M24 6l14 14-14 14M42 6l14 14-14 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="nowgoal__stats">
+        {% for side in ['now', 'goal'] %}
+          <div class="nowgoal__col">
+            <div class="nowgoal__stat">
+              <span class="nowgoal__label">{{ 'Bowl Score'|trans }}</span>
+              <span class="nowgoal__bar"><span style="width: {{ side == 'now' ? dog.bowlScore : goal }}%"></span></span>
+              <span class="nowgoal__val">{{ side == 'now' ? dog.bowlScore ~ ' / 100' : goal ~ '+' }}</span>
+            </div>
+            {% for s in weakest %}
+              <div class="nowgoal__stat">
+                <span class="nowgoal__label">{{ subLabels[s.key]|trans }}</span>
+                <span class="nowgoal__bar"><span style="width: {{ side == 'now' ? s.percent : 100 }}%"></span></span>
+                <span class="nowgoal__val">{{ side == 'now' ? s.score : s.max }} / {{ s.max }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="trial-pitch">
+      <h2>{{ 'Give %dog% a better bowl'|trans({'%dog%': dog.name}) }}</h2>
+      <p>{{ 'A few minutes a day with the coach, the lessons and the daily plan.'|trans }}</p>
+    </div>
+
+    {# Where the plan aims, week by week (an illustration of the goal, not a measurement). #}
+    {# Scaled from a little below today's score to 100, so the rise reads clearly. #}
+    {% set base = max(0, dog.bowlScore - 25) %}{% set k = 120 / (100 - base) %}
+    {% set y0 = 140 - (dog.bowlScore - base) * k %}{% set yg = 140 - (goal - base) * k %}
+    <section class="card trial-chart" aria-label="{{ 'Bowl Score with the plan'|trans }}">
+      <svg viewBox="0 0 320 160" role="img" aria-label="{{ 'Bowl Score from %now% now to %goal%+ with the plan'|trans({'%now%': dog.bowlScore, '%goal%': goal}) }}">
+        <defs><linearGradient id="tc-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#597557" stop-opacity=".35"/><stop offset="1" stop-color="#597557" stop-opacity="0"/></linearGradient></defs>
+        <path d="M12,{{ y0 }} C120,{{ y0 }} 190,{{ yg }} 300,{{ yg }} L300,148 L12,148 Z" fill="url(#tc-fill)"/>
+        <path d="M12,{{ y0 }} L300,{{ y0 }}" fill="none" stroke="#afc2ad" stroke-width="3" stroke-dasharray="6 6"/>
+        <path d="M12,{{ y0 }} C120,{{ y0 }} 190,{{ yg }} 300,{{ yg }}" fill="none" stroke="#445942" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="12" cy="{{ y0 }}" r="6" fill="#445942"/><circle cx="300" cy="{{ yg }}" r="7" fill="#f7a223" stroke="#fff" stroke-width="2"/>
+        <text x="12" y="{{ y0 - 12 }}" font-size="14" font-weight="800" fill="#445942">{{ dog.bowlScore }}</text>
+        <text x="300" y="{{ yg - 14 }}" font-size="14" font-weight="800" fill="#935a00" text-anchor="end">{{ goal }}+</text>
+        <line x1="12" y1="148" x2="300" y2="148" stroke="rgba(68,89,66,.14)" stroke-width="2"/>
+      </svg>
+      <div class="trial-chart__axis"><span>{{ 'Today'|trans }}</span><span>{{ 'Week %n%'|trans({'%n%': 4}) }}</span></div>
+      <p class="trial-chart__legend"><span class="trial-chart__key trial-chart__key--plan"></span>{{ 'With the plan'|trans }}<span class="trial-chart__key"></span>{{ 'No changes'|trans }}</p>
+      <p class="trial-chart__note">{{ 'Small steps each week: the plan starts with what matters most for %dog%.'|trans({'%dog%': dog.name}) }}</p>
+    </section>
+  {% endif %}
+
+  {{ include('trial/_plan.html.twig', plan|merge({id: 'plan'})) }}
+
+  {% if dog %}
+    {# The recommendations exist; they show once the plan starts. #}
     <section class="card trial-locked" aria-labelledby="locked-h">
       <h2 id="locked-h">{{ 'What we’d change first for %dog%'|trans({'%dog%': dog.name}) }}</h2>
       <ol class="trial-locked__list" aria-hidden="true">
@@ -32,30 +111,45 @@
     </section>
   {% endif %}
 
-  <section class="card trial-offer" aria-labelledby="offer-h">
-    {% if badge and not lapsed %}<p class="trial-badge">{{ 'Special offer'|trans }}</p>{% endif %}
-    {# Only the first plan has the free month (Subscriptions::trialUsed). #}
-    <h2 id="offer-h">{{ lapsed ? 'Restart your plan'|trans : 'One month free'|trans }}</h2>
-    <ul class="trial-list">
-      <li>{{ 'Recommendations and a daily plan for your dog'|trans }}</li>
-      <li>{{ 'A coach that knows your dog, any time'|trans }}</li>
-      <li>{{ '30 short lessons on feeding'|trans }}</li>
-      <li>{{ 'A log for weight, stool and itching, and a report for your vet'|trans }}</li>
-    </ul>
-    <form method="post" action="{{ path('app_trial_start') }}">
-      <input type="hidden" name="_token" value="{{ csrf_token('trial') }}">
-      <button class="btn btn-block btn-sun" type="submit">{{ lapsed ? 'Start my plan'|trans : 'Start free trial'|trans }}</button>
-    </form>
-    <p class="small muted trial-terms">
-      {% if lapsed %}
-        {% if price %}{{ '%price% a month from today. Cancel any time in your account.'|trans({'%price%': price}) }}
-        {% else %}{{ 'A monthly plan from today. Cancel any time in your account.'|trans }}{% endif %}
-      {% else %}
-        {% if price %}{{ 'Free for %days% days, then %price% a month. Cancel any time in your account.'|trans({'%days%': days, '%price%': price}) }}
-        {% else %}{{ 'Free for %days% days, then a monthly plan. Cancel any time in your account.'|trans({'%days%': days}) }}{% endif %}
-        {{ 'A card is needed to start; nothing is charged during the free month.'|trans }}
-      {% endif %}
-    </p>
+  {# Reviews: config/trial_reviews.yaml. Samples are shown to admins only, until real ones go in. #}
+  {% if reviews.items and (reviews.public or is_granted('ROLE_ADMIN')) %}
+    <section class="trial-reviews" aria-labelledby="reviews-h">
+      {% if not reviews.public %}<p class="trial-reviews__admin">{{ 'Admin preview: sample reviews, hidden from customers until real ones are added.'|trans }}</p>{% endif %}
+      <h2 id="reviews-h">{{ 'Pet parents see the difference'|trans }}</h2>
+      {% for r in reviews.items %}
+        <article class="card review">
+          <header class="review__head">
+            <span class="review__avatar review__avatar--{{ loop.index0 % 3 }}" aria-hidden="true">{{ r.name|slice(0, 1) }}</span>
+            <span><strong>{{ r.name }}</strong><span class="review__date">{{ r.date }}</span></span>
+            <span class="review__verified">{{ 'Verified'|trans }}</span>
+          </header>
+          <p class="review__stars" aria-label="{{ '5 out of 5'|trans }}">★★★★★</p>
+          <p class="review__text">{{ r.text }}</p>
+        </article>
+      {% endfor %}
+    </section>
+    {{ include('trial/_plan.html.twig', plan|merge({id: 'plan2'})) }}
+  {% endif %}
+
+  <section class="trial-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">{{ 'People often ask'|trans }}</h2>
+    <details class="faq" open>
+      <summary>{{ 'When will I be charged?'|trans }}</summary>
+      <p>{% if lapsed %}{{ price ? 'Today, when you start the plan, and then every month. %price% a month, VAT included.'|trans({'%price%': price}) : 'Today, when you start the plan, and then every month.'|trans }}
+        {% else %}{{ price ? 'Nothing is charged today. The first %price% is charged on %date%, when the free month ends, and then every month. The price includes VAT.'|trans({'%price%': price, '%date%': firstCharge}) : 'Nothing is charged during the free month; the plan is monthly after that.'|trans }}{% endif %}</p>
+    </details>
+    <details class="faq">
+      <summary>{{ 'How do I cancel?'|trans }}</summary>
+      <p>{{ 'Any time: in your account, open ZENOO plan → Manage billing. If you cancel during the free month, you’re never charged.'|trans }}</p>
+    </details>
+    <details class="faq">
+      <summary>{{ 'Is the coach a vet?'|trans }}</summary>
+      <p>{{ 'The coach was built with vets and knows %dog%’s profile, so its answers fit your dog. It doesn’t replace your vet: for anything urgent or worrying, call your vet.'|trans({'%dog%': dog ? dog.name : 'your dog'|trans}) }}</p>
+    </details>
+    <details class="faq">
+      <summary>{{ 'Is it right for puppies and older dogs?'|trans }}</summary>
+      <p>{{ 'Yes. The plan is built for your dog’s age, size and activity, from puppy to senior.'|trans }}</p>
+    </details>
   </section>
 
   <p class="small muted"><a href="{{ path('app_account') }}">{{ 'My account'|trans }}</a> · <a href="{{ path('app_logout') }}">{{ 'Log out'|trans }}</a></p>

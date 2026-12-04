@@ -1,0 +1,13 @@
+{# Under each "Start" button: cancel any time, the cards Stripe takes, secure payment.
+   Card marks: put the official files (from Visa's and Mastercard's merchant brand pages) in
+   public/images/payments/visa.svg and mastercard.svg; until then the names show as text. #}
+<div class="trust">
+  <p class="trust__line"><svg class="trust__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ 'Cancel any time in your account'|trans }}</p>
+  <p class="trust__cards" aria-label="{{ 'We accept Visa and Mastercard'|trans }}">
+    {% for c in ['visa', 'mastercard'] %}
+      {% if c in cards %}<img src="/images/payments/{{ c }}.svg" alt="{{ c == 'visa' ? 'Visa' : 'Mastercard' }}" height="22">
+      {% else %}<span class="trust__card">{{ c == 'visa' ? 'Visa' : 'Mastercard' }}</span>{% endif %}
+    {% endfor %}
+  </p>
+  <p class="trust__line trust__line--muted"><svg class="trust__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z" fill="currentColor"/></svg>{{ 'Secure payment with Stripe'|trans }}</p>
+</div>

@@ -1,0 +1,21 @@
+# Reviews on the trial page (/trial). While public is false these are SAMPLES to see the layout:
+# only admins see the section. Replace them with real reviews (with the customer's permission)
+# and set public: true to show them to everyone.
+public: false
+reviews:
+  en:
+    - { name: 'Sarah M.', date: '12 November 2026', text: 'The coach answered every question I had about Milo’s food, at 11 pm too. His itching is so much better.' }
+    - { name: 'James P.', date: '28 October 2026', text: 'I didn’t know how many treats Luna really got. The daily plan made it simple, and she’s lost 2 kg.' }
+    - { name: 'Emma T.', date: '3 November 2026', text: 'The short lessons are great. I finally understand what to look for on a food label.' }
+  lt:
+    - { name: 'Rūta K.', date: '2026 m. lapkričio 12 d.', text: 'Patarėjas atsakė į visus mano klausimus apie Milo maistą, net vėlai vakare. Niežulys gerokai sumažėjo.' }
+    - { name: 'Mantas P.', date: '2026 m. spalio 28 d.', text: 'Nežinojau, kiek skanėstų Luna iš tikrųjų gauna. Dienos planas viską supaprastino, ir ji numetė 2 kg.' }
+    - { name: 'Ieva S.', date: '2026 m. lapkričio 3 d.', text: 'Trumpos pamokos labai patiko. Pagaliau suprantu, į ką žiūrėti maisto etiketėje.' }
+  uk:
+    - { name: 'Олена К.', date: '12 листопада 2026 р.', text: 'Помічник відповів на всі мої запитання про харчування Майло, навіть пізно ввечері. Свербіж значно менший.' }
+    - { name: 'Андрій П.', date: '28 жовтня 2026 р.', text: 'Я не знав, скільки ласощів насправді отримує Луна. План на день усе спростив, і вона схудла на 2 кг.' }
+    - { name: 'Ірина С.', date: '3 листопада 2026 р.', text: 'Короткі уроки дуже корисні. Нарешті розумію, на що дивитися на етикетці корму.' }
+  pl:
+    - { name: 'Anna K.', date: '12 listopada 2026', text: 'Asystent odpowiedział na każde moje pytanie o jedzenie Milo, nawet późnym wieczorem. Swędzenie jest dużo mniejsze.' }
+    - { name: 'Piotr W.', date: '28 października 2026', text: 'Nie wiedziałem, ile smakołyków Luna naprawdę dostaje. Plan dnia wszystko uprościł, a ona schudła 2 kg.' }
+    - { name: 'Ewa S.', date: '3 listopada 2026', text: 'Krótkie lekcje są świetne. W końcu rozumiem, na co patrzeć na etykiecie karmy.' }

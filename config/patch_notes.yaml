@@ -1,8 +1,10 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
 - date: '2026-12-04'
-  title: 'Every dog breed in the quiz'
+  title: 'Every dog breed in the quiz; a new trial page'
   items:
+    - 'The “Start your free month” page is redesigned: the first screen shows the Bowl Score and what’s inside (the AI coach built with vets, interactive health lessons, recommendations for a longer, healthier life), then a Now → Goal card with the dog’s photo and weakest scores, a chart of where the plan aims, the plan card with the price per day and the first payment date, “Cancel any time”, Visa and Mastercard, and an FAQ.'
+    - 'A reviews section is ready on the trial page. It holds sample reviews that only admins see (/trial?preview); put real ones in config/trial_reviews.yaml and set public: true to show them.'
     - 'The quiz now has every FCI-recognised breed: 376 instead of 26, in all four languages. Each new breed has its weight range, activity level and a short fact (where it comes from and what it was bred for).'
     - 'The breed list starts with the most common breeds; typing searches all of them, by the local name, the English name or a nickname (e.g. “malinois”, “doberman”, “westie”).'
     - 'New breeds show the photo for their size until their own photo is added (tools/breeds/breed-photos.csv lists the file names).'

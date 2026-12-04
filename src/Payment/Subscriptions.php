@@ -78,6 +78,14 @@ final class Subscriptions
     }
 
     /** The "Special offer" badge on the trial, until the end of TRIAL_BADGE_UNTIL (default 7 Dec 2026). */
+    /** The monthly price per day ("€0.33", "0,33 €"), for the plan card; null when no price is set. */
+    public function perDayLabel(string $currency, string $locale): ?string
+    {
+        $price = $this->monthlyPrice($currency);
+
+        return $price === null ? null : Currency::format(round($price / 30, 2), $currency, $locale);
+    }
+
     public function showBadge(\DateTimeImmutable $now = new \DateTimeImmutable()): bool
     {
         $until = \DateTimeImmutable::createFromFormat('!Y-m-d', trim((string) $this->badgeUntil) ?: '2026-12-07', new \DateTimeZone('Europe/Vilnius'));
