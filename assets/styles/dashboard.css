@@ -310,8 +310,8 @@
 .nowgoal__stat { display: grid; gap: 6px; }
 .nowgoal__label { font-weight: 700; color: var(--forest); font-size: 15px; }
 .nowgoal__bar { height: 8px; border-radius: 8px; background: var(--white); overflow: hidden; }
-.nowgoal__bar span { display: block; height: 100%; min-width: 8px; border-radius: 8px; background: var(--forest-600); }
-.nowgoal__col:last-child .nowgoal__bar span { background: var(--sun); }
+.nowgoal__bar span { display: block; height: 100%; min-width: 8px; border-radius: 8px; background: #d9443a; }   /* now: red */
+.nowgoal__col:last-child .nowgoal__bar span { background: #2f9e57; }                                                     /* goal: green */
 .nowgoal__val { font-size: 13px; color: var(--ink-muted); }
 
 /* Pitch + chart */

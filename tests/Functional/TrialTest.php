@@ -74,6 +74,8 @@ final class TrialTest extends AppTestCase
         // Every "Start free trial" button starts the trial (the top one used to be a link to nowhere).
         $this->assertSelectorCount(2, 'form[action="/trial/start"] button[type=submit]');
         $this->assertSelectorNotExists('a[href="#plan"]');
+        // A dog without a photo of its own or of its breed gets the quiz's photo for its size.
+        $this->assertSelectorExists('.nowgoal__img[src^="/quiz/assets/photos/"]');
         // Sample reviews are for admins only until real ones are added.
         $this->assertSelectorNotExists('.trial-reviews');
 

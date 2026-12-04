@@ -75,7 +75,7 @@ final class TrialController extends AbstractController
 
         return $this->render('trial/index.html.twig', [
             'dog' => $dog,
-            'photo' => $dog ? $this->dogPhotos?->displayUrl($dog) : null,
+            'photo' => $dog ? ($this->dogPhotos?->displayUrl($dog) ?? self::sizePhoto($dog)) : null,
             'weakest' => $weakest,
             'price' => $this->subscriptions->priceLabel($currency, $locale),
             'perDay' => $this->subscriptions->perDayLabel($currency, $locale),
@@ -220,5 +220,14 @@ final class TrialController extends AbstractController
         $items = (array) ($data['reviews'][$locale] ?? $data['reviews']['en'] ?? []);
 
         return ['public' => (bool) ($data['public'] ?? false), 'items' => array_values($items)];
+    }
+
+    /** The quiz's photo for the dog's size, for a dog with no photo of its own or of its breed. */
+    private static function sizePhoto(\App\Entity\DogProfile $dog): string
+    {
+        $kg = (float) ($dog->get('weight_kg') ?: $dog->get('ideal_weight_kg') ?: 15);
+        $size = $kg < 5 ? 'toy' : ($kg < 10 ? 'small' : ($kg < 25 ? 'medium' : ($kg < 45 ? 'large' : 'giant')));
+
+        return '/quiz/assets/photos/mixed-' . $size . '.jpg';
     }
 }
