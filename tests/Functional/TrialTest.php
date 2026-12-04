@@ -348,5 +348,10 @@ final class TrialTest extends AppTestCase
         $this->assertSelectorExists('.trial-reviews__admin');
         $this->assertSelectorCount(3, '.review');
         $this->assertSelectorCount(2, '.plan-card');
+        // ...and exactly as a customer sees it.
+        $this->client->request('GET', '/trial?preview=customer');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorNotExists('.trial-reviews');
+        $this->assertSelectorCount(1, '.plan-card');
     }
 }

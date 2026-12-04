@@ -112,7 +112,7 @@
   {% endif %}
 
   {# Reviews: config/trial_reviews.yaml. Samples are shown to admins only, until real ones go in. #}
-  {% if reviews.items and (reviews.public or is_granted('ROLE_ADMIN')) %}
+  {% if reviews.items and (reviews.public or (is_granted('ROLE_ADMIN') and not asCustomer)) %}
     <section class="trial-reviews" aria-labelledby="reviews-h">
       {% if not reviews.public %}<p class="trial-reviews__admin">{{ 'Admin preview: sample reviews, hidden from customers until real ones are added.'|trans }}</p>{% endif %}
       <h2 id="reviews-h">{{ 'Pet parents see the difference'|trans }}</h2>

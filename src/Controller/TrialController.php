@@ -52,8 +52,10 @@ final class TrialController extends AbstractController
         if (!$user instanceof User) {
             return $this->redirectToRoute('app_login');
         }
-        // Admins have access, so they'd never see this page: /trial?preview shows it to them.
+        // Admins have access, so they'd never see this page: /trial?preview shows it to them (with the
+        // sample reviews), /trial?preview=customer exactly as a customer sees it.
         $preview = $this->isGranted('ROLE_ADMIN') && $request->query->has('preview');
+        $asCustomer = $preview && $request->query->get('preview') === 'customer';
         if (!$preview && $this->subscriptions->hasAccess($user, $this->isGranted('ROLE_ADMIN'))) {
             return $this->redirectToRoute('app_dashboard');
         }
@@ -82,6 +84,7 @@ final class TrialController extends AbstractController
             'days' => Subscriptions::TRIAL_DAYS,
             'lapsed' => $lapsed,
             'reviews' => $this->reviews($locale),
+            'asCustomer' => $asCustomer ?? false,
             'cards' => array_values(array_filter(['visa', 'mastercard'], fn ($c) => is_file($this->projectDir . "/public/images/payments/$c.svg"))),
         ]);
     }
