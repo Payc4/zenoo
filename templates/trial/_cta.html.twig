@@ -1,0 +1,4 @@
+{# The "Start" button's words, by offer. #}
+{%- if mode == 'intro' -%}{{ 'Start for %price%'|trans({'%price%': intro}) }}
+{%- elseif mode == 'trial' -%}{{ 'Start free trial'|trans }}
+{%- else -%}{{ 'Start my plan'|trans }}{%- endif -%}

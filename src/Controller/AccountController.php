@@ -36,7 +36,10 @@ class AccountController extends AbstractController
     #[Route('', name: 'app_account', methods: ['GET'])]
     public function index(\App\Payment\Subscriptions $subscriptions): Response
     {
-        return $this->render('account/index.html.twig', ['user' => $this->currentUser(), 'plans' => $subscriptions->isEnabled()]);
+        // "trial" while the free month is on offer; otherwise the plan starts paid (intro deal or full price).
+        $freeMonth = !$subscriptions->hasIntroCoupon() && !$subscriptions->trialUsed($this->currentUser());
+
+        return $this->render('account/index.html.twig', ['user' => $this->currentUser(), 'plans' => $subscriptions->isEnabled(), 'freeMonth' => $freeMonth]);
     }
 
     #[Route('/details', name: 'app_account_details', methods: ['POST'])]

@@ -144,17 +144,34 @@ class HomeController extends AbstractController
             return null;
         }
         $t = fn (string $m, array $p = []) => $translator->trans($m, $p, null, $locale);
-        $days = \App\Payment\Subscriptions::TRIAL_DAYS;
-        $price = $subscriptions->priceLabel($currency, $locale);
+        $offer = $subscriptions->offer($user, $currency, $locale);
+        $days = $offer['days'];
+        $price = $offer['price'];
+        $common = ['url' => $this->generateUrl('app_trial_start'), 'csrf' => $csrf->getToken('trial')->getValue(),
+            'title' => $t('Your recommendations are ready'), 'saving' => $t('Saving your result…')];
 
-        return [
-            'url' => $this->generateUrl('app_trial_start'),
-            'csrf' => $csrf->getToken('trial')->getValue(),
-            'badge' => $subscriptions->showBadge() ? $t('Special offer') : null,
-            'title' => $t('Your recommendations are ready'),
+        if ($offer['mode'] === 'intro') {
+            // The intro deal (SUBSCRIPTION_COUPON_ID): first month at the coupon price, then the full price.
+            return $common + [
+                'badge' => $offer['badge'] ? $t('Black Friday: −50% first month') : $t('−50% first month'),
+                'text' => $t('Your recommendations, daily plan and lessons open when your plan starts.'),
+                'start' => $t('Start for %price%', ['%price%' => $offer['intro']]),
+                'terms' => $t('%intro% for the first month (−50%), then %price% a month. Cancel any time in your account.', ['%intro%' => $offer['intro'], '%price%' => $price]),
+            ];
+        }
+        if ($offer['mode'] === 'paid') {
+            return $common + [
+                'badge' => null,
+                'text' => $t('Your recommendations, daily plan and lessons open when your plan starts.'),
+                'start' => $t('Start my plan'),
+                'terms' => $price !== null ? $t('%price% a month. Cancel any time in your account.', ['%price%' => $price]) : $t('Cancel any time in your account'),
+            ];
+        }
+
+        return $common + [
+            'badge' => $offer['badge'] ? $t('Special offer') : null,
             'text' => $t('Your recommendations, daily plan and lessons open with the free month.'),
             'start' => $t('Start free trial'),
-            'saving' => $t('Saving your result…'),
             'terms' => ($price !== null
                 ? $t('Free for %days% days, then %price% a month. Cancel any time in your account.', ['%days%' => $days, '%price%' => $price])
                 : $t('Free for %days% days, then a monthly plan. Cancel any time in your account.', ['%days%' => $days]))

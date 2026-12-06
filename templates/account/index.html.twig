@@ -39,7 +39,7 @@
                 {% elseif status in ['past_due', 'unpaid'] %}{{ 'The last payment didn’t go through. Update your card to keep the app open.'|trans }}
                 {% elseif status == 'canceled' and user.hasActiveSubscription %}{{ 'Cancelled. Open until %date%.'|trans({'%date%': end}) }}
                 {% elseif status %}{{ 'Your plan has ended.'|trans }}
-                {% else %}{{ 'No plan yet. The Bowl Score is free; the rest opens with a free month.'|trans }}{% endif %}
+                {% else %}{{ freeMonth|default(true) ? 'No plan yet. The Bowl Score is free; the rest opens with a free month.'|trans : 'No plan yet. The Bowl Score is free; the rest opens with a ZENOO plan.'|trans }}{% endif %}
             </p>
             {% if status and not user.hasActiveSubscription and plans %}
                 <a class="btn btn-small" href="{{ path('app_trial') }}">{{ 'Restart your plan'|trans }}</a>
@@ -50,7 +50,7 @@
                     <button class="btn btn-outline btn-small" type="submit">{{ 'Manage billing'|trans }}</button>
                 </form>
             {% elseif plans and not status %}
-                <a class="btn btn-small" href="{{ path('app_trial') }}">{{ 'Start free trial'|trans }}</a>
+                <a class="btn btn-small" href="{{ path('app_trial') }}">{{ freeMonth|default(true) ? 'Start free trial'|trans : 'Start my plan'|trans }}</a>
             {% endif %}
         </section>
         {% endif %}

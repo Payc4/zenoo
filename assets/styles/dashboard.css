@@ -336,6 +336,9 @@
 .plan-opt__name { flex: 1; display: grid; gap: 2px; }
 .plan-opt__name strong { font-size: 17px; color: var(--forest); }
 .plan-opt__name span { font-size: 13px; color: var(--ink-muted); }
+.plan-opt__name .plan-opt__deal { font-size: 14px; color: var(--forest); }
+.plan-opt__deal s { color: var(--ink-muted); margin-right: 4px; }
+.plan-opt__deal b { color: #c2410c; }
 .plan-opt__price { display: grid; justify-items: end; line-height: 1; }
 .plan-opt__price strong { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 30px; font-weight: 800; color: var(--forest); }
 .plan-opt__price span { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }

@@ -21,6 +21,7 @@ final class TrialTest extends AppTestCase
         unset($_SERVER['SUBSCRIPTION_PRICE_EUR'], $_ENV['SUBSCRIPTION_PRICE_EUR'], $_SERVER['TRIAL_BADGE_UNTIL'], $_ENV['TRIAL_BADGE_UNTIL'], $_SERVER['PAYWALL'], $_ENV['PAYWALL']);
         unset($_SERVER['SUBSCRIPTION_TAX_RATE_ID'], $_ENV['SUBSCRIPTION_TAX_RATE_ID'], $_SERVER['STRIPE_AUTOMATIC_TAX'], $_ENV['STRIPE_AUTOMATIC_TAX']);
         unset($_SERVER['SUBSCRIPTION_PRICE_ID'], $_ENV['SUBSCRIPTION_PRICE_ID'], $_SERVER['SUBSCRIPTION_PRICE_ID_USD'], $_ENV['SUBSCRIPTION_PRICE_ID_USD']);
+        unset($_SERVER['SUBSCRIPTION_COUPON_ID'], $_ENV['SUBSCRIPTION_COUPON_ID'], $_SERVER['SUBSCRIPTION_PRICE_USD'], $_ENV['SUBSCRIPTION_PRICE_USD']);
         parent::tearDown();
     }
 
@@ -358,5 +359,67 @@ final class TrialTest extends AppTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorNotExists('.trial-reviews');
         $this->assertSelectorCount(1, '.plan-card');
+    }
+
+    /**
+     * The intro deal (SUBSCRIPTION_COUPON_ID, here €10 off once): €19.99 a month, the first month
+     * €9.99, no free month. Anyone who had a plan before pays the full price.
+     */
+    public function testTheIntroDealReplacesTheFreeMonth(): void
+    {
+        $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
+        $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $this->member();
+
+        $crawler = $this->client->request('GET', '/trial');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start for €9.99');
+        $this->assertSelectorTextContains('.trial-head__terms', '€9.99 for the first month, then €19.99 a month');
+        $this->assertSelectorTextContains('.plan-opt__ribbon', 'Black Friday: −50% first month');
+        $this->assertSelectorTextContains('.plan-opt__deal', 'First month €9.99');
+        $this->assertSelectorTextContains('.plan-opt', 'Then €19.99 a month');
+        $this->assertSelectorTextContains('.plan-opt__price', '€0.33');
+        $this->assertSelectorTextContains('.plan-note', 'You pay €9.99 today for the first month. From '
+            . (new \IntlDateFormatter('en', \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format(new \DateTimeImmutable('+1 month')) . ', €19.99 a month.');
+        $this->assertSelectorTextNotContains('.trial', 'free month');
+        $this->assertSelectorTextNotContains('.trial', 'Free for');
+
+        $this->client->submit($crawler->filter('form[action="/trial/start"]')->form());
+        $p = $this->lastCheckout();
+        $this->assertArrayNotHasKey('trial_period_days', $p['subscription_data'], 'no free month');
+        $this->assertSame([['coupon' => 'BLACKFRIDAY']], $p['discounts']);
+        $this->assertArrayNotHasKey('allow_promotion_codes', $p, 'Stripe takes a discount or promotion codes, not both');
+        $this->assertSame('1999', $p['line_items'][0]['price_data']['unit_amount']);
+
+        // The quiz result's card says the same.
+        $this->client->request('GET', '/quiz/');
+        preg_match('/window\.ZQ_CONFIG = (\{.*?\});/s', $this->client->getResponse()->getContent(), $m);
+        $trial = json_decode($m[1], true)['trial'];
+        $this->assertSame('Start for €9.99', $trial['start']);
+        $this->assertSame('Black Friday: −50% first month', $trial['badge']);
+        $this->assertStringContainsString('€9.99 for the first month (−50%), then €19.99 a month.', $trial['terms']);
+
+        // Someone who had a plan before: full price, no coupon.
+        $user = $this->em->getRepository(User::class)->findOneBy([]);
+        $user->setSubscription('canceled', 'sub_old', 'cus_old', new \DateTimeImmutable('-1 day'));
+        $this->em->flush();
+        $crawler = $this->client->request('GET', '/trial');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start my plan');
+        $this->assertSelectorTextContains('.plan-note', 'You pay €19.99 today, then every month.');
+        $this->client->submit($crawler->filter('form[action="/trial/start"]')->form());
+        $p = $this->lastCheckout();
+        $this->assertArrayNotHasKey('discounts', $p);
+        $this->assertArrayNotHasKey('trial_period_days', $p['subscription_data']);
+    }
+
+    /** The coupon's dollar amount gives the dollar deal (a ?usd link). */
+    public function testTheIntroDealInDollars(): void
+    {
+        $_SERVER['SUBSCRIPTION_PRICE_USD'] = $_ENV['SUBSCRIPTION_PRICE_USD'] = '19.99';
+        $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
+        $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $this->member();
+        $this->client->request('GET', '/trial?usd');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start for $9.99');
+        $this->assertSelectorTextContains('.plan-opt', 'Then $19.99 a month');
     }
 }

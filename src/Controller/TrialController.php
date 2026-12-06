@@ -71,17 +71,21 @@ final class TrialController extends AbstractController
             usort($subs, fn ($a, $b) => $a['percent'] <=> $b['percent']);
             $weakest = \array_slice($subs, 0, 2);
         }
-        $firstCharge = (new \DateTimeImmutable())->modify($lapsed ? 'now' : '+' . Subscriptions::TRIAL_DAYS . ' days');
+        $offer = $this->subscriptions->offer($user, $currency, $locale);
+        $date = new \IntlDateFormatter($locale, \IntlDateFormatter::LONG, \IntlDateFormatter::NONE);
 
         return $this->render('trial/index.html.twig', [
             'dog' => $dog,
             'photo' => $dog ? ($this->dogPhotos?->displayUrl($dog) ?? self::sizePhoto($dog)) : null,
             'weakest' => $weakest,
-            'price' => $this->subscriptions->priceLabel($currency, $locale),
-            'perDay' => $this->subscriptions->perDayLabel($currency, $locale),
-            'firstCharge' => (new \IntlDateFormatter($locale, \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format($firstCharge),
-            'badge' => $this->subscriptions->showBadge(),
-            'days' => Subscriptions::TRIAL_DAYS,
+            // mode: "intro" (first month at the coupon price), "trial" (free month) or "paid".
+            'mode' => $offer['mode'],
+            'price' => $offer['price'],
+            'perDay' => $offer['mode'] === 'intro' ? $offer['introPerDay'] : $offer['perDay'],
+            'intro' => $offer['intro'],
+            'firstCharge' => $date->format($offer['next']),
+            'badge' => $offer['badge'],
+            'days' => $offer['days'],
             'lapsed' => $lapsed,
             'reviews' => $this->reviews($locale),
             'asCustomer' => $asCustomer ?? false,
@@ -110,7 +114,7 @@ final class TrialController extends AbstractController
             // An account with this email exists: its owner logs in first. Otherwise anyone could type
             // someone else's email in the quiz, pay with their own card and land in that account.
             if ($this->accounts->existing($submission)) {
-                $this->addFlash('info', 'You already have a ZENOO account. Log in to start your free trial.');
+                $this->addFlash('info', 'You already have a ZENOO account. Log in to start your plan.');
                 return $this->redirectToRoute('app_login');
             }
         }
@@ -147,13 +151,13 @@ final class TrialController extends AbstractController
         }
         if ($this->getUser() !== $user) {
             if (!$mayLogIn) {
-                $this->addFlash('success', $this->translator->trans('Your free month has started. Log in to open everything.', [], null, $user->getLocale()));
+                $this->addFlash('success', $this->translator->trans($this->subscriptions->hasIntroCoupon() ? 'Your ZENOO plan has started. Log in to open everything.' : 'Your free month has started. Log in to open everything.', [], null, $user->getLocale()));
                 return $this->redirectToRoute('app_login');
             }
             $security->login($user, LoginFormAuthenticator::class, 'main');
         }
         $request->setLocale($user->getLocale());
-        $this->addFlash('success', $this->translator->trans('Your free month has started. Everything is open now.', [], null, $user->getLocale()));
+        $this->addFlash('success', $this->translator->trans($this->subscriptions->hasIntroCoupon() ? 'Your ZENOO plan has started. Everything is open now.' : 'Your free month has started. Everything is open now.', [], null, $user->getLocale()));
 
         return $this->redirectToRoute('app_dashboard');
     }

@@ -62,6 +62,16 @@ class StripeClient
     }
 
     /** @return array<string, mixed> */
+    public function retrieveCoupon(string $id): array
+    {
+        if (!preg_match('/^[A-Za-z0-9_-]{1,64}$/', $id)) {
+            throw new StripeException('Invalid coupon id.', 400);
+        }
+
+        return $this->request('GET', 'coupons/' . rawurlencode($id));
+    }
+
+    /** @return array<string, mixed> */
     public function retrievePrice(string $id): array
     {
         if (!preg_match('/^price_[A-Za-z0-9_]+$/', $id)) {

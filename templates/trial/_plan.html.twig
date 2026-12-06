@@ -1,25 +1,31 @@
-{# The plan card, shown twice on the trial page (after the chart and after the reviews). #}
+{# The plan card, shown twice on the trial page (after the chart and after the reviews).
+   mode: "intro" (first month at the coupon price), "trial" (free month) or "paid" (full price now). #}
 <section class="card plan-card" id="{{ id }}" aria-labelledby="{{ id }}-h">
   <h2 id="{{ id }}-h">{{ dog ? 'Your plan for %dog%'|trans({'%dog%': dog.name}) : 'Your ZENOO plan'|trans }}</h2>
   <div class="plan-opt">
-    {% if not lapsed %}<p class="plan-opt__ribbon">{{ badge ? 'Special offer'|trans : '%days% days free'|trans({'%days%': days}) }}</p>{% endif %}
+    {% if mode == 'intro' %}<p class="plan-opt__ribbon">{{ badge ? 'Black Friday: −50% first month'|trans : '−50% first month'|trans }}</p>
+    {% elseif mode == 'trial' %}<p class="plan-opt__ribbon">{{ badge ? 'Special offer'|trans : '%days% days free'|trans({'%days%': days}) }}</p>{% endif %}
     <div class="plan-opt__body">
       <span class="plan-opt__radio" aria-hidden="true"></span>
       <span class="plan-opt__name">
         <strong>{{ 'Monthly plan'|trans }}</strong>
-        {% if price %}<span>{{ lapsed ? '%price% a month'|trans({'%price%': price}) : 'Then %price% a month'|trans({'%price%': price}) }}</span>{% endif %}
+        {% if mode == 'intro' %}
+          <span class="plan-opt__deal"><s>{{ price }}</s> <b>{{ 'First month %price%'|trans({'%price%': intro}) }}</b></span>
+          <span>{{ 'Then %price% a month'|trans({'%price%': price}) }}</span>
+        {% elseif price %}<span>{{ mode == 'paid' ? '%price% a month'|trans({'%price%': price}) : 'Then %price% a month'|trans({'%price%': price}) }}</span>{% endif %}
       </span>
       {% if perDay %}<span class="plan-opt__price"><strong>{{ perDay }}</strong><span>{{ 'per day'|trans }}</span></span>{% endif %}
     </div>
     {% if dog %}<p class="plan-opt__foot">{{ 'Made for %dog%'|trans({'%dog%': dog.name}) }}</p>{% endif %}
   </div>
   <p class="plan-note">
-    {% if lapsed %}{{ price ? 'You pay %price% today, then every month.'|trans({'%price%': price}) : 'You pay monthly from today.'|trans }}
+    {% if mode == 'intro' %}{{ 'You pay %intro% today for the first month. From %date%, %price% a month.'|trans({'%intro%': intro, '%price%': price, '%date%': firstCharge}) }}
+    {% elseif mode == 'paid' %}{{ price ? 'You pay %price% today, then every month.'|trans({'%price%': price}) : 'You pay monthly from today.'|trans }}
     {% else %}{{ price ? 'Nothing to pay today. Your first payment of %price% is on %date%.'|trans({'%price%': price, '%date%': firstCharge}) : 'Nothing to pay during the free month.'|trans }}{% endif %}
   </p>
   <form method="post" action="{{ path('app_trial_start') }}">
     <input type="hidden" name="_token" value="{{ csrf_token('trial') }}">
-    <button class="btn btn-block btn-sun" type="submit" data-track="trial_start">{{ lapsed ? 'Start my plan'|trans : 'Start free trial'|trans }}</button>
+    <button class="btn btn-block btn-sun" type="submit" data-track="trial_start">{{ include('trial/_cta.html.twig') }}</button>
   </form>
   {{ include('trial/_trust.html.twig') }}
 </section>

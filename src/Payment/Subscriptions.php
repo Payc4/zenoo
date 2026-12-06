@@ -24,6 +24,13 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  *   be set up in the Stripe account first).
  * With SUBSCRIPTION_PRICE_ID, the Stripe Price itself must be set to "inclusive".
  *
+ * Intro deal instead of the free month: SUBSCRIPTION_COUPON_ID, a Stripe coupon ("once", e.g. €10 off
+ * €19.99 → €9.99 for the first month). While it's set, a first plan starts at once with the coupon
+ * applied and no free month; anyone who had a plan before pays the full price. The intro price shown
+ * is worked out from the coupon itself (read from Stripe, cached for an hour), so it always matches
+ * what Stripe charges. A coupon with a fixed amount needs that amount in each currency it's used in
+ * (Stripe: "Add currency"); without one, that currency simply pays the full price.
+ *
  * US dollars (a ?usd link, App\Payment\Currency): SUBSCRIPTION_PRICE_ID_USD, a USD Stripe Price, if
  * set; otherwise an inline monthly price of SUBSCRIPTION_PRICE_USD (default 9.99) on the same Stripe
  * product as the euro price. Like the euro price it is the final price, any tax included. A USD
@@ -46,6 +53,8 @@ final class Subscriptions
         #[Autowire('%env(default::STRIPE_AUTOMATIC_TAX)%')] private readonly ?string $automaticTax = null,
         #[Autowire('%env(default::SUBSCRIPTION_PRICE_ID_USD)%')] private readonly ?string $priceIdUsd = null,
         #[Autowire('%env(default:app.subscription.price_usd_default:SUBSCRIPTION_PRICE_USD)%')] private readonly ?string $priceUsd = null,
+        #[Autowire('%env(default::SUBSCRIPTION_COUPON_ID)%')] private readonly ?string $couponId = null,
+        private readonly ?\Symfony\Contracts\Cache\CacheInterface $cache = null,
     ) {
     }
 
@@ -69,6 +78,86 @@ final class Subscriptions
         $price = $this->monthlyPrice($currency);
 
         return $price === null ? null : Currency::format($price, $currency, $locale);
+    }
+
+    /** Whether an intro coupon is set (the deal replaces the free month). */
+    public function hasIntroCoupon(): bool
+    {
+        return trim((string) $this->couponId) !== '';
+    }
+
+    /** The first month's price with the coupon, in this currency; null when there's no deal in it. */
+    public function introPrice(string $currency = Currency::EUR): ?float
+    {
+        $price = $this->monthlyPrice($currency);
+        $coupon = $this->coupon();
+        if ($price === null || $coupon === null || empty($coupon['valid'] ?? true)) {
+            return null;
+        }
+        if (!empty($coupon['percent_off'])) {
+            return round($price * (1 - (float) $coupon['percent_off'] / 100), 2);
+        }
+        $off = strtolower((string) ($coupon['currency'] ?? '')) === $currency ? ($coupon['amount_off'] ?? null)
+            : ($coupon['currency_options'][$currency]['amount_off'] ?? null);
+
+        return $off === null ? null : max(0.0, round($price - $off / 100, 2));
+    }
+
+    /** Whether this person's checkout gets the intro deal: the coupon is set, works in their currency, and it's their first plan. */
+    public function introDeal(?User $user, string $currency = Currency::EUR): bool
+    {
+        return $this->hasIntroCoupon() && !$this->trialUsed($user) && $this->introPrice($currency) !== null;
+    }
+
+    /**
+     * Everything the pages say about the offer for this person:
+     * mode "intro" (first month at the coupon price), "trial" (a free month) or "paid" (full price now).
+     *
+     * @return array{mode: string, price: ?string, perDay: ?string, intro: ?string, introPerDay: ?string, days: int, next: \DateTimeImmutable, badge: bool}
+     */
+    public function offer(?User $user, string $currency, string $locale): array
+    {
+        $mode = $this->introDeal($user, $currency) ? 'intro' : (!$this->hasIntroCoupon() && !$this->trialUsed($user) ? 'trial' : 'paid');
+        $intro = $mode === 'intro' ? $this->introPrice($currency) : null;
+        $now = new \DateTimeImmutable();
+
+        return [
+            'mode' => $mode,
+            'price' => $this->priceLabel($currency, $locale),
+            'perDay' => $this->perDayLabel($currency, $locale),
+            'intro' => $intro === null ? null : Currency::format($intro, $currency, $locale),
+            'introPerDay' => $intro === null ? null : Currency::format(round($intro / 30, 2), $currency, $locale),
+            'days' => self::TRIAL_DAYS,
+            // When the full monthly price is first charged.
+            'next' => match ($mode) { 'intro' => $now->modify('+1 month'), 'trial' => $now->modify('+' . self::TRIAL_DAYS . ' days'), default => $now },
+            'badge' => $this->showBadge(),
+        ];
+    }
+
+    /** @return array<string, mixed>|null The intro coupon from Stripe (cached for an hour), or null. */
+    private function coupon(): ?array
+    {
+        $id = trim((string) $this->couponId);
+        if ($id === '') {
+            return null;
+        }
+        $fetch = function () use ($id): ?array {
+            try {
+                return $this->stripe->retrieveCoupon($id);
+            } catch (StripeException) {
+                return null;
+            }
+        };
+        if ($this->cache === null) {
+            return $fetch();
+        }
+
+        return $this->cache->get('stripe_coupon_' . sha1($id), function (\Symfony\Contracts\Cache\ItemInterface $item) use ($fetch) {
+            $coupon = $fetch();
+            $item->expiresAfter($coupon === null ? 60 : 3600);
+
+            return $coupon;
+        });
     }
 
     /** Whether this person may use the app (admins, and everyone while the paywall is off). */
@@ -118,7 +207,8 @@ final class Subscriptions
         $params = [
             'mode' => 'subscription',
             'line_items' => [$item],
-            'subscription_data' => ($this->trialUsed($user) ? [] : ['trial_period_days' => self::TRIAL_DAYS]) + ['metadata' => $metadata],
+            // The intro deal (coupon) replaces the free month; without a coupon, a first plan gets the free month.
+            'subscription_data' => ($this->hasIntroCoupon() || $this->trialUsed($user) ? [] : ['trial_period_days' => self::TRIAL_DAYS]) + ['metadata' => $metadata],
             'payment_method_collection' => 'always',
             'metadata' => $metadata,
             'locale' => \in_array($locale, ['lt', 'pl', 'en'], true) ? $locale : 'auto',
@@ -126,6 +216,11 @@ final class Subscriptions
             'success_url' => $this->urls->generate('app_trial_done', [], UrlGeneratorInterface::ABSOLUTE_URL) . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => $cancelUrl,
         ];
+        if ($this->introDeal($user, $currency)) {
+            // Stripe takes either a discount or the promotion-code box, not both.
+            $params['discounts'] = [['coupon' => trim((string) $this->couponId)]];
+            unset($params['allow_promotion_codes']);
+        }
         $taxRate = trim((string) $this->taxRateId);
         if ($taxRate !== '') {
             $params['subscription_data']['default_tax_rates'] = [$taxRate];

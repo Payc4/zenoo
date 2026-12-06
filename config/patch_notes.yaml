@@ -1,5 +1,10 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-06'
+  title: 'Black Friday: −50% on the first month'
+  items:
+    - 'New deal instead of the free month: €9.99 for the first month (−50%), then €19.99 a month. It turns on with SUBSCRIPTION_COUPON_ID (a Stripe coupon) and the €19.99 price; the trial page, the quiz result card, the FAQ and the account page all say it, and Stripe Checkout applies the coupon.'
+    - 'Members who had a plan before pay the full price. Without the coupon, the free month works as before.'
 - date: '2026-12-04'
   title: 'Every dog breed in the quiz; a new trial page'
   items:
