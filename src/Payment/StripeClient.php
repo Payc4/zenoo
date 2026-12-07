@@ -68,7 +68,8 @@ class StripeClient
             throw new StripeException('Invalid coupon id.', 400);
         }
 
-        return $this->request('GET', 'coupons/' . rawurlencode($id));
+        // Stripe leaves out the other-currency amounts (USD etc.) unless asked for them.
+        return $this->request('GET', 'coupons/' . rawurlencode($id), ['expand' => ['currency_options']]);
     }
 
     /** @return array<string, mixed> */

@@ -91,9 +91,15 @@ final class FakeStripe
                 ? new MockResponse(json_encode($sub))
                 : new MockResponse(json_encode(['error' => ['message' => 'No such subscription']]), ['http_code' => 404]);
         }
-        if ($method === 'GET' && preg_match('#/v1/coupons/([A-Za-z0-9_-]+)$#', $url, $m)) {
-            return new MockResponse(json_encode(['id' => $m[1], 'object' => 'coupon', 'valid' => true, 'duration' => 'once',
-                'amount_off' => 1000, 'currency' => 'eur', 'percent_off' => null, 'currency_options' => ['usd' => ['amount_off' => 1000]]]));
+        if ($method === 'GET' && preg_match('#/v1/coupons/([A-Za-z0-9_-]+)(\?.*)?$#', $url, $m)) {
+            // Like Stripe: the other-currency amounts only come back when expanded.
+            $coupon = ['id' => $m[1], 'object' => 'coupon', 'valid' => true, 'duration' => 'once',
+                'amount_off' => 1000, 'currency' => 'eur', 'percent_off' => null];
+            if (str_contains(urldecode($m[2] ?? ''), 'expand[0]=currency_options') || str_contains(urldecode($m[2] ?? ''), 'expand[]=currency_options')) {
+                $coupon['currency_options'] = ['usd' => ['amount_off' => 1000]];
+            }
+
+            return new MockResponse(json_encode($coupon));
         }
         if ($method === 'GET' && preg_match('#/v1/prices/(price_[A-Za-z0-9_]+)$#', $url, $m)) {
             return new MockResponse(json_encode(['id' => $m[1], 'object' => 'price', 'currency' => 'eur', 'product' => 'prod_test_coach']));
