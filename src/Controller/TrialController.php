@@ -89,7 +89,7 @@ final class TrialController extends AbstractController
             'lapsed' => $lapsed,
             'reviews' => $this->reviews($locale),
             'asCustomer' => $asCustomer ?? false,
-            'cards' => array_values(array_filter(['visa', 'mastercard'], fn ($c) => is_file($this->projectDir . "/public/images/payments/$c.svg"))),
+            'cards' => array_values(array_filter(['visa', 'mastercard', 'maestro'], fn ($c) => is_file($this->projectDir . "/public/images/payments/$c.svg"))),
         ]);
     }
 

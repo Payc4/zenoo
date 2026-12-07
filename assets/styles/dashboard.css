@@ -351,9 +351,12 @@
 .trust__line { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--forest); font-weight: 600; }
 .trust__line--muted { color: var(--ink-muted); font-weight: 500; font-size: 13px; }
 .trust__ico { width: 18px; height: 18px; flex: none; }
-.trust__line:first-child .trust__ico { color: var(--forest-600); }
-.trust__cards { display: flex; gap: 8px; align-items: center; }
+.trust__ico--ok { color: #2f9e57; width: 20px; height: 20px; }
+.trust__line--muted .trust__ico { color: var(--forest); }
+.trust__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; margin: 2px 0; }
+.trust__cards img { height: 26px; width: auto; }
 .trust__card { padding: 4px 10px; border-radius: 6px; background: var(--white); border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--forest); }
+.plan-step { margin: 0 0 10px; text-align: center; font-size: 13px; color: var(--ink-muted); }
 
 /* Reviews */
 .trial-reviews { display: grid; gap: 12px; }

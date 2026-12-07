@@ -23,6 +23,7 @@
     {% elseif mode == 'paid' %}{{ price ? 'You pay %price% today, then every month.'|trans({'%price%': price}) : 'You pay monthly from today.'|trans }}
     {% else %}{{ price ? 'Nothing to pay today. Your first payment of %price% is on %date%.'|trans({'%price%': price, '%date%': firstCharge}) : 'Nothing to pay during the free month.'|trans }}{% endif %}
   </p>
+  <p class="plan-step">{{ 'No payment on this step, you will review and confirm next.'|trans }}</p>
   <form method="post" action="{{ path('app_trial_start') }}">
     <input type="hidden" name="_token" value="{{ csrf_token('trial') }}">
     <button class="btn btn-block btn-sun" type="submit" data-track="trial_start">{{ include('trial/_cta.html.twig') }}</button>
