@@ -446,6 +446,19 @@ ${backOnly()}`,
       // The free trial (CFG.trial): the score is free; the recommendations, plan and breakdown show
       // locked under a "Start free trial" card (to Stripe). Vet notes always stay readable.
       const TR = CFG.trial;
+      // A visitor goes on to the full plan page (TrialController::quiz) once the result is saved: until
+      // then only "Preparing your plan…", so the short result card never flashes up first.
+      if (TR && TR.page && !CFG.user) {
+        const ready = /^[a-f0-9]{64}$/.test(a._trial || '');
+        return `
+        <div class="zq-card zq-plan-wait" id="zq-trial">
+          ${ready
+            ? `<h3>${esc(TR.title)}</h3><a class="zq-btn block" href="${esc(TR.page.replace('TOKEN', a._trial))}" data-track="plan_page">${esc(TR.open)}</a>`
+            : `<div class="zq-spin" aria-hidden="true"></div><h3>${esc(TR.preparing)}</h3>`}
+          <div class="zq-sent zq-account" id="zq-account" ${account.state === 'error' ? '' : 'hidden'}>${accountBox()}</div>
+        </div>
+        <p class="zq-quiet zq-links"><button class="zq-back" data-action="edit">${U.editAnswers}</button><button class="zq-back" data-action="restart">${T.restart}</button></p>`;
+      }
       if (TR) {
         const lockedBody = `<div class="zq-card zq-todo"><h3>${T.firstTitle}</h3><ol style="margin:0;padding-left:20px">${first || `<li>${T.keepGoing}</li>`}</ol></div>
           ${zenooCard}<div class="zq-card"><p>${fill(bandC.text, vars)}</p>${plan}</div>`;
@@ -886,7 +899,7 @@ ${backOnly()}`,
   function setAccount(next) {
     account = { ...account, ...next };
     const box = document.getElementById('zq-account');
-    if (box) box.innerHTML = accountBox();
+    if (box) { box.innerHTML = accountBox(); if (box.hidden && account.state === 'error') box.hidden = false; }
   }
   function submitAccount(p) {
     if (!CFG.accountSubmitUrl) return;
