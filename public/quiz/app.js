@@ -913,7 +913,7 @@ ${backOnly()}`,
           if (data.trial && CFG.trial) {
             trialReady(data.trial);
             // The full plan page (TrialController::quiz): score, Now → Goal, chart, plan, FAQ, Start.
-            if (CFG.trial.page && /^[a-f0-9]{64}$/.test(data.trial)) { track('quiz_submit'); const to = CFG.trial.page.replace('TOKEN', data.trial); setTimeout(() => location.assign(to), 250); return; }
+            if (CFG.trial.page && /^[a-f0-9]{64}$/.test(data.trial)) { track('quiz_submit'); try { sessionStorage.setItem('zq-plan-' + data.trial.slice(0, 16), '1'); } catch (e) { /* private mode */ } const to = CFG.trial.page.replace('TOKEN', data.trial); setTimeout(() => location.assign(to), 250); return; }
           }
         }
         if (data.status === 'saved' && data.dashboard) location.assign(data.dashboard);
@@ -971,6 +971,14 @@ ${backOnly()}`,
   }
 
   render();
+
+  // A result already sent from this browser (the page reopened, or finished before the plan page
+  // existed): on to the plan page once per visit, so Back from it still shows the result here.
+  if (!CFG.user && CFG.trial && CFG.trial.page && active()[step].id === 'result' && a._saved === 'sent' && /^[a-f0-9]{64}$/.test(a._trial || '')) {
+    let go = true;
+    try { const k = 'zq-plan-' + a._trial.slice(0, 16); go = !sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (e) { go = false; }
+    if (go) location.replace(CFG.trial.page.replace('TOKEN', a._trial));
+  }
 
   // A result finished before signing in, still only in this browser: save it to the account now (N1).
   if (CFG.user && active()[step].id === 'result' && a._saved !== 'account' && stored && !stored._owner) {
