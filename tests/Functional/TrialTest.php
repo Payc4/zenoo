@@ -71,7 +71,8 @@ final class TrialTest extends AppTestCase
         $this->assertSelectorTextContains('.plan-note', 'Nothing to pay today. Your first payment of €9.99 is on '
             . (new \IntlDateFormatter('en', \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format(new \DateTimeImmutable('+30 days')));
         $this->assertSelectorTextContains('.trust', 'Cancel any time');
-        $this->assertSelectorTextContains('.trust', 'Mastercard');
+        $this->assertSelectorExists('.trust img[alt="Mastercard"]');
+        $this->assertSelectorExists('.trust img[alt="Maestro"]');
         // Every "Start free trial" button starts the trial (the top one used to be a link to nowhere).
         $this->assertSelectorCount(2, 'form[action="/trial/start"] button[type=submit]');
         $this->assertSelectorNotExists('a[href="#plan"]');

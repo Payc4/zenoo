@@ -6,7 +6,7 @@
   <p class="trust__line"><svg class="trust__ico trust__ico--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ 'Guaranteed safe checkout. Cancel any time.'|trans }}</p>
   <p class="trust__cards" aria-label="{{ 'We accept Visa, Mastercard and Maestro'|trans }}">
     {% for c, name in card_names %}
-      {% if c in cards %}<img src="/images/payments/{{ c }}.svg" alt="{{ name }}" height="26">
+      {% if c in cards %}<img class="trust__mark trust__mark--{{ c }}" src="/images/payments/{{ c }}.svg" alt="{{ name }}">
       {% else %}<span class="trust__card trust__card--{{ c }}">{{ name }}</span>{% endif %}
     {% endfor %}
   </p>

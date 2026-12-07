@@ -353,8 +353,9 @@
 .trust__ico { width: 18px; height: 18px; flex: none; }
 .trust__ico--ok { color: #2f9e57; width: 20px; height: 20px; }
 .trust__line--muted .trust__ico { color: var(--forest); }
-.trust__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; margin: 2px 0; }
-.trust__cards img { height: 26px; width: auto; }
+.trust__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; align-items: center; margin: 2px 0; }
+.trust__mark { display: block; width: auto; height: 34px; }
+.trust__mark--visa { height: 22px; }
 .trust__card { padding: 4px 10px; border-radius: 6px; background: var(--white); border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--forest); }
 .plan-step { margin: 0 0 10px; text-align: center; font-size: 13px; color: var(--ink-muted); }
 
