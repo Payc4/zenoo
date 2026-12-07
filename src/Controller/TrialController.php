@@ -122,7 +122,7 @@ final class TrialController extends AbstractController
         try {
             $url = $this->subscriptions->checkoutUrl($user, $submission ? (string) $request->request->get('quiz') : null, $submission?->getEmail(), $request->getLocale(), $back, Currency::of($request));
         } catch (StripeException $e) {
-            $this->logger->error('Trial checkout failed', ['exception' => $e]);
+            $this->logger->error('Trial checkout failed: ' . $e->getMessage(), ['exception' => $e, 'stripe' => $e->getError(), 'currency' => Currency::of($request)]);
             $this->addFlash('error', 'We couldn’t open the secure checkout. Please try again in a moment.');
             return $user ? $this->redirectToRoute('app_trial') : $this->redirectToRoute('app_quiz');
         }

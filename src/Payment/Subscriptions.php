@@ -235,7 +235,9 @@ final class Subscriptions
         } elseif ($user || $email) {
             $params['customer_email'] = $user ? $user->getEmail() : $email;
         }
-        $session = $this->stripe->createCheckoutSession($params, 'trial-' . sha1(json_encode($metadata) . date('Y-m-d-H')));
+        // The key covers everything sent: a double click reuses the session, but a changed request
+        // (another currency, the deal switched on) is a new one instead of Stripe's "same key, other parameters" error.
+        $session = $this->stripe->createCheckoutSession($params, 'trial-' . sha1(json_encode($params) . date('Y-m-d-H')));
 
         return (string) $session['url'];
     }

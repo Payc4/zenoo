@@ -119,7 +119,7 @@ class HomeController extends AbstractController
                 'user' => $user instanceof User ? ['id' => $user->getId(), 'firstName' => $user->getFirstName(), 'email' => $user->getEmail()] : null,
                 'retake' => $retake,
                 // The free trial (Subscriptions): the score is free, the rest opens with a month's trial.
-                'trial' => $this->trialConfig($subscriptions, $translator, $user instanceof User ? $user : null, $locale, $csrf, \App\Payment\Currency::of($request)),
+                'trial' => $this->trialConfig($subscriptions, $translator, $user instanceof User ? $user : null, $locale, $csrf, \App\Payment\Currency::of($request), $request),
             ],
         ]);
     }
@@ -138,7 +138,7 @@ class HomeController extends AbstractController
     }
 
     /** What the quiz result needs for the free-trial card, in the quiz's language; null when the paywall is off. */
-    private function trialConfig(\App\Payment\Subscriptions $subscriptions, \Symfony\Contracts\Translation\TranslatorInterface $translator, ?User $user, string $locale, CsrfTokenManagerInterface $csrf, string $currency = 'eur'): ?array
+    private function trialConfig(\App\Payment\Subscriptions $subscriptions, \Symfony\Contracts\Translation\TranslatorInterface $translator, ?User $user, string $locale, CsrfTokenManagerInterface $csrf, string $currency = 'eur', ?Request $request = null): ?array
     {
         if (!$subscriptions->isEnabled() || ($user !== null && $subscriptions->hasAccess($user, $this->isGranted('ROLE_ADMIN')))) {
             return null;
@@ -148,7 +148,9 @@ class HomeController extends AbstractController
         $days = $offer['days'];
         $price = $offer['price'];
         $common = ['url' => $this->generateUrl('app_trial_start'), 'csrf' => $csrf->getToken('trial')->getValue(),
-            'title' => $t('Your recommendations are ready'), 'saving' => $t('Saving your result…')];
+            'title' => $t('Your recommendations are ready'), 'saving' => $t('Saving your result…'),
+            // A checkout that couldn't open (TrialController::start) comes back here: say so on the card.
+            'error' => ($errors = $request?->hasSession() ? $request->getSession()->getFlashBag()->get('error') : []) ? $t((string) $errors[0]) : null];
 
         if ($offer['mode'] === 'intro') {
             // The intro deal (SUBSCRIPTION_COUPON_ID): first month at the coupon price, then the full price.

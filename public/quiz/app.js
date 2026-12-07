@@ -458,6 +458,7 @@ ${backOnly()}`,
         <div class="zq-card zq-trial" id="zq-trial">
           ${TR.badge ? `<span class="zq-trial-badge">${esc(TR.badge)}</span>` : ''}
           <h3>${esc(TR.title)}</h3><p>${esc(TR.text)}</p>
+          ${TR.error ? `<p class="zq-trial-error" role="alert">${esc(TR.error)}</p>` : ''}
           ${trialButton('zq-btn block')}
           <p class="zq-small zq-trial-terms">${esc(TR.terms)}</p></div>
         <div class="zq-locked" aria-hidden="true" inert><div class="zq-locked__body">${lockedBody}</div><div class="zq-locked__lock">🔒</div></div>

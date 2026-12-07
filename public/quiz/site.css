@@ -75,6 +75,7 @@ h2 { font-size: 20px; }
 .zq-trial h3 { margin: 6px 0; }
 .zq-trial p { margin: 0 0 12px; }
 .zq-trial-badge { display: inline-block; padding: 5px 12px; border-radius: 9999px; background: var(--forest, #445942); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.zq-trial-error { margin: 0 0 12px !important; padding: 10px 12px; border-radius: 10px; background: #fde8e6; color: #9b1c12; font-weight: 700; }
 .zq-trial-terms { margin: 10px 0 0 !important; color: var(--ink-muted, #5c6b5b); }
 .zq-trial-form { margin: 0; }
 .zq-trial-form button[disabled] { opacity: .6; cursor: progress; }
