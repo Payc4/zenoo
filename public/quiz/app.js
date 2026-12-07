@@ -908,7 +908,14 @@ ${backOnly()}`,
         setAccount(data.status === 'saved' ? { state: 'saved', dashboard: data.dashboard } : { state: 'sent' });
         // Saved to the account: nothing about it stays in this browser (F7).
         if (data.status === 'saved') { keep = false; clearStore(); if (data.dog_id) { a._dogId = data.dog_id; a._new = false; } }
-        else { a._saved = 'sent'; save(); if (data.trial && CFG.trial) trialReady(data.trial); }
+        else {
+          a._saved = 'sent'; save();
+          if (data.trial && CFG.trial) {
+            trialReady(data.trial);
+            // The full plan page (TrialController::quiz): score, Now → Goal, chart, plan, FAQ, Start.
+            if (CFG.trial.page && /^[a-f0-9]{64}$/.test(data.trial)) { track('quiz_submit'); const to = CFG.trial.page.replace('TOKEN', data.trial); setTimeout(() => location.assign(to), 250); return; }
+          }
+        }
         if (data.status === 'saved' && data.dashboard) location.assign(data.dashboard);
         if (data.status !== 'saved') track('quiz_submit');
       })

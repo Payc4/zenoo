@@ -26,6 +26,7 @@
   <p class="plan-step">{{ 'No payment on this step, you will review and confirm next.'|trans }}</p>
   <form method="post" action="{{ path('app_trial_start') }}">
     <input type="hidden" name="_token" value="{{ csrf_token('trial') }}">
+      {% if quizToken|default(null) %}<input type="hidden" name="quiz" value="{{ quizToken }}"><input type="hidden" name="from" value="trial">{% endif %}
     <button class="btn btn-block btn-sun" type="submit" data-track="trial_start">{{ include('trial/_cta.html.twig') }}</button>
   </form>
   {{ include('trial/_trust.html.twig') }}

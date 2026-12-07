@@ -147,7 +147,9 @@ class HomeController extends AbstractController
         $offer = $subscriptions->offer($user, $currency, $locale);
         $days = $offer['days'];
         $price = $offer['price'];
-        $common = ['url' => $this->generateUrl('app_trial_start'), 'csrf' => $csrf->getToken('trial')->getValue(),
+        $common = ['url' => $this->generateUrl('app_trial_start'),
+            // Where the quiz sends someone once their result is saved (TOKEN is their quiz token): the trial page.
+            'page' => $user === null ? str_replace('0000000000000000000000000000000000000000000000000000000000000000', 'TOKEN', $this->generateUrl('app_trial_quiz', ['token' => str_repeat('0', 64)])) : null, 'csrf' => $csrf->getToken('trial')->getValue(),
             'title' => $t('Your recommendations are ready'), 'saving' => $t('Saving your result…'),
             // A checkout that couldn't open (TrialController::start) comes back here: say so on the card.
             'error' => ($errors = $request?->hasSession() ? $request->getSession()->getFlashBag()->get('error') : []) ? $t((string) $errors[0]) : null];

@@ -34,6 +34,7 @@
     </ul>
     <form method="post" action="{{ path('app_trial_start') }}">
       <input type="hidden" name="_token" value="{{ csrf_token('trial') }}">
+      {% if quizToken|default(null) %}<input type="hidden" name="quiz" value="{{ quizToken }}"><input type="hidden" name="from" value="trial">{% endif %}
       <button class="btn btn-block btn-sun trial-head__cta" type="submit" data-track="trial_start">{{ include('trial/_cta.html.twig') }}</button>
     </form>
     <p class="trial-head__terms">{% if mode == 'intro' %}{{ '%intro% for the first month, then %price% a month · Cancel any time'|trans({'%intro%': intro, '%price%': price}) }}{% elseif mode == 'trial' %}{{ '%days% days free · Cancel any time'|trans({'%days%': days}) }}{% else %}{{ 'Cancel any time in your account'|trans }}{% endif %}</p>
@@ -156,6 +157,6 @@
     </details>
   </section>
 
-  <p class="small muted"><a href="{{ path('app_account') }}">{{ 'My account'|trans }}</a> · <a href="{{ path('app_logout') }}">{{ 'Log out'|trans }}</a></p>
+  {% if app.user %}<p class="small muted"><a href="{{ path('app_account') }}">{{ 'My account'|trans }}</a> · <a href="{{ path('app_logout') }}">{{ 'Log out'|trans }}</a></p>{% endif %}
 </div>
 {% endblock %}

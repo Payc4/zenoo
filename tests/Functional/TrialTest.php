@@ -118,6 +118,39 @@ final class TrialTest extends AppTestCase
         $this->assertResponseRedirects('https://billing.stripe.com/p/session/test_1');
     }
 
+    /** Fresh from the quiz (no account yet): the full trial page for their dog, and Start goes to Stripe with the quiz token. */
+    public function testAQuizResultOpensTheTrialPage(): void
+    {
+        $this->client->request('GET', '/quiz/');
+        preg_match('/window\.ZQ_CONFIG = (\{.*?\});/s', $this->client->getResponse()->getContent(), $m);
+        $cfg = json_decode($m[1], true);
+        $this->assertSame('/trial/q/TOKEN', $cfg['trial']['page']);
+
+        $this->client->request('POST', '/quiz/submit', [], [], ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $cfg['accountToken']], json_encode([
+            'email' => 'fresh.owner@example.com', 'first_name' => 'Ona', 'locale' => 'en', 'properties' => QuizAccountTest::result(), 'answers' => ['name' => 'Bella'],
+        ]));
+        $token = json_decode($this->client->getResponse()->getContent(), true)['trial'];
+
+        $crawler = $this->client->request('GET', '/trial/q/' . $token);
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('.today-score__ring');
+        $this->assertSelectorExists('.nowgoal');
+        $this->assertSelectorExists('.trial-chart');
+        $this->assertSelectorCount(2, 'form[action="/trial/start"] input[name="quiz"][value="' . $token . '"]');
+        $this->assertSelectorNotExists('a[href="/logout"]');
+
+        $this->client->submit($crawler->filter('.trial-head__cta')->form());
+        $this->assertStringStartsWith('https://checkout.stripe.com/', (string) $this->client->getResponse()->headers->get('Location'));
+        $p = FakeStripe::lastCheckoutParams();
+        $this->assertSame('fresh.owner@example.com', $p['customer_email']);
+        $this->assertSame($token, $p['metadata']['quiz']);
+        $this->assertStringEndsWith('/trial/q/' . $token, $p['cancel_url']);
+
+        // A made-up or expired token goes back to the quiz.
+        $this->client->request('GET', '/trial/q/' . str_repeat('b', 64));
+        $this->assertResponseRedirects('/quiz/');
+    }
+
     public function testAQuizResultGoesStraightToTheTrialAndBecomesAnAccount(): void
     {
         $this->client->request('GET', '/quiz/');

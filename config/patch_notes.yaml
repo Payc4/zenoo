@@ -1,5 +1,11 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-07'
+  title: 'The quiz ends on the plan page; dollar deal; card logos'
+  items:
+    - 'After the quiz, new visitors land on the full plan page for their dog (score, Now → Goal, chart, plan card, FAQ) instead of the short result card; “Start” takes them to Stripe Checkout as before, and the account is made after paying.'
+    - 'Under each Start button: “No payment on this step”, “Guaranteed safe checkout. Cancel any time.”, the Visa, Mastercard and Maestro logos, and “All transactions are secure and encrypted”.'
+    - 'Dollars (?usd) get the deal from their own dollar coupon (SUBSCRIPTION_COUPON_ID_USD): Stripe won’t put a euro coupon on a dollar checkout. If a checkout can’t open, the page now says so instead of reloading silently.'
 - date: '2026-12-06'
   title: 'Black Friday: −50% on the first month'
   items:

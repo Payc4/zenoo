@@ -60,10 +60,38 @@ final class TrialController extends AbstractController
             return $this->redirectToRoute('app_dashboard');
         }
 
-        $dog = $this->dogs->findForUser($user);
+        return $this->page($request, $user, $this->dogs->findForUser($user), $user->getSubscriptionStatus() !== null, $asCustomer);
+    }
+
+    /**
+     * The same page for someone fresh from the quiz, before they have an account: their dog from the
+     * quiz result (not saved anywhere), and "Start" sends the quiz token to Stripe Checkout like the quiz's own button.
+     */
+    #[Route('/trial/q/{token}', name: 'app_trial_quiz', requirements: ['token' => '[a-f0-9]{64}'], methods: ['GET'])]
+    public function quiz(Request $request, string $token): Response
+    {
+        if ($this->getUser() instanceof User) {
+            return $this->redirectToRoute('app_trial');
+        }
+        $submission = $this->submissions->findByToken($token);
+        if (!$submission || $submission->isExpired() || $submission->getConfirmedAt() !== null || !$this->subscriptions->isEnabled()) {
+            return $this->redirectToRoute('app_quiz');
+        }
+        $data = array_diff_key($submission->getData(), ['_attribution' => 1, '_answers' => 1]);
+        $dog = new \App\Entity\DogProfile(new User());
+        $dog->fillFromQuiz($data, $submission->getLocale());
+
+        $response = $this->page($request, null, $dog, false, true, $token);
+        $response->headers->set('X-Robots-Tag', 'noindex');
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
+    }
+
+    private function page(Request $request, ?User $user, ?\App\Entity\DogProfile $dog, bool $lapsed, bool $asCustomer, ?string $quizToken = null): Response
+    {
         $locale = $request->getLocale();
         $currency = Currency::of($request);
-        $lapsed = $user->getSubscriptionStatus() !== null;
         // The dog's two weakest parts of the Bowl Score, for the "Now → Goal" card.
         $weakest = [];
         if ($dog) {
@@ -88,7 +116,8 @@ final class TrialController extends AbstractController
             'days' => $offer['days'],
             'lapsed' => $lapsed,
             'reviews' => $this->reviews($locale),
-            'asCustomer' => $asCustomer ?? false,
+            'asCustomer' => $asCustomer,
+            'quizToken' => $quizToken,
             'cards' => array_values(array_filter(['visa', 'mastercard', 'maestro'], fn ($c) => is_file($this->projectDir . "/public/images/payments/$c.svg"))),
         ]);
     }
@@ -118,13 +147,15 @@ final class TrialController extends AbstractController
                 return $this->redirectToRoute('app_login');
             }
         }
-        $back = $user ? $this->generateUrl('app_trial', [], 0) : $this->generateUrl('app_quiz', [], 0);
+        $token = $submission ? (string) $request->request->get('quiz') : null;
+        // Back from Stripe without paying: to the page they came from.
+        $back = $user ? $this->generateUrl('app_trial', [], 0) : $this->generateUrl($request->request->get('from') === 'trial' ? 'app_trial_quiz' : 'app_quiz', $request->request->get('from') === 'trial' ? ['token' => $token] : [], 0);
         try {
-            $url = $this->subscriptions->checkoutUrl($user, $submission ? (string) $request->request->get('quiz') : null, $submission?->getEmail(), $request->getLocale(), $back, Currency::of($request));
+            $url = $this->subscriptions->checkoutUrl($user, $token, $submission?->getEmail(), $request->getLocale(), $back, Currency::of($request));
         } catch (StripeException $e) {
             $this->logger->error('Trial checkout failed: ' . $e->getMessage(), ['exception' => $e, 'stripe' => $e->getError(), 'currency' => Currency::of($request)]);
             $this->addFlash('error', 'We couldn’t open the secure checkout. Please try again in a moment.');
-            return $user ? $this->redirectToRoute('app_trial') : $this->redirectToRoute('app_quiz');
+            return $user ? $this->redirectToRoute('app_trial') : ($request->request->get('from') === 'trial' ? $this->redirectToRoute('app_trial_quiz', ['token' => $token]) : $this->redirectToRoute('app_quiz'));
         }
 
         return new RedirectResponse($url, 303);
