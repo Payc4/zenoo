@@ -54,6 +54,9 @@ final class Subscriptions
         #[Autowire('%env(default::SUBSCRIPTION_PRICE_ID_USD)%')] private readonly ?string $priceIdUsd = null,
         #[Autowire('%env(default:app.subscription.price_usd_default:SUBSCRIPTION_PRICE_USD)%')] private readonly ?string $priceUsd = null,
         #[Autowire('%env(default::SUBSCRIPTION_COUPON_ID)%')] private readonly ?string $couponId = null,
+        // Stripe Checkout only takes a fixed-amount coupon in its own (default) currency, so dollar
+        // checkouts need a coupon made in dollars.
+        #[Autowire('%env(default::SUBSCRIPTION_COUPON_ID_USD)%')] private readonly ?string $couponIdUsd = null,
         private readonly ?\Symfony\Contracts\Cache\CacheInterface $cache = null,
     ) {
     }
@@ -90,15 +93,17 @@ final class Subscriptions
     public function introPrice(string $currency = Currency::EUR): ?float
     {
         $price = $this->monthlyPrice($currency);
-        $coupon = $this->coupon();
+        $coupon = $this->hasIntroCoupon() ? $this->coupon($this->couponIdFor($currency)) : null;
         if ($price === null || $coupon === null || empty($coupon['valid'] ?? true)) {
             return null;
         }
         if (!empty($coupon['percent_off'])) {
             return round($price * (1 - (float) $coupon['percent_off'] / 100), 2);
         }
-        $off = strtolower((string) ($coupon['currency'] ?? '')) === $currency ? ($coupon['amount_off'] ?? null)
-            : ($coupon['currency_options'][$currency]['amount_off'] ?? null);
+        // A fixed amount works only in the coupon's own currency: Stripe refuses a euro coupon on a
+        // dollar checkout ("The coupon default currency (eur) does not match the line item currency (usd)"),
+        // even when the coupon has a dollar amount added.
+        $off = strtolower((string) ($coupon['currency'] ?? '')) === $currency ? ($coupon['amount_off'] ?? null) : null;
 
         return $off === null ? null : max(0.0, round($price - $off / 100, 2));
     }
@@ -134,10 +139,17 @@ final class Subscriptions
         ];
     }
 
-    /** @return array<string, mixed>|null The intro coupon from Stripe (cached for an hour), or null. */
-    private function coupon(): ?array
+    /** The coupon for a checkout in this currency: the dollar one (if set) for dollars, otherwise the main one. */
+    private function couponIdFor(string $currency): string
     {
-        $id = trim((string) $this->couponId);
+        $usd = trim((string) $this->couponIdUsd);
+
+        return $currency === Currency::USD && $usd !== '' ? $usd : trim((string) $this->couponId);
+    }
+
+    /** @return array<string, mixed>|null The coupon from Stripe (cached for an hour), or null. */
+    private function coupon(string $id): ?array
+    {
         if ($id === '') {
             return null;
         }
@@ -218,7 +230,7 @@ final class Subscriptions
         ];
         if ($this->introDeal($user, $currency)) {
             // Stripe takes either a discount or the promotion-code box, not both.
-            $params['discounts'] = [['coupon' => trim((string) $this->couponId)]];
+            $params['discounts'] = [['coupon' => $this->couponIdFor($currency)]];
             unset($params['allow_promotion_codes']);
         }
         $taxRate = trim((string) $this->taxRateId);

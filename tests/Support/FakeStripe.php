@@ -93,8 +93,9 @@ final class FakeStripe
         }
         if ($method === 'GET' && preg_match('#/v1/coupons/([A-Za-z0-9_-]+)(\?.*)?$#', $url, $m)) {
             // Like Stripe: the other-currency amounts only come back when expanded.
+            // A coupon whose id ends in USD is made in dollars; the others in euros.
             $coupon = ['id' => $m[1], 'object' => 'coupon', 'valid' => true, 'duration' => 'once',
-                'amount_off' => 1000, 'currency' => 'eur', 'percent_off' => null];
+                'amount_off' => 1000, 'currency' => str_ends_with($m[1], 'USD') ? 'usd' : 'eur', 'percent_off' => null];
             if (str_contains(urldecode($m[2] ?? ''), 'expand[0]=currency_options') || str_contains(urldecode($m[2] ?? ''), 'expand[]=currency_options')) {
                 $coupon['currency_options'] = ['usd' => ['amount_off' => 1000]];
             }

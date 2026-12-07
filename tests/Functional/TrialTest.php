@@ -21,7 +21,7 @@ final class TrialTest extends AppTestCase
         unset($_SERVER['SUBSCRIPTION_PRICE_EUR'], $_ENV['SUBSCRIPTION_PRICE_EUR'], $_SERVER['TRIAL_BADGE_UNTIL'], $_ENV['TRIAL_BADGE_UNTIL'], $_SERVER['PAYWALL'], $_ENV['PAYWALL']);
         unset($_SERVER['SUBSCRIPTION_TAX_RATE_ID'], $_ENV['SUBSCRIPTION_TAX_RATE_ID'], $_SERVER['STRIPE_AUTOMATIC_TAX'], $_ENV['STRIPE_AUTOMATIC_TAX']);
         unset($_SERVER['SUBSCRIPTION_PRICE_ID'], $_ENV['SUBSCRIPTION_PRICE_ID'], $_SERVER['SUBSCRIPTION_PRICE_ID_USD'], $_ENV['SUBSCRIPTION_PRICE_ID_USD']);
-        unset($_SERVER['SUBSCRIPTION_COUPON_ID'], $_ENV['SUBSCRIPTION_COUPON_ID'], $_SERVER['SUBSCRIPTION_PRICE_USD'], $_ENV['SUBSCRIPTION_PRICE_USD']);
+        unset($_SERVER['SUBSCRIPTION_COUPON_ID'], $_ENV['SUBSCRIPTION_COUPON_ID'], $_SERVER['SUBSCRIPTION_COUPON_ID_USD'], $_ENV['SUBSCRIPTION_COUPON_ID_USD'], $_SERVER['SUBSCRIPTION_PRICE_USD'], $_ENV['SUBSCRIPTION_PRICE_USD']);
         parent::tearDown();
     }
 
@@ -412,15 +412,33 @@ final class TrialTest extends AppTestCase
         $this->assertArrayNotHasKey('trial_period_days', $p['subscription_data']);
     }
 
-    /** The coupon's dollar amount gives the dollar deal (a ?usd link). */
+    /** A dollar coupon (SUBSCRIPTION_COUPON_ID_USD) gives the dollar deal (a ?usd link), and the dollar checkout uses it. */
     public function testTheIntroDealInDollars(): void
     {
         $_SERVER['SUBSCRIPTION_PRICE_USD'] = $_ENV['SUBSCRIPTION_PRICE_USD'] = '19.99';
         $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
         $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $_SERVER['SUBSCRIPTION_COUPON_ID_USD'] = $_ENV['SUBSCRIPTION_COUPON_ID_USD'] = 'BLACKFRIDAYUSD';
         $this->member();
-        $this->client->request('GET', '/trial?usd');
+        $crawler = $this->client->request('GET', '/trial?usd');
         $this->assertSelectorTextContains('.trial-head__cta', 'Start for $9.99');
         $this->assertSelectorTextContains('.plan-opt', 'Then $19.99 a month');
+        $this->client->submit($crawler->filter('.trial-head__cta')->form());
+        $p = $this->lastCheckout();
+        $this->assertSame([['coupon' => 'BLACKFRIDAYUSD']], $p['discounts']);
+        $this->assertSame('usd', $p['line_items'][0]['price_data']['currency']);
+    }
+
+    /** Without a dollar coupon a ?usd visitor isn't offered the deal: Stripe won't put a euro coupon on a dollar checkout. */
+    public function testWithoutADollarCouponDollarsPayTheFullPrice(): void
+    {
+        $_SERVER['SUBSCRIPTION_PRICE_USD'] = $_ENV['SUBSCRIPTION_PRICE_USD'] = '19.99';
+        $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
+        $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $this->member();
+        $crawler = $this->client->request('GET', '/trial?usd');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start my plan');
+        $this->client->submit($crawler->filter('.trial-head__cta')->form());
+        $this->assertArrayNotHasKey('discounts', $this->lastCheckout());
     }
 }
