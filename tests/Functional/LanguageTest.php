@@ -20,12 +20,12 @@ final class LanguageTest extends AppTestCase
     {
         $this->client->request('GET', '/');
         $this->assertSelectorExists('html[lang=en]');
-        $this->assertSelectorTextContains('.nav', 'Shop');
+        $this->assertSelectorTextContains('.nav', 'Log in');
         $this->assertSelectorExists('.lang-switch__menu a[aria-current][lang=en]');
 
         $this->client->request('GET', '/', [], [], ['HTTP_ACCEPT_LANGUAGE' => 'lt-LT,lt;q=0.9,en;q=0.5']);
         $this->assertSelectorExists('html[lang=lt]');
-        $this->assertSelectorTextContains('.nav', 'Parduotuvė');
+        $this->assertSelectorTextContains('.nav', 'Prisijungti');
     }
 
     public function testLangLinkOpensThePageInThatLanguageAndIsRemembered(): void

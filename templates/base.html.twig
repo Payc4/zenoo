@@ -18,12 +18,13 @@
     <a class="skip" href="#main">{{ 'Skip to content'|trans }}</a>
 
     {% set route = app.request.attributes.get('_route') %}
+    {% set myDog = app.user ? member_dog() : null %}
+    {% block header %}
     <header class="site-header">
         <div class="wrap">
             <a class="brand" href="{{ app.user ? path('app_dashboard') : path('app_homepage') }}"><img src="/images/logo-white.png" alt="{{ 'ZENOO home'|trans }}" width="94" height="26"></a>
             {# The dog switcher (proposals 2 and 6): every member page is about one dog. Switching
                keeps you on the same kind of page (Today, Coach, Learn, the dog's tab). #}
-            {% set myDog = app.user ? member_dog() : null %}
             {% if myDog %}
                 <details class="dog-switch">
                     <summary aria-label="{{ 'Switch dog'|trans }}: {{ dog_label(myDog) }}">
@@ -39,21 +40,7 @@
                     </ul>
                 </details>
             {% endif %}
-            {% set lang = app.locale %}
-            {# Language menu: the current flag opens a list of the four languages (works without JavaScript). #}
-            <details class="lang-switch">
-                <summary aria-label="{{ 'Language'|trans }}: {{ locale_name(lang) }}" title="{{ locale_name(lang) }}">
-                    {{ include('_flag.html.twig', {code: lang, id: 'cur'}) }}
-                    <svg class="lang-switch__chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </summary>
-                <ul class="lang-switch__menu" aria-label="{{ 'Language'|trans }}">
-                    {% for code, name in site_locales() %}
-                        <li><a href="{{ path('app_language', {locale: code}) }}" lang="{{ code }}" hreflang="{{ code }}" {{ lang == code ? 'aria-current="true"' }}>
-                            {{ include('_flag.html.twig', {code: code, id: 'menu'}) }}<span>{{ name }}</span>
-                        </a></li>
-                    {% endfor %}
-                </ul>
-            </details>
+            {{ include('_lang_switch.html.twig') }}
             <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
                 <span class="visually-hidden">{{ 'Menu'|trans }}</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -86,6 +73,7 @@
             </nav>
         </div>
     </header>
+    {% endblock %}
 
     {# The tab bar on phones (proposal 2): four fixed places for a member with a dog. #}
     {% if myDog and not (route starts with 'admin') %}

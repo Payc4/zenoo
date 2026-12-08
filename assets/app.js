@@ -14,6 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Front page on phones: "Start the free check" stays at the bottom once the hero's button has
+  // scrolled away (the CSS hides the bar on wider screens).
+  const pin = document.querySelector('[data-home-pin]');
+  const heroCta = document.querySelector('[data-home-hero-cta]');
+  if (pin && heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      pin.hidden = !show;
+      document.body.classList.toggle('has-pin', show);
+    }).observe(heroCta);
+  }
+
   // Language menu: close it on a click elsewhere or Escape.
   const langMenu = document.querySelector('.lang-switch');
   if (langMenu) {

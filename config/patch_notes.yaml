@@ -1,5 +1,10 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-08'
+  title: 'A new front page'
+  items:
+    - 'The front page is redesigned: a hero with an example Bowl Score, why the pack’s feeding table isn’t enough, how it works with the seven parts of the score, the four parts of the plan (daily grams, the AI coach, lessons, the log), Agota’s story, pricing, FAQ and a new footer. On phones the Start button stays at the bottom of the screen once the first one scrolls away.'
+    - 'The prices on it come from the same Stripe setup as the checkout, so they always match the current deal (now €9.99 for the first month, then €19.99).'
 - date: '2026-12-07'
   title: 'The quiz ends on the plan page; dollar deal; card logos'
   items:

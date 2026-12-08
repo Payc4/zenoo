@@ -118,6 +118,21 @@ final class TrialTest extends AppTestCase
         $this->assertResponseRedirects('https://billing.stripe.com/p/session/test_1');
     }
 
+    /** The front page's prices come from the same offer as the checkout: the deal, or the free month. */
+    public function testTheFrontPageSaysTheCurrentDeal(): void
+    {
+        $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
+        $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $this->client->request('GET', '/');
+        $this->assertSelectorTextContains('.home-hero__note', '€9.99 for the first month, then €19.99 a month');
+        $this->assertSelectorTextContains('#pricing .home-pill', 'First month −50%');
+        $this->assertSelectorTextContains('#pricing .home-price--plan', 'first month, then €19.99 a month');
+
+        unset($_SERVER['SUBSCRIPTION_COUPON_ID'], $_ENV['SUBSCRIPTION_COUPON_ID']);
+        $this->client->request('GET', '/?lang=lt');
+        $this->assertSelectorTextContains('.home-hero__note', '30 dienų nemokamai, vėliau 19,99 € per mėnesį');
+    }
+
     /** Fresh from the quiz (no account yet): the full trial page for their dog, and Start goes to Stripe with the quiz token. */
     public function testAQuizResultOpensTheTrialPage(): void
     {

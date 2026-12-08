@@ -52,7 +52,7 @@ class PagesTest extends AppTestCase
     {
         $this->client->request('GET', '/');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('section.hero');
+        $this->assertSelectorExists('section.home-hero');
 
         $this->client->loginUser($this->createUser());
         $this->client->request('GET', '/');

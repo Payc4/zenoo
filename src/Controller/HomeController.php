@@ -16,14 +16,27 @@ use Symfony\Component\Routing\Attribute\Route;
 class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_homepage', methods: ['GET'])]
-    public function index(ProductRepository $products): Response
+    public function index(Request $request, \App\Payment\Subscriptions $subscriptions): Response
     {
         // The home page is the welcome for visitors; logged-in pet parents go to their dog's dashboard.
         if ($this->getUser() !== null) {
             return $this->redirectToRoute('app_dashboard');
         }
+        $locale = $request->getLocale();
+        $currency = \App\Payment\Currency::of($request);
+        // The plan's price as it is today (the Stripe deal, the free month or the full price), so the
+        // page always says what the checkout will charge.
+        $offer = $subscriptions->isEnabled() && $subscriptions->monthlyPrice($currency) !== null ? $subscriptions->offer(null, $currency, $locale) : null;
+        if ($offer && $offer['mode'] === 'intro') {
+            $full = (float) $subscriptions->monthlyPrice($currency);
+            $intro = (float) $subscriptions->introPrice($currency);
+            $offer['percent'] = $full > 0 ? (int) round((1 - $intro / $full) * 100) : null;
+        }
+        $zero = \App\Payment\Currency::format(0, $currency, $locale);
+
         return $this->render('home/index.html.twig', [
-            'products' => $products->findActive(),
+            'offer' => $offer,
+            'free' => preg_replace('/[.,]00(?=\D*$)/u', '', $zero),
         ]);
     }
 

@@ -52,7 +52,8 @@ class ChatTest extends AppTestCase
 
     public function testChatTabIsInTheMenu(): void
     {
-        $this->client->request('GET', '/');
+        // The front page has its own menu (sections of the page); the other pages keep the app menu.
+        $this->client->request('GET', '/login');
         $this->assertSelectorExists('#site-nav a[href="/chat"]');
     }
 

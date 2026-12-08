@@ -38,10 +38,10 @@ final class RouteToBuyingTest extends AppTestCase
     {
         $crawler = $this->client->request('GET', '/');
         $this->assertSelectorTextContains('h1', 'Find out if your dog is eating properly');
-        $this->assertCount(1, $crawler->filter('.hero .btn'), 'one action');
-        $this->assertSame('/quiz/', $crawler->filter('.hero .btn')->attr('href'));
-        $this->assertSelectorExists('.hero-result');
-        $this->assertStringNotContainsString('order', strtolower($crawler->filter('.hero')->text()), 'no order history pitch');
+        $this->assertCount(1, $crawler->filter('.home-hero .home-btn'), 'one action');
+        $this->assertSame('/quiz/', $crawler->filter('.home-hero .home-btn')->attr('href'));
+        $this->assertSelectorExists('.home-example');
+        $this->assertStringNotContainsString('order', strtolower($crawler->filter('.home-hero')->text()), 'no order history pitch');
     }
 
     public function testSignUpIsAnEmailAndOnePassword(): void

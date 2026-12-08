@@ -1,30 +1,67 @@
 {% extends 'base.html.twig' %}
 
-{# Home (test report proposal 7): the headline names what a visitor gets, one action, and a
-   preview of the result in place of a stock photo. #}
+{# The front page (2026-12 redesign, from the "ZENOO app front page: redesign" canvas): what the free
+   check gives, why the pack's feeding table isn't enough, how it works, the four parts of the plan,
+   Agota's story, pricing (from Stripe, so it always matches the checkout), FAQ. #}
 {% block description %}{{ 'A free 3-minute check of your dog’s bowl, body and day, with a Bowl Score and a daily plan.'|trans }}{% endblock %}
 {% block head %}{{ include('_og.html.twig', {og_title: 'Find out if your dog is eating properly'|trans, og_description: 'A free 3-minute check of your dog’s bowl, body and day, with a Bowl Score and a daily plan.'|trans}) }}{% endblock %}
+{% block body_class %}home{% endblock %}
+
+{% block header %}
+<header class="site-header home-header">
+    <div class="wrap">
+        <a class="brand" href="{{ path('app_homepage') }}"><img src="/images/home/logo-white.svg" alt="{{ 'ZENOO home'|trans }}" width="121" height="32"></a>
+        {{ include('_lang_switch.html.twig') }}
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+            <span class="visually-hidden">{{ 'Menu'|trans }}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="{{ 'Main'|trans }}">
+            <a href="#how">{{ 'How it works'|trans }}</a>
+            <a href="#plan">{{ 'What you get'|trans }}</a>
+            {% if offer %}<a href="#pricing">{{ 'Pricing'|trans }}</a>{% endif %}
+            <a href="#faq">{{ 'FAQ'|trans }}</a>
+            <a href="{{ path('app_login') }}">{{ 'Log in'|trans }}</a>
+            <a class="btn btn-small home-header__cta" href="{{ path('app_quiz') }}">{{ 'Start the free check'|trans }}</a>
+        </nav>
+    </div>
+</header>
+{% endblock %}
 
 {% block body %}
-<section class="hero">
-    <div class="wrap">
-        <div>
-            <p class="kicker">{{ 'Free · about 3 minutes'|trans }}</p>
+{% set mode = offer ? offer.mode : null %}
+{% set price_vars = offer ? {'%price%': offer.price, '%intro%': offer.intro, '%days%': offer.days} : {} %}
+{# Hero #}
+<section class="home-hero">
+    <div class="home-wrap home-split">
+        <div class="home-hero__text">
+            <p class="home-kicker home-kicker--light">{{ 'Free check · about 3 minutes'|trans }}</p>
             <h1>{{ 'Find out if your dog is eating properly'|trans }}</h1>
-            <p class="lead">{{ 'Answer a few questions and get a Bowl Score out of 100, how many grams to feed a day, and the first three things to change.'|trans }}</p>
-            <div class="btn-row">
-                <a class="btn" href="{{ path('app_quiz') }}">{{ 'Get your dog’s Bowl Score'|trans }}</a>
+            <p class="home-hero__lead">{{ 'Answer a few questions about your dog and their food and get a Bowl Score out of 100, free. The ZENOO plan turns that score into a daily feeding plan, with a coach and short lessons.'|trans }}</p>
+            <div class="home-hero__cta">
+                <a class="home-btn home-btn--sun" href="{{ path('app_quiz') }}" data-home-hero-cta>{{ 'Start the free check'|trans }}</a>
+                <p class="home-hero__note">
+                    {%- if mode == 'intro' -%}{{ 'The score is free. The plan is optional: %intro% for the first month, then %price% a month.'|trans(price_vars) }}
+                    {%- elseif mode == 'trial' -%}{{ 'The score is free. The plan is optional: %days% days free, then %price% a month.'|trans(price_vars) }}
+                    {%- elseif mode == 'paid' -%}{{ 'The score is free. The plan is optional: %price% a month.'|trans(price_vars) }}
+                    {%- else -%}{{ 'The score is free.'|trans }}{%- endif -%}
+                </p>
             </div>
-            {% if not app.user %}<p class="hero-signin">{{ 'Already have an account?'|trans }} <a href="{{ path('app_login') }}">{{ 'Sign in'|trans }}</a></p>{% endif %}
         </div>
-        <figure class="hero-result" aria-label="{{ 'An example result'|trans }}">
-            <div class="hero-result__score">
-                <span class="hero-result__label">{{ 'Example: Bella’s Bowl Score'|trans }}</span>
-                <strong>72<small>/100</small></strong>
-                <span>{{ 'Good, with room to grow'|trans }}</span>
+        <figure class="home-example" aria-label="{{ 'An example result'|trans }}">
+            <img class="home-example__photo" src="/images/home/hero-dog-bowl.jpg" alt="{{ 'A curly-coated dog looking up at a bowl of food'|trans }}" width="1200" height="630">
+            <div class="home-example__score">
+                <div>
+                    <span class="home-example__label">{{ 'Example: Bella’s Bowl Score'|trans }}</span>
+                    <span>{{ 'Good, with room to grow'|trans }}</span>
+                </div>
+                <p class="home-example__num"><b>72</b><span>/100</span></p>
             </div>
-            <div class="hero-result__body">
-                <p class="hero-result__title">{{ 'What we’d do first'|trans }}</p>
+            <div class="home-example__body">
+                <div class="home-example__head">
+                    <span class="home-label">{{ 'What we’d do first'|trans }}</span>
+                    <span class="home-pill">{{ 'In the plan'|trans }}</span>
+                </div>
                 <ol>
                     <li>{{ 'Weigh her food: about 290 g a day, in two meals'|trans }}</li>
                     <li>{{ 'Swap part of the bowl for fresher, meat-rich food'|trans }}</li>
@@ -35,28 +72,351 @@
     </div>
 </section>
 
-<section class="section">
-    <div class="wrap">
-        <p class="kicker">{{ 'How it works'|trans }}</p>
-        <h2>{{ 'Three simple steps'|trans }}</h2>
-        <div class="grid grid-3" style="margin-top:24px">
-            <div class="card">
-                <span class="feature-num">01</span>
-                <h3>{{ 'Take the check'|trans }}</h3>
-                <p>{{ 'Breed, age, weight, body shape, activity and food: about 3 minutes, no right or wrong answers.'|trans }}</p>
-            </div>
-            <div class="card">
-                <span class="feature-num">02</span>
-                <h3>{{ 'Get your dog’s plan'|trans }}</h3>
-                <p>{{ 'A Bowl Score out of 100, grams a day for your dog, and the first three things to try.'|trans }}</p>
-            </div>
-            <div class="card">
-                <span class="feature-num">03</span>
-                <h3>{{ 'Keep it going'|trans }}</h3>
-                <p>{{ 'A coach that knows your dog, short lessons, and a log for weight, stool and itching.'|trans }}</p>
-            </div>
+{# Trust row #}
+<section class="home-trust">
+    <div class="home-wrap home-trust__row">
+        <div class="home-trust__item">
+            <span class="home-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><b>{{ 'Built on FEDIAF, NRC and WSAVA'|trans }}</b><span>{{ 'The nutrition guidelines behind every score.'|trans }}</span></div>
         </div>
-        <p style="margin-top:28px"><a class="btn btn-outline" href="{{ path('app_quiz') }}">{{ 'Start the check'|trans }}</a></p>
+        <div class="home-trust__item">
+            <span class="home-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div><b>{{ 'An open method'|trans }}</b><span>{{ 'See exactly <a href="%url%">how each point is scored</a>.'|trans({'%url%': path('app_method')})|raw }}</span></div>
+        </div>
+        <div class="home-trust__item">
+            <span class="home-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+            <div><b>{{ 'By Agota, founder of ZENOO'|trans }}</b><span>{{ 'Head nutritionist, making real food for dogs since 2019.'|trans }}</span></div>
+        </div>
     </div>
 </section>
+
+{# Why it matters #}
+<section class="home-section home-section--cream">
+    <div class="home-wrap home-split home-split--center">
+        <div class="home-copy">
+            <p class="home-kicker">{{ 'Why it matters'|trans }}</p>
+            <h2>{{ 'The feeding table on the pack doesn’t know your dog'|trans }}</h2>
+            <p>{{ 'Good food is only half the job. The other half is knowing how much of it goes in the bowl, how many treats are fine, and whether it all suits your dog.'|trans }}</p>
+            <p>{{ 'That depends on your dog’s weight, body shape, age and day. No pack can know any of that.'|trans }}</p>
+        </div>
+        <div class="home-compare">
+            <div class="home-card home-pack">
+                <div class="home-card__head"><span class="home-label">{{ 'On the pack'|trans }}</span><span class="home-small">{{ 'Example'|trans }}</span></div>
+                <dl class="home-rows">
+                    <div><dt>{{ '%kg% kg dog'|trans({'%kg%': 10}) }}</dt><dd>130–180 g</dd></div>
+                    <div><dt>{{ '%kg% kg dog'|trans({'%kg%': 20}) }}</dt><dd>220–300 g</dd></div>
+                    <div><dt>{{ '%kg% kg dog'|trans({'%kg%': 30}) }}</dt><dd>300–400 g</dd></div>
+                </dl>
+                <span class="home-small">{{ 'One range for every dog of that weight.'|trans }}</span>
+            </div>
+            <div class="home-card home-card--forest">
+                <span class="home-label home-label--light">{{ 'For Bella'|trans }}</span>
+                <div><p class="home-big">{{ '290 g a day'|trans }}</p><span>{{ 'in two meals'|trans }}</span></div>
+                <ul class="home-ticks">
+                    <li>{{ 'her weight and body shape'|trans }}</li>
+                    <li>{{ 'how active her day is'|trans }}</li>
+                    <li>{{ 'the food she eats now'|trans }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# How it works #}
+<section class="home-section" id="how">
+    <div class="home-wrap home-stack">
+        <div class="home-copy">
+            <p class="home-kicker">{{ 'How it works'|trans }}</p>
+            <h2>{{ 'Three simple steps'|trans }}</h2>
+        </div>
+        <ol class="home-steps">
+            <li class="home-card home-card--line">
+                <span class="home-kicker">{{ '01 · Free'|trans }}</span>
+                <h3>{{ 'Take the check'|trans }}</h3>
+                <p>{{ 'About 15 questions on breed, age, weight, body shape, activity and food. Around 3 minutes, no right or wrong answers.'|trans }}</p>
+            </li>
+            <li class="home-card home-card--line">
+                <span class="home-kicker">{{ '02 · Free'|trans }}</span>
+                <h3>{{ 'See your dog’s Bowl Score'|trans }}</h3>
+                <p>{{ 'One number out of 100, built from seven parts, and what it means for your dog.'|trans }}</p>
+            </li>
+            <li class="home-card home-card--line">
+                <span class="home-kicker">{{ '03 · The plan'|trans }}</span>
+                <h3>{{ 'Start the plan if you want it'|trans }}</h3>
+                <p>{{ 'Daily grams, the first three changes, the coach, the lessons and the log.'|trans }}</p>
+            </li>
+        </ol>
+        <div class="home-split home-split--top">
+            <div class="home-card home-card--line home-weights">
+                <div class="home-card__head"><span class="home-label">{{ 'What the score looks at'|trans }}</span><span class="home-label home-label--muted">{{ '100 points'|trans }}</span></div>
+                <ul class="home-bars">
+                    {% for row in [['Protein', 18], ['Carbohydrates', 18], ['Body shape', 16], ['Freshness', 14], ['Activity', 14], ['Signs', 10], ['Portions and routine', 10]] %}
+                        <li><span>{{ row[0]|trans }}</span><span class="home-bar"><span style="width: {{ (row[1] / 18 * 100)|round }}%"></span></span><b>{{ row[1] }}</b></li>
+                    {% endfor %}
+                </ul>
+                <p class="home-small">{{ 'Energy and nutrient guidance follows the FEDIAF, NRC and WSAVA guidelines. The weighting is ZENOO’s own, published in full: <a href="%url%">how the Bowl Score works</a>.'|trans({'%url%': path('app_method')})|raw }}</p>
+            </div>
+            <div class="home-copy home-breeds">
+                <h3 class="home-h3-big">{{ 'Any breed, any mix, any age'|trans }}</h3>
+                <p>{{ 'The check knows more than 370 breeds and every mix, from puppies to seniors. You tell it what your dog eats now, whatever the brand.'|trans }}</p>
+                <div class="home-breeds__grid">
+                    {% for b in [['labrador', 'A Labrador'], ['french-bulldog', 'A French bulldog'], ['golden-retriever', 'A golden retriever'], ['dachshund', 'A dachshund'], ['beagle', 'A beagle'], ['cavalier', 'A Cavalier King Charles spaniel']] %}
+                        <img src="/images/home/breed-{{ b[0] }}.jpg" alt="{{ b[1]|trans }}" width="370" height="277" loading="lazy">
+                    {% endfor %}
+                </div>
+                <a class="home-btn home-btn--sun" href="{{ path('app_quiz') }}">{{ 'Start the free check'|trans }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# The plan #}
+<section class="home-section home-section--cream" id="plan">
+    <div class="home-wrap home-stack">
+        <div class="home-copy home-copy--wide">
+            <p class="home-kicker">{{ 'The ZENOO plan'|trans }}</p>
+            <h2>{{ 'From a score to a bowl that fits your dog'|trans }}</h2>
+            <p class="home-lead">{{ 'The score shows where your dog stands. The plan shows what to do next, and stays with you while you do it.'|trans }}</p>
+        </div>
+        <div class="home-features">
+            <article class="home-feature">
+                <div class="home-feature__show">
+                    <div class="home-mini">
+                        <div class="home-mini__who"><img src="/images/home/bella-avatar.jpg" alt="" width="44" height="44"><div><span class="home-label">{{ 'Bella’s daily plan'|trans }}</span><span class="home-small">{{ 'Example'|trans }}</span></div></div>
+                        <p class="home-mini__grams"><b>290 g</b> <span>{{ 'a day'|trans }}</span></p>
+                        <div class="home-mini__meals">
+                            <div><span class="home-label home-label--muted">{{ 'Morning'|trans }}</span><b>145 g</b></div>
+                            <div><span class="home-label home-label--muted">{{ 'Evening'|trans }}</span><b>145 g</b></div>
+                        </div>
+                        <span class="home-small">{{ 'Keep treats small. Weigh her again in two weeks.'|trans }}</span>
+                    </div>
+                </div>
+                <div class="home-feature__text">
+                    <span class="home-kicker">{{ 'Daily plan'|trans }}</span>
+                    <h3>{{ 'Know how many grams to feed'|trans }}</h3>
+                    <p>{{ 'A daily amount worked out for your dog’s ideal weight and split into meals, so you stop guessing from a range on the pack.'|trans }}</p>
+                    <ul class="home-ticks home-ticks--green">
+                        <li>{{ 'Built from weight, body shape and activity'|trans }}</li>
+                        <li>{{ 'A dog above ideal shape is never told to eat more'|trans }}</li>
+                        <li>{{ 'A big change? It says to check with your vet first'|trans }}</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="home-feature">
+                <div class="home-feature__show">
+                    <div class="home-chat">
+                        <p class="home-chat__me">{{ 'How much should Bella eat a day?'|trans }}</p>
+                        <div class="home-chat__coach"><span class="home-chat__mark"><img src="/images/home/mark-green.svg" alt="" width="22" height="22"></span><p>{{ 'About 290 g of her dry food, split into two meals. She’s a little above her ideal shape, so keep treats small and weigh her again in two weeks.'|trans }}</p></div>
+                        <div class="home-chat__input"><span>{{ 'Ask about Bella’s food'|trans }}</span><span class="home-chat__cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
+                        <span class="home-small home-small--forest">{{ 'An example. Your coach works from your own dog’s profile.'|trans }}</span>
+                    </div>
+                </div>
+                <div class="home-feature__text">
+                    <span class="home-kicker">{{ 'AI coach'|trans }}</span>
+                    <h3>{{ 'Ask the coach anything'|trans }}</h3>
+                    <p>{{ 'An AI coach that already knows your dog’s score, weight and your notes, so the answer is about your dog, not dogs in general.'|trans }}</p>
+                    <ul class="home-ticks home-ticks--green">
+                        <li>{{ 'Ask about any food or treat'|trans }}</li>
+                        <li>{{ 'Send a photo of a label and it reads it for you'|trans }}</li>
+                        <li>{{ 'It checks in on how a change is going'|trans }}</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="home-feature">
+                <div class="home-feature__show">
+                    <div class="home-mini home-lessons">
+                        <div class="home-card__head"><span class="home-label">{{ 'Picked for Bella'|trans }}</span><span class="home-label home-label--muted">{{ '30 lessons'|trans }}</span></div>
+                        <ol>
+                            <li><b>1</b><span>{{ 'The Poop Review'|trans }}</span><small>{{ '%n% min'|trans({'%n%': 8}) }}</small></li>
+                            <li><b>2</b><span>{{ 'What Your Dog Really Needs: Protein, Fat and Carbs'|trans }}</span><small>{{ '%n% min'|trans({'%n%': 8}) }}</small></li>
+                            <li><b>3</b><span>{{ 'Prebiotics, Probiotics and Synbiotics'|trans }}</span><small>{{ '%n% min'|trans({'%n%': 8}) }}</small></li>
+                            <li><b>4</b><span>{{ 'Choosing a Feeding Style'|trans }}</span><small>{{ '%n% min'|trans({'%n%': 8}) }}</small></li>
+                        </ol>
+                        <span class="home-small">{{ 'and 26 more'|trans }}</span>
+                    </div>
+                </div>
+                <div class="home-feature__text">
+                    <span class="home-kicker">{{ 'Lessons'|trans }}</span>
+                    <h3>{{ 'Learn the why in 8 minutes'|trans }}</h3>
+                    <p>{{ '30 short lessons from Agota, ZENOO’s founder and head nutritionist, picked for your dog once you’ve taken the check.'|trans }}</p>
+                    <ul class="home-ticks home-ticks--green">
+                        <li>{{ 'About 8 minutes each'|trans }}</li>
+                        <li>{{ 'From reading a label to choosing a feeding style'|trans }}</li>
+                        <li>{{ 'Plain answers on stool, protein, probiotics and more'|trans }}</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="home-feature">
+                <div class="home-feature__show">
+                    <div class="home-mini">
+                        <div class="home-card__head"><span class="home-label">{{ 'Bella’s weight'|trans }}</span><span class="home-label home-label--muted">{{ 'Example'|trans }}</span></div>
+                        <svg class="home-chart" role="img" aria-label="{{ 'Example weight chart: from 22.4 kg in week 1 to 21.6 kg in week 6'|trans }}" viewBox="0 0 360 120"><path d="M0 25h360M0 60h360M0 95h360" stroke="#dde5dc" stroke-width="1"/><polyline points="20,25 84,34 148,51 212,69 276,78 340,95" fill="none" stroke="#445942" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25" r="5" fill="#445942"/><circle cx="340" cy="95" r="5" fill="#445942"/></svg>
+                        <div class="home-chart__ends"><span>{{ 'Week %n%'|trans({'%n%': 1}) }} · <b>{{ '%kg% kg'|trans({'%kg%': '22.4'|replace({'.': app.locale == 'en' ? '.' : ','})}) }}</b></span><span>{{ 'Week %n%'|trans({'%n%': 6}) }} · <b>{{ '%kg% kg'|trans({'%kg%': '21.6'|replace({'.': app.locale == 'en' ? '.' : ','})}) }}</b></span></div>
+                        <dl class="home-rows home-rows--tight">
+                            <div><dt>{{ 'Stool'|trans }}</dt><dd>{{ 'Firm'|trans }}</dd></div>
+                            <div><dt>{{ 'Itching'|trans }}</dt><dd>{{ 'Less than before'|trans }}</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="home-feature__text">
+                    <span class="home-kicker">{{ 'Log'|trans }}</span>
+                    <h3>{{ 'See whether it’s working'|trans }}</h3>
+                    <p>{{ 'Log weight, stool and itching in a few taps. A few weeks in, you can see the change instead of guessing.'|trans }}</p>
+                    <ul class="home-ticks home-ticks--green">
+                        <li>{{ 'Weight, stool and itching in one place'|trans }}</li>
+                        <li>{{ 'The coach works from the same log'|trans }}</li>
+                        <li>{{ 'Retake the check and watch the score move'|trans }}</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+{# Who is behind it #}
+<section class="home-section">
+    <div class="home-wrap home-split home-split--center">
+        <div class="home-copy">
+            <p class="home-kicker">{{ 'Who is behind it'|trans }}</p>
+            <h2>{{ 'It started with Elly'|trans }}</h2>
+            <p>{{ 'Agota, ZENOO’s founder and head nutritionist, adopted Elly from a shelter in 2018. When Elly fell seriously ill, Agota rebuilt her bowl with the help of pet-nutrition specialists.'|trans }}</p>
+            <p>{{ 'A year later she started ZENOO. The app puts what she learned about feeding into a check, a plan and 30 lessons, for any dog and any food.'|trans }}</p>
+            <a class="home-btn home-btn--outline" href="{{ path('app_method') }}">{{ 'How the Bowl Score works'|trans }}</a>
+        </div>
+        <ol class="home-timeline">
+            <li><b>2018</b><span>{{ 'Agota adopts Elly from a shelter.'|trans }}</span></li>
+            <li><b>2018</b><span>{{ 'Elly falls seriously ill. Agota rebuilds her bowl with pet-nutrition specialists.'|trans }}</span></li>
+            <li><b>2019</b><span>{{ 'ZENOO starts, making real food for dogs.'|trans }}</span></li>
+            <li><b>2026</b><span>{{ 'The ZENOO app: that knowledge, for any dog and any food.'|trans }}</span></li>
+        </ol>
+    </div>
+</section>
+
+{# Pricing #}
+{% if offer %}
+<section class="home-section home-section--cream" id="pricing">
+    <div class="home-wrap home-stack">
+        <div class="home-copy">
+            <p class="home-kicker">{{ 'Pricing'|trans }}</p>
+            <h2>{{ 'Free to check. Simple to continue.'|trans }}</h2>
+            <p class="home-lead">{{ 'Start with the free check. Add the plan only if you want what comes next.'|trans }}</p>
+        </div>
+        <div class="home-prices">
+            <div class="home-price">
+                <span class="home-label">{{ 'Free check'|trans }}</span>
+                <p class="home-price__big">{{ free }}</p>
+                <p>{{ 'A first look at your dog’s bowl.'|trans }}</p>
+                <ul class="home-ticks home-ticks--green">
+                    <li>{{ 'Your dog’s Bowl Score out of 100'|trans }}</li>
+                    <li>{{ 'What the score means'|trans }}</li>
+                    <li>{{ 'A free account that keeps your result'|trans }}</li>
+                </ul>
+                <a class="home-btn home-btn--outline home-price__btn" href="{{ path('app_quiz') }}">{{ 'Start the free check'|trans }}</a>
+            </div>
+            <div class="home-price home-price--plan">
+                <div class="home-price__head">
+                    <span class="home-label">{{ 'ZENOO plan'|trans }}</span>
+                    {% if mode == 'intro' and offer.percent %}<span class="home-pill">{{ 'First month −%pct%%'|trans({'%pct%': offer.percent}) }}</span>
+                    {% elseif mode == 'trial' %}<span class="home-pill">{{ 'First %days% days free'|trans(price_vars) }}</span>{% endif %}
+                </div>
+                {% if mode == 'intro' %}
+                    <p class="home-price__line"><b class="home-price__big">{{ offer.intro }}</b><span>{{ 'first month, then %price% a month'|trans(price_vars) }}</span></p>
+                {% elseif mode == 'trial' %}
+                    <p class="home-price__line"><b class="home-price__big">{{ offer.price }}</b><span>{{ 'a month, after %days% days free'|trans(price_vars) }}</span></p>
+                {% else %}
+                    <p class="home-price__line"><b class="home-price__big">{{ offer.price }}</b><span>{{ 'a month'|trans }}</span></p>
+                {% endif %}
+                <p>{{ 'Everything in the free check, plus:'|trans }}</p>
+                <ul class="home-ticks home-ticks--green">
+                    <li>{{ 'A daily plan in grams'|trans }}</li>
+                    <li>{{ 'The first three things to change'|trans }}</li>
+                    <li>{{ 'An AI coach that knows your dog'|trans }}</li>
+                    <li>{{ '30 short lessons from Agota'|trans }}</li>
+                    <li>{{ 'A log for weight, stool and itching'|trans }}</li>
+                </ul>
+                <a class="home-btn home-btn--sun" href="{{ path('app_quiz') }}">{{ 'Start the free check'|trans }}</a>
+                <p class="home-small">
+                    {%- if mode == 'intro' -%}{{ '%intro% for the first month, then %price% a month. Cancel any time in your account.'|trans(price_vars) }}
+                    {%- elseif mode == 'trial' -%}{{ 'Free for %days% days, then %price% a month. A card is needed to start the free month, but nothing is charged during it. Cancel any time in your account.'|trans(price_vars) }}
+                    {%- else -%}{{ '%price% a month. Cancel any time in your account.'|trans(price_vars) }}{%- endif -%}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{# FAQ #}
+<section class="home-section" id="faq">
+    <div class="home-wrap home-stack">
+        <div class="home-copy">
+            <p class="home-kicker">{{ 'FAQ'|trans }}</p>
+            <h2>{{ 'Before you start'|trans }}</h2>
+        </div>
+        <div class="home-faq">
+            <div class="home-card home-card--line"><h3>{{ 'Is the check really free?'|trans }}</h3><p>{{ 'Yes. The check and your dog’s Bowl Score are free. We ask for your email so we can send and save the result. You only pay if you start the ZENOO plan.'|trans }}</p></div>
+            <div class="home-card home-card--line"><h3>{{ 'Do I have to feed ZENOO food?'|trans }}</h3><p>{{ 'No. You tell us what your dog eats now, any brand, and the score and plan work from that. If fresher food would help, the plan says so. What you buy is up to you.'|trans }}</p></div>
+            <div class="home-card home-card--line"><h3>{{ 'Is the coach a real person?'|trans }}</h3><p>{{ 'No, it’s an AI coach. It works from your dog’s profile: the score, weight and your notes. It can’t examine your dog, so for health problems talk to your vet.'|trans }}</p></div>
+            <div class="home-card home-card--line"><h3>{{ 'Does it replace my vet?'|trans }}</h3><p>{{ 'No. The Bowl Score is a starting point for better feeding, not a diagnosis. For health problems, puppies, pregnancy or a medical condition, check with your vet first.'|trans }}</p></div>
+            {% if offer %}<div class="home-card home-card--line"><h3>{{ 'How do I cancel?'|trans }}</h3><p>
+                {%- if mode == 'trial' -%}{{ 'Any time, in your account. Cancel during the free %days% days and nothing is charged.'|trans(price_vars) }}
+                {%- else -%}{{ 'Any time, in your account. You don’t need to write to us.'|trans }}{%- endif -%}
+            </p></div>{% endif %}
+            <div class="home-card home-card--line"><h3>{{ 'What happens to my data?'|trans }}</h3><p>{{ 'We use your answers to work out the score and plan, and your email to send the result and run your account. The <a href="%url%">privacy policy</a> lists what we keep and who helps us.'|trans({'%url%': path('app_privacy_policy')})|raw }}</p></div>
+        </div>
+    </div>
+</section>
+
+{# Last call #}
+<section class="home-section home-section--cream">
+    <div class="home-wrap">
+        <div class="home-final">
+            <div class="home-final__text">
+                <p class="home-kicker home-kicker--light">{{ 'Ready when you are'|trans }}</p>
+                <h2>{{ 'Three minutes to your dog’s Bowl Score'|trans }}</h2>
+                <p>{{ 'Free, with no right or wrong answers.'|trans }}</p>
+                <a class="home-btn home-btn--sun" href="{{ path('app_quiz') }}">{{ 'Start the free check'|trans }}</a>
+            </div>
+            <img class="home-final__photo" src="/images/home/puppies.jpg" alt="{{ 'Three French bulldog puppies looking at pieces of food on a concrete ledge'|trans }}" width="1183" height="666" loading="lazy">
+        </div>
+    </div>
+</section>
+
+{# Phones: the button stays at the bottom once the hero's one has scrolled away. #}
+<div class="home-pin" data-home-pin hidden>
+    <a class="home-btn home-btn--sun" href="{{ path('app_quiz') }}">{{ 'Start the free check'|trans }}</a>
+</div>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer home-footer">
+    <div class="home-wrap">
+        <div class="home-footer__cols">
+            <div class="home-footer__brand">
+                <img src="/images/home/logo-white.svg" alt="ZENOO" width="140" height="37">
+                <p class="home-label">{{ 'Real Food. Healthy Pet.'|trans }}</p>
+                <p class="home-footer__muted">{{ 'The ZENOO app is made by ZENOO, makers of freeze-dried raw food for dogs and cats.'|trans }}</p>
+            </div>
+            <nav aria-label="{{ 'The app'|trans }}">
+                <p class="home-footer__title">{{ 'The app'|trans }}</p>
+                <a href="{{ path('app_quiz') }}">{{ 'Free check'|trans }}</a>
+                <a href="{{ path('app_method') }}">{{ 'How the Bowl Score works'|trans }}</a>
+                {% if offer %}<a href="#pricing">{{ 'Pricing'|trans }}</a>{% endif %}
+                <a href="{{ path('app_login') }}">{{ 'Log in'|trans }}</a>
+            </nav>
+            <nav aria-label="ZENOO">
+                <p class="home-footer__title">ZENOO</p>
+                <a href="https://myzenoo.com">{{ 'Shop at myzenoo.com'|trans }}</a>
+                <a href="mailto:support@myzenoo.com">support@myzenoo.com</a>
+            </nav>
+            <nav aria-label="{{ 'Legal'|trans }}">
+                <p class="home-footer__title">{{ 'Legal'|trans }}</p>
+                <a href="{{ path('app_privacy_policy') }}">{{ 'Privacy policy'|trans }}</a>
+                {% if tracking_config().ga4 or tracking_config().pixel or tracking_config().hotjar or tracking_config().contentsquare %}<a href="#" data-cookie-settings>{{ 'Cookie settings'|trans }}</a>{% endif %}
+                {% if is_granted('ROLE_ADMIN') %}<a href="{{ path('app_whats_new') }}">{{ 'What’s new'|trans }}</a>{% endif %}
+            </nav>
+        </div>
+        <p class="home-footer__legal">© {{ 'now'|date('Y') }} UAB Canis canis</p>
+    </div>
+</footer>
 {% endblock %}

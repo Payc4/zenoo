@@ -50,7 +50,7 @@ final class UkrainianPolishTest extends AppTestCase
     {
         $this->client->request('GET', '/', [], [], ['HTTP_ACCEPT_LANGUAGE' => 'uk-UA,uk;q=0.9,en;q=0.5']);
         $this->assertSelectorExists('html[lang=uk]');
-        $this->assertSelectorTextContains('.nav', $this->t('Shop', 'uk'));
+        $this->assertSelectorTextContains('.nav', $this->t('Log in', 'uk'));
         $this->assertSelectorExists('.lang-switch__menu a[aria-current][lang=uk]');
         $this->assertCount(4, $this->client->getCrawler()->filter('.lang-switch__menu a'));
 
