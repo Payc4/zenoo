@@ -61,8 +61,21 @@ class QuizBreedsTest extends AppTestCase
             preg_match('/window\.ZQ_CONFIG = (\{.*?\});/s', $this->client->getResponse()->getContent(), $m);
             $cfg = json_decode($m[1], true);
             $this->assertContains('labrador', $cfg['breedPhotos']);
-            $this->assertNotContains('malinois', $cfg['breedPhotos'], 'no photo yet: the size photo is shown');
+            $this->assertContains('malinois', $cfg['breedPhotos'], 'the 2026-12 batch: every breed has a photo now');
             $this->assertSame("https://$host/quiz/assets/photos/", $cfg['photoBase']);
+        }
+    }
+
+    /** Every breed photo has its small thumbnail for the breed list (tools/breeds/import_photos.py makes both). */
+    public function testEveryBreedPhotoHasAThumbnail(): void
+    {
+        $dir = dirname(__DIR__, 2) . '/public/quiz/assets/photos';
+        $photos = glob($dir . '/breed-*.jpg');
+        $this->assertGreaterThan(370, count($photos));
+        foreach ($photos as $f) {
+            $this->assertFileExists($dir . '/thumbs/' . basename($f), basename($f) . ' has no thumbnail');
+            [$w, $h] = getimagesize($f);
+            $this->assertLessThanOrEqual(1000, $w, basename($f) . ' is bigger than the web size');
         }
     }
 }

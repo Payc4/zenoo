@@ -80,8 +80,16 @@
   const breedOptions = (q) => {
     const list = breedList(q);
     const note = !q.trim() ? U.breed.more : (list.length ? '' : U.breed.none);
-    return opt('breedId', 'mixed', U.breed.mixed, U.breed.mixedHint) + list.map((b) => opt('breedId', b.id, b.name)).join('')
+    return opt('breedId', 'mixed', U.breed.mixed, U.breed.mixedHint) + list.map(breedOpt).join('')
       + (note ? `<p class="zq-breednote">${fill(note, { n: C.breeds.length })}</p>` : '');
+  };
+  // A breed in the list, with its photo (a 128 px thumbnail, loaded as it scrolls into view).
+  const breedOpt = (b) => {
+    const on = a.breedId === b.id;
+    const pic = HAS_PHOTO.has(b.id)
+      ? `<img class="zq-opt__thumb" src="assets/photos/thumbs/breed-${b.id}.jpg" alt="" width="40" height="40" loading="lazy" decoding="async">`
+      : '<span class="zq-opt__thumb" aria-hidden="true"></span>';
+    return `<button type="button" class="zq-opt zq-opt--breed" aria-pressed="${on}" data-set="breedId" data-val="${esc(b.id)}">${pic}<span>${b.name}</span></button>`;
   };
   // The breed's photo, or the size photo when the breed has none yet.
   const breedPhoto = (b) => (b.mixed || !HAS_PHOTO.has(b.id) ? `mixed-${size()}` : `breed-${b.id}`);
@@ -174,7 +182,7 @@
     return `<button type="button" class="zq-opt" aria-pressed="${on}" data-${multi ? 'multi' : 'set'}="${key}" data-val="${esc(v)}"><span>${label}${hint ? `<br><small>${hint}</small>` : ''}</span></button>`;
   };
   // file: name in assets/photos without extension
-  const photo = (file, alt, round) => `<img class="zq-photo${round ? ' round' : ''}" src="assets/photos/${file}.jpg" alt="${esc(alt)}">`;
+  const photo = (file, alt, round) => `<img class="zq-photo${round ? ' round' : ''}" src="assets/photos/${round ? 'thumbs/' : ''}${file}.jpg" alt="${esc(alt)}">`;
   const nav = (label = U.next) => `<div class="zq-nav"><button class="zq-back" data-action="back">${U.back}</button><button class="zq-btn" data-action="next">${label}</button></div>`;
   const qhead = (title, lead) => `<h2>${title}</h2>${lead ? `<p class="zq-lead">${lead}</p>` : ''}`;
   // An info card, shown under the next question instead of on a screen of its own.

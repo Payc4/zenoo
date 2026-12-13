@@ -1,5 +1,10 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-13'
+  title: 'A photo for every breed'
+  items:
+    - 'All 376 breeds in the quiz now have their own photo: in the breed list (a small thumbnail next to each name), on the breed card, in the result, the email, the dashboard and the plan page. Before, 350 of them showed a generic photo by size.'
+    - 'Photos are stored at 1000 × 750 (about 115 KB each) with 128 px thumbnails (about 4 KB). New photos: python3 tools/breeds/import_photos.py <folder or zip>.'
 - date: '2026-12-08'
   title: 'A new front page'
   items:
