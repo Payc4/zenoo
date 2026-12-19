@@ -4,42 +4,42 @@
 
 questions:
   - id: goal
-    question: "Kuo labiausiai norėtumėte padėti savo šuniui (%dog%)?"
+    question: "Kas jums šiuo metu svarbiausia rūpinantis savo šunimi (%dog%)?"
     options:
       - { value: digestion, label: "Geresnis virškinimas" }
-      - { value: weight, label: "Sveikas svoris" }
-      - { value: skin, label: "Oda ir kailis" }
+      - { value: weight, label: "Tinkamas svoris" }
+      - { value: skin, label: "Sveika oda ir kailis" }
       - { value: energy, label: "Daugiau energijos" }
       - { value: food_switch, label: "Maisto keitimas" }
 
   - id: stools
     question: "Kokios šią savaitę buvo jūsų šuns (%dog%) išmatos?"
     options:
-      - { value: firm, label: "Kietos, lengva surinkti" }
+      - { value: firm, label: "Tvirtos, lengvai surenkamos" }
       - { value: soft, label: "Šiek tiek minkštos" }
       - { value: loose, label: "Skystos" }
       - { value: hard, label: "Labai kietos ar sausos" }
 
   - id: appetite
-    question: "Koks pastaruoju metu jūsų šuns (%dog%) apetitas?"
+    question: "Kaip pastaruoju metu ėda jūsų šuo (%dog%)?"
     options:
       - { value: eager, label: "Viską suėda greitai" }
-      - { value: normal, label: "Įprastas" }
-      - { value: picky, label: "Išrankus" }
+      - { value: normal, label: "Kaip įprastai" }
+      - { value: picky, label: "Renkasi, ką ėsti" }
       - { value: low, label: "Ėda nedaug" }
 
   - id: energy
-    question: "Kiek šią savaitę energijos turi jūsų šuo (%dog%)?"
+    question: "Kiek energijos šią savaitę turi jūsų šuo (%dog%)?"
     options:
-      - { value: high, label: "Pilnas energijos" }
-      - { value: normal, label: "Įprastai" }
+      - { value: high, label: "Labai daug" }
+      - { value: normal, label: "Tiek pat, kiek įprastai" }
       - { value: lower, label: "Mažiau nei įprastai" }
       - { value: very_low, label: "Labai mažai" }
 
   - id: itching
-    question: "Ar pastaruoju metu buvo niežulio, letenų laižymo ar odos problemų?"
+    question: "Ar pastaruoju metu šuo kasosi, laižo letenas? Gal pastebėjote odos problemų?"
     options:
-      - { value: none, label: "Nebuvo" }
+      - { value: none, label: "Ne" }
       - { value: little, label: "Šiek tiek" }
       - { value: lot, label: "Gana daug" }
 
@@ -48,18 +48,18 @@ questions:
     options:
       - { value: "no", label: "Ne" }
       - { value: switched, label: "Taip, pakeitėme maistą" }
-      - { value: added, label: "Pridėjome priedų ar papildų" }
+      - { value: added, label: "Pradėjome duoti maisto priedų ar papildų" }
 
   - id: weight_change
     question: "Ar pastaruoju metu pasikeitė jūsų šuns (%dog%) svoris?"
     options:
-      - { value: same, label: "Maždaug toks pat" }
-      - { value: gained, label: "Priaugo" }
+      - { value: same, label: "Beveik nepasikeitė" }
+      - { value: gained, label: "Padidėjo" }
       - { value: lost, label: "Sumažėjo" }
       - { value: unsure, label: "Nežinau" }
 
   - id: exercise
-    question: "Kiek įprastą dieną juda jūsų šuo (%dog%)?"
+    question: "Kiek laiko per dieną jūsų šuo (%dog%) paprastai juda?"
     options:
       - { value: under_30, label: "Mažiau nei 30 min." }
       - { value: "30_60", label: "30–60 min." }
@@ -67,16 +67,16 @@ questions:
       - { value: over_2h, label: "Daugiau nei 2 val." }
 
   - id: treats
-    question: "Kiek skanėstų ar maisto nuo stalo jūsų šuo (%dog%) gauna per dieną?"
+    question: "Kiek skanėstų ar kąsnelių nuo stalo per dieną gauna jūsų šuo (%dog%)?"
     options:
       - { value: none, label: "Visai negauna" }
       - { value: few, label: "Šiek tiek" }
       - { value: lots, label: "Gana daug" }
 
   - id: vet
-    question: "Ar šiuo metu jūsų šuo (%dog%) dėl ko nors lankosi pas veterinarą?"
+    question: "Ar šiuo metu dėl savo šuns (%dog%) sveikatos lankotės pas veterinarą?"
     options:
       - { value: "no", label: "Ne" }
       - { value: digestion, label: "Taip, dėl virškinimo" }
-      - { value: skin, label: "Taip, dėl odos ar alergijų" }
-      - { value: other, label: "Taip, dėl kito" }
+      - { value: skin, label: "Taip, dėl odos problemų ar alergijos" }
+      - { value: other, label: "Taip, dėl kitos priežasties" }
