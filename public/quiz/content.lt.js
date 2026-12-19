@@ -346,7 +346,7 @@ window.ZQ_CONTENT = {
     vars: { breedMixed: 'mišrūnas', noSigns: 'išrankumas maistui' },
     result: {
       // Shown when the score is capped (scoring.js CONFIG.caps)
-      capped: { body: 'Kol {name} sveria gerokai daugiau ar mažiau nei reikėtų, didžiausias galimas balas – {max}.', signs: 'Kol pastebite šiuos požymius ({name}), didžiausias galimas balas – {max}.' },
+      capped: { body: 'Kol {name} sveria gerokai daugiau ar mažiau nei reikėtų, didžiausias galimas balas – {max}.', signs: 'Kol {name} turi šių požymių, didžiausias galimas balas – {max}.' },
       // The personal ZENOO plan on the result (from the store catalogue; {product} links to it)
       zenoo: { title: 'ŠVIEŽESNIS MAISTAS: {NAME}', text: 'Mūsų pasirinkimas: {product} {option}, apie <b>{grams} g per dieną</b> (apie {cost} € per dieną).', options: { topper: 'kaip priedas prie maisto', half: 'kaip pusė dubenėlio', full: 'kaip visas dubenėlis' }, cta: 'Užsakyti 2 savaičių rinkinį ({price} €)', code: 'Pirmo užsakymo pasiūlymas: kodas {code} pritaikomas apmokant.', note: 'Kiekį apskaičiavome pagal ant pakuotės nurodytą energinę vertę. Maistą keiskite pamažu, per maždaug savaitę.', dashboard: 'Visi variantai jūsų suvestinėje' },
       scoreTitle: 'DUBENĖLIO BALAS: {NAME}',
