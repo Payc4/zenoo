@@ -6,12 +6,12 @@ braque-francais-gascogne	French Pointing Dog (Gascogne type)	Prancūzų brakas (
 braque-francais-pyrenees	French Pointing Dog (Pyrenean type)	Prancūzų brakas (Pirėnų tipo)	Французький брак (піренейський тип)	Wyżeł francuski typ Pyrénées	18	25	5	fr	pointer
 braque-saint-germain	Saint Germain Pointer	Sen Žermeno brakas	Сен-жерменський брак	Wyżeł Saint-Germain	18	26	5	fr	pointer
 stichelhaar	German Rough-haired Pointer (Stichelhaar)	Vokiečių šeriaplaukis paukštinis šuo	Німецький стіхельхаар	Wyżeł niemiecki ostrowłosy	20	30	5	de	versatile	stichelhaar
-gsp	German Short-haired Pointer	Vokiečių trumpaplaukis paukštinis šuo (kurcharas)	Німецький короткошерстий лягавий (курцхаар)	Wyżeł niemiecki krótkowłosy	20	32	5	de	versatile	kurzhaar,gsp,kurcharas
-gwp	German Wire-haired Pointer	Vokiečių vielaplaukis paukštinis šuo (drathaaras)	Німецький дратхаар	Wyżeł niemiecki szorstkowłosy	25	34	5	de	versatile	drahthaar,drathaaras
+gsp	German Short-haired Pointer	Vokiečių kurtsharas	Німецький короткошерстий лягавий (курцхаар)	Wyżeł niemiecki krótkowłosy	20	32	5	de	versatile	kurzhaar,gsp,kurcharas
+gwp	German Wire-haired Pointer	Vokiečių dratharas	Німецький дратхаар	Wyżeł niemiecki szorstkowłosy	25	34	5	de	versatile	drahthaar,drathaaras
 pudelpointer	Pudelpointer	Pudelpointeris	Пудель-пойнтер	Pudelpointer	20	30	5	de	versatile
-weimaraner	Weimaraner	Veimaraneris	Веймаранер	Wyżeł weimarski	25	40	5	de	versatile	weim
-vizsla	Hungarian Vizsla (short-haired)	Vengrų trumpaplaukis vižla	Угорська короткошерста вижла	Wyżeł węgierski krótkowłosy	18	30	5	hu	pointer	vizsla,vizla
-wirehaired-vizsla	Hungarian Wire-haired Vizsla	Vengrų šiurkščiaplaukis vižla	Угорська жорсткошерста вижла	Wyżeł węgierski szorstkowłosy	22	30	5	hu	pointer	vizsla
+weimaraner	Weimaraner	Veimaro paukštinis šuo	Веймаранер	Wyżeł weimarski	25	40	5	de	versatile	weim
+vizsla	Hungarian Vizsla (short-haired)	Trumpaplaukis vengrų vižlas	Угорська короткошерста вижла	Wyżeł węgierski krótkowłosy	18	30	5	hu	pointer	vizsla,vizla
+wirehaired-vizsla	Hungarian Wire-haired Vizsla	Šiurkščiaplaukis vengrų vižlas	Угорська жорсткошерста вижла	Wyżeł węgierski szorstkowłosy	22	30	5	hu	pointer	vizsla
 bracco	Bracco Italiano	Italų brakas	Італійський брак	Wyżeł włoski	25	40	4	it	pointer
 portuguese-pointer	Portuguese Pointing Dog	Portugalų paukštinis šuo	Португальський пойнтер	Wyżeł portugalski	16	27	5	pt	pointer	perdigueiro
 slovakian-pointer	Slovakian Wire-haired Pointer	Slovakų šiurkščiaplaukis paukštinis šuo	Словацький жорсткошерстий пойнтер	Słowacki wyżeł szorstkowłosy	25	35	5	sk	versatile	ohar
@@ -31,24 +31,24 @@ korthals	Korthals Griffon	Korthalso grifonas	Грифон Кортальса	Gry
 spinone	Italian Spinone	Italų spinonė	Італійський спіноне	Spinone włoski	28	39	3	it	versatile	spinone
 pointer	English Pointer	Anglų pointeris	Англійський пойнтер	Pointer	20	34	5	gb	pointer	pointer
 english-setter	English Setter	Anglų seteris	Англійський сетер	Seter angielski	20	36	5	gb	pointer	setter
-gordon-setter	Gordon Setter	Gordono seteris	Гордон-сетер	Seter szkocki (gordon)	20	36	5	gb	pointer	setter
+gordon-setter	Gordon Setter	Škotų seteris	Гордон-сетер	Seter szkocki (gordon)	20	36	5	gb	pointer	setter
 irish-red-white-setter	Irish Red and White Setter	Airių raudonai baltas seteris	Ірландський червоно-білий сетер	Seter irlandzki czerwono-biały	25	34	5	ie	pointer	setter
 irish-setter	Irish Red Setter	Airių raudonasis seteris	Ірландський червоний сетер	Seter irlandzki czerwony	25	34	5	ie	pointer	setter
-toller	Nova Scotia Duck Tolling Retriever	Naujosios Škotijos ančių vilioklis retriveris	Новошотландський ретривер (толлер)	Retriever z Nowej Szkocji	17	23	5	ca	retriever	toller
+toller	Nova Scotia Duck Tolling Retriever	Naujosios Škotijos retriveris	Новошотландський ретривер (толлер)	Retriever z Nowej Szkocji	17	23	5	ca	retriever	toller
 curly-retriever	Curly Coated Retriever	Garbanotasis retriveris	Кучерявошерстий ретривер	Curly coated retriever	27	39	4	gb	retriever
 flatcoat	Flat Coated Retriever	Lygiaplaukis retriveris	Прямошерстий ретривер	Flat coated retriever	25	36	5	gb	retriever	flatcoat,flattie
 chessie	Chesapeake Bay Retriever	Česapiko įlankos retriveris	Чесапік-бей-ретривер	Chesapeake bay retriever	25	36	4	us	retriever	chessie
 wachtelhund	German Spaniel (Wachtelhund)	Vokiečių spanielis (vachtelhundas)	Німецький вахтельхунд	Płochacz niemiecki	18	30	5	de	flusher	wachtelhund
-clumber	Clumber Spaniel	Klamber spanielis	Кламбер-спанієль	Clumber spaniel	25	39	2	gb	flusher
+clumber	Clumber Spaniel	Klamberio spanielis	Кламбер-спанієль	Clumber spaniel	25	39	2	gb	flusher
 springer	English Springer Spaniel	Anglų springerspanielis	Англійський спрингер-спанієль	English springer spaniel	18	25	5	gb	flusher	springer
 field-spaniel	Field Spaniel	Lauko spanielis	Філд-спанієль	Field spaniel	16	25	4	gb	flusher
 sussex	Sussex Spaniel	Saseksų spanielis	Сассекс-спанієль	Sussex spaniel	18	23	3	gb	flusher
-welsh-springer	Welsh Springer Spaniel	Velso springerspanielis	Валлійський спрингер-спанієль	Welsh springer spaniel	16	25	4	gb	flusher	springer
-kooiker	Kooikerhondje	Olandų kooikerhondjė	Нідерландський кооікерхондьє	Kooikerhondje	9	11	4	nl	flusher
+welsh-springer	Welsh Springer Spaniel	Valų springerspanielis	Валлійський спрингер-спанієль	Welsh springer spaniel	16	25	4	gb	flusher	springer
+kooiker	Kooikerhondje	Nyderlandų spanielis (Kooikerhondje)	Нідерландський кооікерхондьє	Kooikerhondje	9	11	4	nl	flusher
 american-cocker	American Cocker Spaniel	Amerikiečių kokerspanielis	Американський кокер-спанієль	Amerykański cocker spaniel	11	14	3	us	flusher	cocker
 barbet	Barbet	Barbetas	Барбет	Barbet	17	28	4	fr	waterdog
 irish-water-spaniel	Irish Water Spaniel	Airių vandens spanielis	Ірландський водяний спанієль	Irlandzki spaniel dowodny	20	30	4	ie	waterdog
-lagotto	Lagotto Romagnolo	Romanijos lagotas	Лаготто-романьоло	Lagotto romagnolo	11	16	4	it	waterdog	lagotto
+lagotto	Lagotto Romagnolo	Romanijos vandens šuo	Лаготто-романьоло	Lagotto romagnolo	11	16	4	it	waterdog	lagotto
 portuguese-water-dog	Portuguese Water Dog	Portugalų vandens šuo	Португальський водяний собака	Portugalski pies dowodny	16	25	4	pt	waterdog
 spanish-water-dog	Spanish Water Dog	Ispanų vandens šuo	Іспанський водяний собака	Hiszpański pies dowodny	14	22	5	es	waterdog
 wetterhoun	Wetterhoun	Veterhunas	Ветерхун	Fryzyjski pies dowodny (wetterhoun)	25	35	4	nl	waterdog
