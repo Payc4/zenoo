@@ -2,32 +2,32 @@
 # Keep the two files in step: same questions, same order.
 
 questions:
-  - question: "Kaip vardu jūsų šuo?"
+  - question: "Kuo vardu jūsų šuo?"
     options: []
 
-  - question: "Kiek jūsų šuniui metų?"
+  - question: "Kokio amžiaus jūsų šuo?"
     options:
       - { label: "Šuniukas", description: "Iki 1 metų" }
       - { label: "Suaugęs", description: "Nuo 1 iki 7 metų" }
       - { label: "Senjoras", description: "7 metų ar vyresnis" }
 
-  - question: "Koks jūsų šuns dydis?"
+  - question: "Kokio dydžio jūsų šuo?"
     options:
       - { label: "Labai mažas", description: "Iki 5 kg" }
       - { label: "Mažas", description: "5–10 kg" }
-      - { label: "Vidutinis", description: "10–25 kg" }
+      - { label: "Vidutinio dydžio", description: "10–25 kg" }
       - { label: "Didelis", description: "Daugiau nei 25 kg" }
 
-  - question: "Kuo dabar daugiausia šeriate savo šunį?"
+  - question: "Kuo dažniausiai šeriate savo šunį?"
     options:
       - { label: "Sausu maistu", description: "Granulėmis" }
-      - { label: "Drėgnu maistu", description: "Konservais ar maišeliais" }
-      - { label: "Žaliu ar namų gamybos", description: "BARF, šaldytu žaliu ar namuose gamintu" }
-      - { label: "ZENOO", description: "Vien juo arba maišant" }
+      - { label: "Drėgnu maistu", description: "Maistu iš skardinių ar maišelių" }
+      - { label: "Žaliu arba namuose ruoštu maistu", description: "BARF, šaldytu žaliu ar namuose gamintu maistu" }
+      - { label: "ZENOO", description: "Vien ZENOO arba kartu su kitu maistu" }
 
-  - question: "Kuo labiausiai norėtumėte, kad padėtume?"
+  - question: "Kokios pagalbos jums labiausiai reikia?"
     options:
-      - { label: "Išrankus valgymas", description: "Palieka maistą ar yra išrankus" }
-      - { label: "Porcijos ir svoris", description: "Kiek šerti" }
-      - { label: "Maisto keitimas", description: "Perėjimas prie naujos mitybos" }
-      - { label: "Pilvukas ir virškinimas", description: "Išmatos, dujos, sutrikęs pilvukas" }
+      - { label: "Išrankumas maistui", description: "Šuo ne viską suėda arba renkasi, ką ėsti" }
+      - { label: "Porcijos ir svoris", description: "Kiek maisto duoti šuniui" }
+      - { label: "Maisto keitimas", description: "Kaip pratinti šunį prie naujo maisto" }
+      - { label: "Virškinimas", description: "Išmatos, pilvo pūtimas ir virškinimo sutrikimai" }
