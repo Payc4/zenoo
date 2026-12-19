@@ -3,11 +3,11 @@ silky-terrier	Australian Silky Terrier	Australų šilkinis terjeras	Австра
 airedale	Airedale Terrier	Erdelterjeras	Ердельтер'єр	Airedale terrier	18	29	4	gb	terrier	airedale
 bedlington	Bedlington Terrier	Bedlingtono terjeras	Бедлінгтон-тер'єр	Bedlington terrier	8	10	4	gb	terrier
 border-terrier	Border Terrier	Borderterjeras	Бордер-тер'єр	Border terrier	5	7	4	gb	terrier
-fox-smooth	Smooth Fox Terrier	Trumpaplaukis foksterjeras	Гладкошерстий фокстер'єр	Foksterier krótkowłosy	7	9	5	gb	terrier	fox terrier
+fox-smooth	Smooth Fox Terrier	Trumpaplaukis foksterjeras	Гладкошерстий фокстер'єр	Foksterier krótkowłosy	7	9	5	gb	terrier	fox terrier,lygiaplaukis foksterjeras
 fox-wire	Wire Fox Terrier	Šiurkščiaplaukis foksterjeras	Жорсткошерстий фокстер'єр	Foksterier szorstkowłosy	7	9	5	gb	terrier	fox terrier
 lakeland	Lakeland Terrier	Leiklando terjeras	Лейкленд-тер'єр	Lakeland terrier	7	8	4	gb	terrier
 manchester	Manchester Terrier	Mančesterio terjeras	Манчестер-тер'єр	Manchester terrier	5	10	4	gb	ratter
-parson-russell	Parson Russell Terrier	Parsono Raselo terjeras	Парсон-рассел-тер'єр	Parson russell terrier	6	9	5	gb	terrier	parson
+parson-russell	Parson Russell Terrier	Parsono Raselo terjeras	Парсон-рассел-тер'єр	Parson russell terrier	6	9	5	gb	terrier	parson,parson raselo terjeras
 welsh-terrier	Welsh Terrier	Velso terjeras	Вельштер'єр	Welsh terrier	9	10	4	gb	terrier
 cairn	Cairn Terrier	Kerno terjeras	Керн-тер'єр	Cairn terrier	6	8	4	gb	terrier
 dandie	Dandie Dinmont Terrier	Dandi Dinmonto terjeras	Денді-динмонт-тер'єр	Dandie dinmont terrier	8	11	3	gb	terrier
@@ -21,9 +21,9 @@ bull-terrier	Bull Terrier	Bulterjeras	Бультер'єр	Bulterier	20	35	4	gb	m
 mini-bull-terrier	Miniature Bull Terrier	Nykštukinis bulterjeras	Мініатюрний бультер'єр	Bulterier miniaturowy	9	15	4	gb	molosser
 english-toy-terrier	English Toy Terrier	Anglų toiterjeras	Англійський той-тер'єр	English toy terrier	2.7	3.6	3	gb	ratter
 glen-terrier	Irish Glen of Imaal Terrier	Airių Glen of Imal terjeras	Ірландський глен-оф-імал-тер'єр	Irish glen of imaal terrier	14	16	3	ie	terrier	glen
-wheaten	Irish Soft Coated Wheaten Terrier	Kviečiaspalvis švelniaplaukis terjeras	Ірландський м'якошерстий пшеничний тер'єр	Irish soft coated wheaten terrier	13	20	4	ie	farm	wheaten
+wheaten	Irish Soft Coated Wheaten Terrier	Kviečiaspalvis švelniaplaukis terjeras	Ірландський м'якошерстий пшеничний тер'єр	Irish soft coated wheaten terrier	13	20	4	ie	farm	wheaten,airių minkštaplaukis kviečių spalvos terjeras
 irish-terrier	Irish Terrier	Airių terjeras	Ірландський тер'єр	Terier irlandzki	11	12	4	ie	terrier
-kerry-blue	Kerry Blue Terrier	Keribliūterjeras	Керрі-блю-тер'єр	Kerry blue terrier	15	18	4	ie	farm
+kerry-blue	Kerry Blue Terrier	Keribliūterjeras	Керрі-блю-тер'єр	Kerry blue terrier	15	18	4	ie	farm	kerio blue terjeras
 japanese-terrier	Japanese Terrier	Japonų terjeras	Японський тер'єр	Terier japoński	2	4	3	jp	companion	nihon teria
 brazilian-terrier	Brazilian Terrier	Brazilų terjeras	Бразильський тер'єр	Terier brazylijski	7	10	5	br	ratter
 jagdterrier	German Hunting Terrier	Vokiečių medžioklinis terjeras	Німецький ягдтер'єр	Niemiecki terier myśliwski	7.5	10	5	de	terrier	jagdterrier,jagd
@@ -55,7 +55,7 @@ spitz-giant	German Spitz (giant)	Didysis vokiečių špicas	Великий ні�
 spitz-medium	German Spitz (medium)	Vidutinis vokiečių špicas	Середній німецький шпіц	Szpic niemiecki średni	7	11	3	de	spitzwatch	spitz,mittelspitz,spicas
 spitz-mini	German Spitz (miniature)	Mažasis vokiečių špicas	Малий німецький шпіц	Szpic niemiecki mały	4	6	3	de	spitzwatch	spitz,kleinspitz,spicas
 volpino	Volpino Italiano	Italų volpinas	Італійський вольпіно	Szpic włoski (volpino)	4	5	3	it	spitzwatch
-chow-chow	Chow Chow	Čiau čiau	Чау-чау	Chow chow	20	32	2	cn	guard	chow
+chow-chow	Chow Chow	Čiau čiau	Чау-чау	Chow chow	20	32	2	cn	guard	chow,čau čau
 eurasier	Eurasier	Eurazieris	Євразієр	Eurasier	18	32	3	de	companion
 akita	Akita	Akita inu	Акіта-іну	Akita	32	50	3	jp	asianhunt	akita inu
 american-akita	American Akita	Amerikiečių akita	Американська акіта	Akita amerykańska	32	59	3	jp	asianhunt	akita

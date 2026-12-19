@@ -1,18 +1,18 @@
 bolognese	Bolognese	Bolonės bišonas	Болоньєзе	Bolończyk	2.5	4	2	it	court
-coton	Coton de Tuléar	Tulearo bišonas	Котон-де-тулеар	Coton de tuléar	3.5	6	3	mg	companion	coton
+coton	Coton de Tuléar	Tulearo bišonas	Котон-де-тулеар	Coton de tuléar	3.5	6	3	mg	companion	coton,madagaskaro kotonas,koton de tulearas
 lowchen	Little Lion Dog (Löwchen)	Mažasis liūtinis šunelis (levchenas)	Левхен (маленька левова собачка)	Mały pies lew (löwchen)	4	8	3	fr	court	lowchen
 poodle-medium	Poodle (medium)	Pudelis (vidutinis)	Пудель (середній)	Pudel średni	8	14	3	fr	waterdog	poodle,pudelis,pudel
 griffon-belge	Belgian Griffon	Belgų grifonas	Бельгійський грифон	Gryfonik belgijski	3.5	6	2	be	ratter	griffon
 griffon-bruxellois	Brussels Griffon	Briuselio grifonas	Брюссельський грифон	Gryfonik brukselski	3.5	6	2	be	ratter	griffon
-petit-brabancon	Petit Brabançon	Brabanto grifonas	Малий брабансон	Gryfonik brabancki	3.5	6	2	be	ratter
+petit-brabancon	Petit Brabançon	Brabanto grifonas	Малий брабансон	Gryfonik brabancki	3.5	6	2	be	ratter	mažasis brabansonas
 chinese-crested	Chinese Crested Dog	Kinų kuoduotasis šuo	Китайський чубатий собака	Grzywacz chiński	2	6	2	cn	companion	crested
-lhasa	Lhasa Apso	Lasos apsas	Лхаса-апсо	Lhasa apso	5	8	2	tibet	guard	lhasa
+lhasa	Lhasa Apso	Lasos apsas	Лхаса-апсо	Lhasa apso	5	8	2	tibet	guard	lhasa,lasa apsas
 tibetan-spaniel	Tibetan Spaniel	Tibeto spanielis	Тибетський спанієль	Spaniel tybetański	4	7	2	tibet	companion
 tibetan-terrier	Tibetan Terrier	Tibeto terjeras	Тибетський тер'єр	Terier tybetański	8	14	3	tibet	companion
 king-charles	King Charles Spaniel	Karaliaus Karolio spanielis	Кінг-чарльз-спанієль	King charles spaniel	3.5	6.5	2	gb	court
-pekingese	Pekingese	Pekinas	Пекінес	Pekińczyk	3	6	1	cn	court	peke
+pekingese	Pekingese	Pekinas	Пекінес	Pekińczyk	3	6	1	cn	court	peke,pekino šunelis
 japanese-chin	Japanese Chin	Japonų činas	Японський хін	Chin japoński	2	4	2	jp	court	chin
-papillon	Papillon (Continental Toy Spaniel)	Papiljonas	Папійон (континентальний той-спанієль)	Papillon (epagneul miniaturowy kontynentalny)	1.5	5	3	befr	court	papillon,phalene
+papillon	Papillon (Continental Toy Spaniel)	Papiljonas	Папійон (континентальний той-спанієль)	Papillon (epagneul miniaturowy kontynentalny)	1.5	5	3	befr	court	papillon,phalene,papijonas,kontinentinis žaislinis spanielis
 russian-toy	Russian Toy	Rusų toiterjeras	Російський той-тер'єр	Russkiy toy	1.5	3	3	ru	companion	toy terrier,russkiy toy
 kromfohrlander	Kromfohrländer	Kromforlenderis	Кромфорлендер	Kromfohrländer	9	16	3	de	companion
 boston-terrier	Boston Terrier	Bostono terjeras	Бостон-тер'єр	Boston terrier	5	11	3	us	companion	boston
@@ -44,7 +44,7 @@ estonian-hound	Estonian Hound	Estų skalikas	Естонська гонча	Gońc
 mini-american-shepherd	Miniature American Shepherd	Mažasis amerikiečių aviganis	Мініатюрна американська вівчарка	Miniaturowy owczarek amerykański	9	14	5	us	herd	mini aussie
 yakutian-laika	Yakutian Laika	Jakutų laika	Якутська лайка	Łajka jakucka	18	25	5	ru	sled	laika
 bohemian-shepherd	Bohemian Shepherd	Bohemijos aviganis	Богемська вівчарка	Owczarek czeski	16	25	5	cz	herd	chodsky pes
-prague-ratter	Prague Ratter	Prahos žiurkutis	Празький крисарик	Ratlerek praski	1.5	3.5	3	cz	ratter	prazsky krysarik
+prague-ratter	Prague Ratter	Prahos žiurkutis	Празький крисарик	Ratlerek praski	1.5	3.5	3	cz	ratter	prazsky krysarik,prahos ratlikas
 kintamani	Kintamani-Bali Dog	Kintamanio-Balio šuo	Кінтамані-балійський собака	Pies kintamani z Bali	12	16	4	idn	guard
 segugio-maremmano	Segugio Maremmano	Maremos segugis	Мареммський сегуджіо	Gończy maremmański	18	28	4	it	packhound
 lancashire-heeler	Lancashire Heeler	Lankašyro hileris	Ланкаширський хілер	Lancashire heeler	3	6	4	gb	cattle	heeler

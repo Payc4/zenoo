@@ -3,7 +3,7 @@ breed-malinois.jpg,malinois,Belgian Shepherd (Malinois),Belgų aviganis (malinua
 breed-dobermann.jpg,dobermann,Dobermann,Dobermanas,Доберман,Doberman,Germany,32–45,large,yes
 breed-boxer.jpg,boxer,Boxer,Bokseris,Боксер,Bokser,Germany,25–35,large,yes
 breed-rottweiler.jpg,rottweiler,Rottweiler,Rotveileris,Ротвейлер,Rottweiler,Germany,38–60,giant,yes
-breed-cane-corso.jpg,cane-corso,Cane Corso,Italų korsų šuo (kane korso),Кане-корсо,Cane corso,Italy,40–50,giant,yes
+breed-cane-corso.jpg,cane-corso,Cane Corso,Cane Corso,Кане-корсо,Cane corso,Italy,40–50,giant,yes
 breed-great-dane.jpg,great-dane,Great Dane,Vokiečių dogas,Німецький дог,Dog niemiecki,Germany,50–90,giant,yes
 breed-bulldog.jpg,bulldog,English Bulldog,Anglų buldogas,Англійський бульдог,Buldog angielski,Great Britain,22–25,medium,yes
 breed-amstaff.jpg,amstaff,American Staffordshire Terrier,Amerikiečių stafordšyro terjeras,Американський стафордширський тер'єр,Amerykański staffordshire terier,the United States,18–32,large,yes
@@ -12,27 +12,27 @@ breed-malamute.jpg,malamute,Alaskan Malamute,Aliaskos malamutas,Аляскинс
 breed-akita.jpg,akita,Akita,Akita inu,Акіта-іну,Akita,Japan,32–50,large,yes
 breed-shiba.jpg,shiba,Shiba,Šiba inu,Сіба-іну,Shiba,Japan,8–11,small,yes
 breed-dalmatian.jpg,dalmatian,Dalmatian,Dalmatinas,Далматинець,Dalmatyńczyk,Croatia,24–32,large,yes
-breed-weimaraner.jpg,weimaraner,Weimaraner,Veimaraneris,Веймаранер,Wyżeł weimarski,Germany,25–40,large,yes
-breed-gsp.jpg,gsp,German Short-haired Pointer,Vokiečių trumpaplaukis paukštinis šuo (kurcharas),Німецький короткошерстий лягавий (курцхаар),Wyżeł niemiecki krótkowłosy,Germany,20–32,large,yes
-breed-vizsla.jpg,vizsla,Hungarian Vizsla (short-haired),Vengrų trumpaplaukis vižla,Угорська короткошерста вижла,Wyżeł węgierski krótkowłosy,Hungary,18–30,medium,yes
+breed-weimaraner.jpg,weimaraner,Weimaraner,Veimaro paukštinis šuo,Веймаранер,Wyżeł weimarski,Germany,25–40,large,yes
+breed-gsp.jpg,gsp,German Short-haired Pointer,Vokiečių kurtsharas,Німецький короткошерстий лягавий (курцхаар),Wyżeł niemiecki krótkowłosy,Germany,20–32,large,yes
+breed-vizsla.jpg,vizsla,Hungarian Vizsla (short-haired),Trumpaplaukis vengrų vižlas,Угорська короткошерста вижла,Wyżeł węgierski krótkowłosy,Hungary,18–30,medium,yes
 breed-springer.jpg,springer,English Springer Spaniel,Anglų springerspanielis,Англійський спрингер-спанієль,English springer spaniel,Great Britain,18–25,medium,yes
 breed-westie.jpg,westie,West Highland White Terrier,Vakarų Škotijos baltasis terjeras,Вест-хайленд-вайт-тер'єр,West highland white terrier,Great Britain,6–10,small,yes
 breed-scottie.jpg,scottie,Scottish Terrier,Škotų terjeras,Скотч-тер'єр,Szkocki terier,Great Britain,8.5–10.5,small,yes
 breed-bull-terrier.jpg,bull-terrier,Bull Terrier,Bulterjeras,Бультер'єр,Bulterier,Great Britain,20–35,large,yes
 breed-boston-terrier.jpg,boston-terrier,Boston Terrier,Bostono terjeras,Бостон-тер'єр,Boston terrier,the United States,5–11,small,yes
-breed-chow-chow.jpg,chow-chow,Chow Chow,Čau čau,Чау-чау,Chow chow,China,20–32,large,yes
+breed-chow-chow.jpg,chow-chow,Chow Chow,Čiau čiau,Чау-чау,Chow chow,China,20–32,large,yes
 breed-shar-pei.jpg,shar-pei,Shar Pei,Šarpėjus,Шарпей,Shar pei,China,18–29,medium,yes
-breed-collie-rough.jpg,collie-rough,Rough Collie,Ilgaplaukis koli,Довгошерстий колі,Owczarek szkocki długowłosy,Great Britain,18–30,medium,yes
-breed-sheltie.jpg,sheltie,Shetland Sheepdog,Šetlando aviganis,Шелті,Owczarek szetlandzki,Great Britain,6–12,small,yes
-breed-corgi-pembroke.jpg,corgi-pembroke,Welsh Corgi Pembroke,Velso korgis pembrokas,Вельш-коргі пемброк,Welsh corgi pembroke,Great Britain,10–14,medium,yes
+breed-collie-rough.jpg,collie-rough,Rough Collie,Ilgaplaukis kolis,Довгошерстий колі,Owczarek szkocki długowłosy,Great Britain,18–30,medium,yes
+breed-sheltie.jpg,sheltie,Shetland Sheepdog,Šeltis,Шелті,Owczarek szetlandzki,Great Britain,6–12,small,yes
+breed-corgi-pembroke.jpg,corgi-pembroke,Welsh Corgi Pembroke,Valų korgis pembrukas,Вельш-коргі пемброк,Welsh corgi pembroke,Great Britain,10–14,medium,yes
 breed-cattle-dog.jpg,cattle-dog,Australian Cattle Dog,Australų galvijų šuo,Австралійський пастуший собака,Australijski pies pasterski,Australia,15–22,medium,yes
 breed-spitz-mini.jpg,spitz-mini,German Spitz (miniature),Mažasis vokiečių špicas,Малий німецький шпіц,Szpic niemiecki mały,Germany,4–6,small,yes
 breed-keeshond.jpg,keeshond,German Spitz (Keeshond / Wolfspitz),Vokiečių vilkšpicas (keeshondas),Вольфшпіц (кеесхонд),Szpic wilczy (keeshond),Germany,15–25,medium,yes
-breed-papillon.jpg,papillon,Papillon (Continental Toy Spaniel),Papijonas (kontinentinis žaislinis spanielis),Папійон (континентальний той-спанієль),Papillon (epagneul miniaturowy kontynentalny),Belgium and France,1.5–5,toy,yes
-breed-lhasa.jpg,lhasa,Lhasa Apso,Lasa apsas,Лхаса-апсо,Lhasa apso,Tibet,5–8,small,yes
+breed-papillon.jpg,papillon,Papillon (Continental Toy Spaniel),Papiljonas,Папійон (континентальний той-спанієль),Papillon (epagneul miniaturowy kontynentalny),Belgium and France,1.5–5,toy,yes
+breed-lhasa.jpg,lhasa,Lhasa Apso,Lasos apsas,Лхаса-апсо,Lhasa apso,Tibet,5–8,small,yes
 breed-whippet.jpg,whippet,Whippet,Vipetas,Віпет,Whippet,Great Britain,9–19,medium,yes
 breed-italian-greyhound.jpg,italian-greyhound,Italian Greyhound,Mažasis italų kurtas,Мала італійська хорта (левретка),Charcik włoski,Italy,3–5,toy,yes
-breed-basset-hound.jpg,basset-hound,Basset Hound,Baseto skalikas,Басет-гаунд,Basset hound,Great Britain,20–29,medium,yes
+breed-basset-hound.jpg,basset-hound,Basset Hound,Basethaundas,Басет-гаунд,Basset hound,Great Britain,20–29,medium,yes
 breed-newfoundland.jpg,newfoundland,Newfoundland,Niufaundlendas,Ньюфаундленд,Nowofundland,Canada,50–70,giant,yes
 breed-st-bernard.jpg,st-bernard,St. Bernard,Senbernaras,Сенбернар,Bernardyn,Switzerland,64–120,giant,yes
 breed-leonberger.jpg,leonberger,Leonberger,Leonbergeris,Леонбергер,Leonberger,Germany,45–75,giant,yes
@@ -51,19 +51,19 @@ breed-cz-wolfdog.jpg,cz-wolfdog,Czechoslovakian Wolfdog,Čekoslovakų vilkšunis
 breed-white-swiss.jpg,white-swiss,White Swiss Shepherd,Baltasis šveicarų aviganis,Біла швейцарська вівчарка,Biały owczarek szwajcarski,Switzerland,25–40,large,yes
 breed-hovawart.jpg,hovawart,Hovawart,Hovavartas,Ховаварт,Hovawart,Germany,25–45,large,yes
 breed-cairn.jpg,cairn,Cairn Terrier,Kerno terjeras,Керн-тер'єр,Cairn terrier,Great Britain,6–8,small,yes
-breed-parson-russell.jpg,parson-russell,Parson Russell Terrier,Parson Raselo terjeras,Парсон-рассел-тер'єр,Parson russell terrier,Great Britain,6–9,small,yes
+breed-parson-russell.jpg,parson-russell,Parson Russell Terrier,Parsono Raselo terjeras,Парсон-рассел-тер'єр,Parson russell terrier,Great Britain,6–9,small,yes
 breed-fox-wire.jpg,fox-wire,Wire Fox Terrier,Šiurkščiaplaukis foksterjeras,Жорсткошерстий фокстер'єр,Foksterier szorstkowłosy,Great Britain,7–9,small,yes
-breed-pekingese.jpg,pekingese,Pekingese,Pekino šunelis (pekinas),Пекінес,Pekińczyk,China,3–6,toy,yes
+breed-pekingese.jpg,pekingese,Pekingese,Pekinas,Пекінес,Pekińczyk,China,3–6,toy,yes
 breed-chinese-crested.jpg,chinese-crested,Chinese Crested Dog,Kinų kuoduotasis šuo,Китайський чубатий собака,Grzywacz chiński,China,2–6,toy,yes
-breed-coton.jpg,coton,Coton de Tuléar,Madagaskaro kotonas (koton de tulearas),Котон-де-тулеар,Coton de tuléar,Madagascar,3.5–6,toy,yes
+breed-coton.jpg,coton,Coton de Tuléar,Tulearo bišonas,Котон-де-тулеар,Coton de tuléar,Madagascar,3.5–6,toy,yes
 breed-tibetan-terrier.jpg,tibetan-terrier,Tibetan Terrier,Tibeto terjeras,Тибетський тер'єр,Terier tybetański,Tibet,8–14,medium,yes
 breed-east-siberian-laika.jpg,east-siberian-laika,East Siberian Laika,Rytų Sibiro laika,Східносибірська лайка,Łajka wschodniosyberyjska,Russia,18–23,medium,yes
 breed-west-siberian-laika.jpg,west-siberian-laika,West Siberian Laika,Vakarų Sibiro laika,Західносибірська лайка,Łajka zachodniosyberyjska,Russia,18–23,medium,yes
 breed-greyhound.jpg,greyhound,Greyhound,Greihaundas,Грейхаунд,Greyhound,Great Britain,27–40,large,yes
 breed-borzoi.jpg,borzoi,Borzoi,Rusų kurtas (borzoi),Російська псова хорта,Chart rosyjski (borzoj),Russia,34–48,large,yes
 breed-rhodesian.jpg,rhodesian,Rhodesian Ridgeback,Rodezijos ridžbekas,Родезійський ріджбек,Rhodesian ridgeback,South Africa,32–41,large,yes
-breed-bloodhound.jpg,bloodhound,Bloodhound (St. Hubert Hound),Šv. Huberto šuo (bladhaundas),Бладгаунд (собака святого Губерта),Posokowiec św. Huberta (bloodhound),Belgium,36–54,giant,yes
-breed-pbgv.jpg,pbgv,Petit Basset Griffon Vendéen,Mažasis Vandėjos basetas grifonas,Малий вандейський басет-грифон,Mały basset gryfon vendeeński,France,14–18,medium,yes
+breed-bloodhound.jpg,bloodhound,Bloodhound (St. Hubert Hound),Bladhaundas,Бладгаунд (собака святого Губерта),Posokowiec św. Huberta (bloodhound),Belgium,36–54,giant,yes
+breed-pbgv.jpg,pbgv,Petit Basset Griffon Vendéen,Vandėjos mažasis basetas grifonas,Малий вандейський басет-грифон,Mały basset gryfon vendeeński,France,14–18,medium,yes
 breed-affenpinscher.jpg,affenpinscher,Affenpinscher,Afenpinčeris,Афенпінчер,Affenpinscher,Germany,3–6,toy,
 breed-afghan.jpg,afghan,Afghan Hound,Afganų kurtas,Афганська хорта,Chart afgański,Afghanistan,23–30,large,
 breed-alpine-dachsbracke.jpg,alpine-dachsbracke,Alpine Dachsbracke,Alpių taksinis skalikas,Альпійська таксоподібна гонча,Alpejski gończy krótkonożny,Austria,15–18,medium,
@@ -92,16 +92,16 @@ breed-basset-bleu.jpg,basset-bleu,Basset Bleu de Gascogne,Mėlynasis Gaskonės b
 breed-basset-fauve.jpg,basset-fauve,Basset Fauve de Bretagne,Bretanės rusvasis basetas,Рудий бретонський басет,Basset bretoński,France,14–18,medium,
 breed-bavarian-mountain.jpg,bavarian-mountain,Bavarian Mountain Scent Hound,Bavarijos kalnų pėdsekys,Баварська гірська гонча,Bawarski posokowiec górski,Germany,20–30,large,
 breed-beagle-harrier.jpg,beagle-harrier,Beagle-Harrier,Biglis-harjeras,Бігль-гар'єр,Beagle harrier,France,19–21,medium,
-breed-bearded-collie.jpg,bearded-collie,Bearded Collie,Barzdotasis koli,Бородатий колі,Bearded collie,Great Britain,18–27,medium,
-breed-beauceron.jpg,beauceron,Beauceron,Bosų aviganis (boseronas),Босерон,Owczarek francuski beauceron,France,30–45,large,
+breed-bearded-collie.jpg,bearded-collie,Bearded Collie,Barzdotasis kolis,Бородатий колі,Bearded collie,Great Britain,18–27,medium,
+breed-beauceron.jpg,beauceron,Beauceron,Boseronas,Босерон,Owczarek francuski beauceron,France,30–45,large,
 breed-bedlington.jpg,bedlington,Bedlington Terrier,Bedlingtono terjeras,Бедлінгтон-тер'єр,Bedlington terrier,Great Britain,8–10,small,
 breed-griffon-belge.jpg,griffon-belge,Belgian Griffon,Belgų grifonas,Бельгійський грифон,Gryfonik belgijski,Belgium,3.5–6,toy,
 breed-groenendael.jpg,groenendael,Belgian Shepherd (Groenendael),Belgų aviganis (grunendalis),Бельгійська вівчарка (грюнендаль),Owczarek belgijski groenendael,Belgium,20–30,large,
 breed-laekenois.jpg,laekenois,Belgian Shepherd (Laekenois),Belgų aviganis (lakenua),Бельгійська вівчарка (лакенуа),Owczarek belgijski laekenois,Belgium,20–30,large,
 breed-tervueren.jpg,tervueren,Belgian Shepherd (Tervueren),Belgų aviganis (tervurenas),Бельгійська вівчарка (тервюрен),Owczarek belgijski tervueren,Belgium,20–30,large,
-breed-bergamasco.jpg,bergamasco,Bergamasco Shepherd,Bergamo aviganis,Бергамська вівчарка,Owczarek bergamaski,Italy,26–38,large,
+breed-bergamasco.jpg,bergamasco,Bergamasco Shepherd,Bergamasko aviganis,Бергамська вівчарка,Owczarek bergamaski,Italy,26–38,large,
 breed-billy.jpg,billy,Billy,Bilis,Біллі,Billy,France,25–32,large,
-breed-black-russian.jpg,black-russian,Black Russian Terrier,Rusų juodasis terjeras,Російський чорний тер'єр,Czarny terier rosyjski,Russia,45–60,giant,
+breed-black-russian.jpg,black-russian,Black Russian Terrier,Juodasis rusų terjeras,Російський чорний тер'єр,Czarny terier rosyjski,Russia,45–60,giant,
 breed-coonhound.jpg,coonhound,Black and Tan Coonhound,Juodai rusvas kunhaundas,Чорно-підпалий кунгаунд,Coonhound czarny podpalany,the United States,25–34,large,
 breed-griffon-bleu.jpg,griffon-bleu,Blue Gascony Griffon,Mėlynasis Gaskonės grifonas,Блакитний гасконський грифон,Gryfon gaskoński niebieski,France,17–19,medium,
 breed-blue-picardy-spaniel.jpg,blue-picardy-spaniel,Blue Picardy Spaniel,Mėlynasis Pikardijos spanielis,Блакитний пікардійський спанієль,Płochacz pikardyjski niebieski,France,20–25,medium,
@@ -131,7 +131,7 @@ breed-castro-laboreiro.jpg,castro-laboreiro,Castro Laboreiro Dog,Kastro Laboreir
 breed-catalan-sheepdog.jpg,catalan-sheepdog,Catalan Sheepdog,Katalonų aviganis,Каталонська вівчарка,Owczarek kataloński,Spain,16–20,medium,
 breed-chessie.jpg,chessie,Chesapeake Bay Retriever,Česapiko įlankos retriveris,Чесапік-бей-ретривер,Chesapeake bay retriever,the United States,25–36,large,
 breed-cirneco.jpg,cirneco,Cirneco dell'Etna,Etnos cirnekas,Чирнеко-дель-етна,Cirneco dell'etna,Italy,8–12,medium,
-breed-clumber.jpg,clumber,Clumber Spaniel,Klamber spanielis,Кламбер-спанієль,Clumber spaniel,Great Britain,25–39,large,
+breed-clumber.jpg,clumber,Clumber Spaniel,Klamberio spanielis,Кламбер-спанієль,Clumber spaniel,Great Britain,25–39,large,
 breed-colombian-fino.jpg,colombian-fino,Colombian Fino Hound,Kolumbijos fino skalikas,Колумбійська гонча фіно,Gończy kolumbijski fino,Colombia,12–18,medium,
 breed-continental-bulldog.jpg,continental-bulldog,Continental Bulldog,Kontinentinis buldogas,Континентальний бульдог,Buldog kontynentalny,Switzerland,22–30,large,
 breed-croatian-shepherd.jpg,croatian-shepherd,Croatian Shepherd Dog,Kroatų aviganis,Хорватська вівчарка,Owczarek chorwacki,Croatia,13–20,medium,
@@ -177,8 +177,8 @@ breed-stichelhaar.jpg,stichelhaar,German Rough-haired Pointer (Stichelhaar),Voki
 breed-wachtelhund.jpg,wachtelhund,German Spaniel (Wachtelhund),Vokiečių spanielis (vachtelhundas),Німецький вахтельхунд,Płochacz niemiecki,Germany,18–30,medium,
 breed-spitz-giant.jpg,spitz-giant,German Spitz (giant),Didysis vokiečių špicas,Великий німецький шпіц,Szpic niemiecki duży,Germany,13–20,medium,
 breed-spitz-medium.jpg,spitz-medium,German Spitz (medium),Vidutinis vokiečių špicas,Середній німецький шпіц,Szpic niemiecki średni,Germany,7–11,small,
-breed-gwp.jpg,gwp,German Wire-haired Pointer,Vokiečių vielaplaukis paukštinis šuo (drathaaras),Німецький дратхаар,Wyżeł niemiecki szorstkowłosy,Germany,25–34,large,
-breed-gordon-setter.jpg,gordon-setter,Gordon Setter,Gordono seteris,Гордон-сетер,Seter szkocki (gordon),Great Britain,20–36,large,
+breed-gwp.jpg,gwp,German Wire-haired Pointer,Vokiečių dratharas,Німецький дратхаар,Wyżeł niemiecki szorstkowłosy,Germany,25–34,large,
+breed-gordon-setter.jpg,gordon-setter,Gordon Setter,Škotų seteris,Гордон-сетер,Seter szkocki (gordon),Great Britain,20–36,large,
 breed-gbgv.jpg,gbgv,Grand Basset Griffon Vendéen,Didysis Vandėjos basetas grifonas,Великий вандейський басет-грифон,Duży basset gryfon vendeeński,France,18–20,medium,
 breed-grand-bleu.jpg,grand-bleu,Grand Bleu de Gascogne,Didysis mėlynasis Gaskonės skalikas,Велика гасконська блакитна гонча,Duży gończy gaskoński,France,32–40,large,
 breed-grand-griffon-vendeen.jpg,grand-griffon-vendeen,Grand Griffon Vendéen,Didysis Vandėjos grifonas,Великий вандейський грифон,Grand griffon vendéen,France,30–35,large,
@@ -195,13 +195,13 @@ breed-harrier.jpg,harrier,Harrier,Harjeras,Гар'єр,Harrier,Great Britain,20�
 breed-hellenic-hound.jpg,hellenic-hound,Hellenic Hound,Graikų skalikas,Грецька гонча,Gończy grecki,Greece,17–20,medium,
 breed-hokkaido.jpg,hokkaido,Hokkaido,Hokaido,Хоккайдо,Hokkaido,Japan,20–30,large,
 breed-hungarian-greyhound.jpg,hungarian-greyhound,Hungarian Greyhound,Vengrų kurtas,Угорська хорта,Chart węgierski,Hungary,22–31,large,
-breed-wirehaired-vizsla.jpg,wirehaired-vizsla,Hungarian Wire-haired Vizsla,Vengrų šiurkščiaplaukis vižla,Угорська жорсткошерста вижла,Wyżeł węgierski szorstkowłosy,Hungary,22–30,large,
+breed-wirehaired-vizsla.jpg,wirehaired-vizsla,Hungarian Wire-haired Vizsla,Šiurkščiaplaukis vengrų vižlas,Угорська жорсткошерста вижла,Wyżeł węgierski szorstkowłosy,Hungary,22–30,large,
 breed-hygen-hound.jpg,hygen-hound,Hygen Hound,Hygeno skalikas,Гюгенська гонча,Gończy Hygena,Norway,20–25,medium,
 breed-ibizan.jpg,ibizan,Ibizan Hound,Ibisos podenkas,Івісський поденко,Podenco z Ibizy,Spain,20–25,medium,
 breed-icelandic-sheepdog.jpg,icelandic-sheepdog,Icelandic Sheepdog,Islandų aviganis,Ісландська вівчарка,Szpic islandzki,Iceland,9–14,medium,
 breed-glen-terrier.jpg,glen-terrier,Irish Glen of Imaal Terrier,Airių Glen of Imal terjeras,Ірландський глен-оф-імал-тер'єр,Irish glen of imaal terrier,Ireland,14–16,medium,
 breed-irish-red-white-setter.jpg,irish-red-white-setter,Irish Red and White Setter,Airių raudonai baltas seteris,Ірландський червоно-білий сетер,Seter irlandzki czerwono-biały,Ireland,25–34,large,
-breed-wheaten.jpg,wheaten,Irish Soft Coated Wheaten Terrier,Airių minkštaplaukis kviečių spalvos terjeras,Ірландський м'якошерстий пшеничний тер'єр,Irish soft coated wheaten terrier,Ireland,13–20,medium,
+breed-wheaten.jpg,wheaten,Irish Soft Coated Wheaten Terrier,Kviečiaspalvis švelniaplaukis terjeras,Ірландський м'якошерстий пшеничний тер'єр,Irish soft coated wheaten terrier,Ireland,13–20,medium,
 breed-irish-terrier.jpg,irish-terrier,Irish Terrier,Airių terjeras,Ірландський тер'єр,Terier irlandzki,Ireland,11–12,medium,
 breed-irish-water-spaniel.jpg,irish-water-spaniel,Irish Water Spaniel,Airių vandens spanielis,Ірландський водяний спанієль,Irlandzki spaniel dowodny,Ireland,20–30,large,
 breed-irish-wolfhound.jpg,irish-wolfhound,Irish Wolfhound,Airių vilkinis kurtas,Ірландський вовкодав,Wilczarz irlandzki,Ireland,40–69,giant,
@@ -218,17 +218,17 @@ breed-kangal.jpg,kangal,Kangal Shepherd,Kangalas,Кангал,Owczarek anatolijs
 breed-karelian-bear.jpg,karelian-bear,Karelian Bear Dog,Karelijos lokių šuo,Карельський ведмежий собака,Karelski pies na niedźwiedzie,Finland,17–28,medium,
 breed-karst.jpg,karst,Karst Shepherd,Karsto aviganis,Карстова вівчарка,Owczarek kraski,Slovenia,26–42,large,
 breed-kazakh-tazy.jpg,kazakh-tazy,Kazakh Tazy,Kazachų tazis,Казахська тази,Tazy kazachski,Kazakhstan,20–30,large,
-breed-kerry-blue.jpg,kerry-blue,Kerry Blue Terrier,Kerio blue terjeras,Керрі-блю-тер'єр,Kerry blue terrier,Ireland,15–18,medium,
+breed-kerry-blue.jpg,kerry-blue,Kerry Blue Terrier,Keribliūterjeras,Керрі-блю-тер'єр,Kerry blue terrier,Ireland,15–18,medium,
 breed-king-charles.jpg,king-charles,King Charles Spaniel,Karaliaus Karolio spanielis,Кінг-чарльз-спанієль,King charles spaniel,Great Britain,3.5–6.5,small,
 breed-kintamani.jpg,kintamani,Kintamani-Bali Dog,Kintamanio-Balio šuo,Кінтамані-балійський собака,Pies kintamani z Bali,"Bali, Indonesia",12–16,medium,
 breed-kishu.jpg,kishu,Kishu,Kišiu,Кішу,Kishu,Japan,13–27,medium,
 breed-komondor.jpg,komondor,Komondor,Komondoras,Комондор,Komondor,Hungary,40–60,giant,
-breed-kooiker.jpg,kooiker,Kooikerhondje,Olandų kooikerhondjė,Нідерландський кооікерхондьє,Kooikerhondje,the Netherlands,9–11,medium,
+breed-kooiker.jpg,kooiker,Kooikerhondje,Nyderlandų spanielis (Kooikerhondje),Нідерландський кооікерхондьє,Kooikerhondje,the Netherlands,9–11,medium,
 breed-jindo.jpg,jindo,Korean Jindo,Korėjos džindo šuo,Корейський чиндо,Jindo koreański,Korea,15–23,medium,
 breed-korthals.jpg,korthals,Korthals Griffon,Korthalso grifonas,Грифон Кортальса,Gryfon Korthalsa,France,23–27,large,
 breed-kromfohrlander.jpg,kromfohrlander,Kromfohrländer,Kromforlenderis,Кромфорлендер,Kromfohrländer,Germany,9–16,medium,
 breed-kuvasz.jpg,kuvasz,Kuvasz,Kuvasas,Кувас,Kuvasz,Hungary,30–52,large,
-breed-lagotto.jpg,lagotto,Lagotto Romagnolo,Romanijos lagotas,Лаготто-романьоло,Lagotto romagnolo,Italy,11–16,medium,
+breed-lagotto.jpg,lagotto,Lagotto Romagnolo,Romanijos vandens šuo,Лаготто-романьоло,Lagotto romagnolo,Italy,11–16,medium,
 breed-lakeland.jpg,lakeland,Lakeland Terrier,Leiklando terjeras,Лейкленд-тер'єр,Lakeland terrier,Great Britain,7–8,small,
 breed-lancashire-heeler.jpg,lancashire-heeler,Lancashire Heeler,Lankašyro hileris,Ланкаширський хілер,Lancashire heeler,Great Britain,3–6,toy,
 breed-landseer.jpg,landseer,Landseer,Landsyras,Ландсір,Landseer,Germany and Switzerland,50–70,giant,
@@ -239,7 +239,7 @@ breed-karaman.jpg,karaman,Macedonian Shepherd Dog Karaman,Makedonų aviganis kar
 breed-ca-de-bou.jpg,ca-de-bou,Majorca Mastiff (Ca de Bou),Maljorkos mastifas (ka de bou),Майоркський мастиф (ка-де-бо),Mastif majorkański (ca de bou),Spain,30–38,large,
 breed-majorca-shepherd.jpg,majorca-shepherd,Majorca Shepherd Dog,Maljorkos aviganis,Майоркська вівчарка,Owczarek majorkański,Spain,35–40,large,
 breed-manchester.jpg,manchester,Manchester Terrier,Mančesterio terjeras,Манчестер-тер'єр,Manchester terrier,Great Britain,5–10,small,
-breed-maremma.jpg,maremma,Maremma and Abruzzes Sheepdog,Abrucų-Maremos aviganis,Мареммо-абруцька вівчарка,Owczarek maremmańsko-abruzyjski,Italy,30–45,large,
+breed-maremma.jpg,maremma,Maremma and Abruzzes Sheepdog,Maremmano-Abrucio aviganis,Мареммо-абруцька вівчарка,Owczarek maremmańsko-abruzyjski,Italy,30–45,large,
 breed-anglo-francais-petite.jpg,anglo-francais-petite,Medium-sized Anglo-French Hound,Mažasis anglų-prancūzų skalikas,Середня англо-французька гонча,Średni anglo-francuski gończy,France,16–20,medium,
 breed-xolo.jpg,xolo,Mexican Hairless Dog (Xoloitzcuintle),Meksikos plikasis šuo (ksoloickuintlis),Мексиканська гола собака (ксолоїтцкуїнтлі),Nagi pies meksykański (xoloitzcuintle),Mexico,4–25,medium,
 breed-mini-american-shepherd.jpg,mini-american-shepherd,Miniature American Shepherd,Mažasis amerikiečių aviganis,Мініатюрна американська вівчарка,Miniaturowy owczarek amerykański,the United States,9–14,medium,
@@ -255,13 +255,13 @@ breed-elkhound-grey.jpg,elkhound-grey,Norwegian Elkhound (grey),Norvegų pilkasi
 breed-dunker.jpg,dunker,Norwegian Hound (Dunker),Norvegų skalikas (dunkeris),Норвезька гонча (дункер),Gończy norweski (dunker),Norway,16–25,medium,
 breed-lundehund.jpg,lundehund,Norwegian Lundehund,Norvegų lundehundas,Норвезький лундехунд,Lundehund,Norway,6–7,small,
 breed-norwich.jpg,norwich,Norwich Terrier,Noridžo terjeras,Норвіч-тер'єр,Norwich terrier,Great Britain,5–6,small,
-breed-toller.jpg,toller,Nova Scotia Duck Tolling Retriever,Naujosios Škotijos ančių vilioklis retriveris,Новошотландський ретривер (толлер),Retriever z Nowej Szkocji,Canada,17–23,medium,
+breed-toller.jpg,toller,Nova Scotia Duck Tolling Retriever,Naujosios Škotijos retriveris,Новошотландський ретривер (толлер),Retriever z Nowej Szkocji,Canada,17–23,medium,
 breed-old-danish-pointer.jpg,old-danish-pointer,Old Danish Pointing Dog,Senasis danų paukštinis šuo,Старий датський пойнтер,Stary duński pies wystawiający,Denmark,18–24,medium,
-breed-oes.jpg,oes,Old English Sheepdog,Senoji anglų avių šuo (bobteilas),Староанглійська вівчарка (бобтейл),Owczarek staroangielski bobtail,Great Britain,27–45,large,
+breed-oes.jpg,oes,Old English Sheepdog,Bobteilas,Староанглійська вівчарка (бобтейл),Owczarek staroangielski bobtail,Great Britain,27–45,large,
 breed-otterhound.jpg,otterhound,Otterhound,Oterhaundas,Оттергаунд,Otterhound,Great Britain,30–55,large,
 breed-peruvian.jpg,peruvian,Peruvian Hairless Dog,Peru plikasis šuo,Перуанська гола собака,Nagi pies peruwiański,Peru,4–25,medium,
 breed-petit-bleu.jpg,petit-bleu,Petit Bleu de Gascogne,Mažasis mėlynasis Gaskonės skalikas,Мала гасконська блакитна гонча,Mały gończy gaskoński,France,18–23,medium,
-breed-petit-brabancon.jpg,petit-brabancon,Petit Brabançon,Mažasis brabansonas,Малий брабансон,Gryfonik brabancki,Belgium,3.5–6,toy,
+breed-petit-brabancon.jpg,petit-brabancon,Petit Brabançon,Brabanto grifonas,Малий брабансон,Gryfonik brabancki,Belgium,3.5–6,toy,
 breed-pharaoh.jpg,pharaoh,Pharaoh Hound,Faraono šuo,Фараонів собака,Pies faraona,Malta,20–25,medium,
 breed-picardy-shepherd.jpg,picardy-shepherd,Picardy Sheepdog,Pikardijos aviganis,Пікардійська вівчарка,Owczarek pikardyjski,France,23–32,large,
 breed-picardy-spaniel.jpg,picardy-spaniel,Picardy Spaniel,Pikardijos spanielis,Пікардійський епаньоль,Epagneul pikardyjski,France,20–25,medium,
@@ -270,7 +270,7 @@ breed-chart-polski.jpg,chart-polski,Polish Greyhound,Lenkų kurtas,Польсь�
 breed-ogar.jpg,ogar,Polish Hound (Ogar Polski),Lenkų ogaras,Польський огар,Ogar polski,Poland,25–32,large,
 breed-gonczy-polski.jpg,gonczy-polski,Polish Hunting Dog (Gończy Polski),Lenkų medžioklinis skalikas,Польська гонча,Gończy polski,Poland,20–32,large,
 breed-pon.jpg,pon,Polish Lowland Sheepdog,Lenkų žemumų aviganis,Польська низинна вівчарка,Polski owczarek nizinny,Poland,14–22,medium,
-breed-tatra.jpg,tatra,Polish Tatra Sheepdog,Lenkų Tatrų aviganis,Польська татранська вівчарка,Polski owczarek podhalański,Poland,36–59,giant,
+breed-tatra.jpg,tatra,Polish Tatra Sheepdog,Podhalės aviganis,Польська татранська вівчарка,Polski owczarek podhalański,Poland,36–59,giant,
 breed-pont-audemer.jpg,pont-audemer,Pont-Audemer Spaniel,Pont Odemero spanielis,Понт-одемерський спанієль,Epagneul z Pont-Audemer,France,18–24,medium,
 breed-poodle-medium.jpg,poodle-medium,Poodle (medium),Pudelis (vidutinis),Пудель (середній),Pudel średni,France,8–14,medium,
 breed-porcelaine.jpg,porcelaine,Porcelaine,Porselenas,Порселен,Gończy porcelanowy,France,25–28,large,
@@ -279,7 +279,7 @@ breed-portuguese-pointer.jpg,portuguese-pointer,Portuguese Pointing Dog,Portugal
 breed-portuguese-sheepdog.jpg,portuguese-sheepdog,Portuguese Sheepdog,Portugalų aviganis,Португальська вівчарка,Owczarek portugalski,Portugal,17–27,medium,
 breed-portuguese-water-dog.jpg,portuguese-water-dog,Portuguese Water Dog,Portugalų vandens šuo,Португальський водяний собака,Portugalski pies dowodny,Portugal,16–25,medium,
 breed-posavac.jpg,posavac,Posavatz Hound,Posavos skalikas,Посавська гонча,Gończy posawski,Croatia,16–24,medium,
-breed-prague-ratter.jpg,prague-ratter,Prague Ratter,Prahos ratlikas,Празький крисарик,Ratlerek praski,the Czech Republic,1.5–3.5,toy,
+breed-prague-ratter.jpg,prague-ratter,Prague Ratter,Prahos žiurkutis,Празький крисарик,Ratlerek praski,the Czech Republic,1.5–3.5,toy,
 breed-presa-canario.jpg,presa-canario,Presa Canario,Kanarų dogas,Канарський дог,Dog kanaryjski,Spain,40–65,giant,
 breed-pudelpointer.jpg,pudelpointer,Pudelpointer,Pudelpointeris,Пудель-пойнтер,Pudelpointer,Germany,20–30,large,
 breed-puli.jpg,puli,Puli,Pulis,Пулі,Puli,Hungary,10–15,medium,
@@ -295,12 +295,12 @@ breed-carpathian.jpg,carpathian,Romanian Carpathian Shepherd,Rumunų Karpatų av
 breed-mioritic.jpg,mioritic,Romanian Mioritic Shepherd,Rumunų Mioricos aviganis,Румунська міорицька вівчарка,Owczarek rumuński mioritic,Romania,40–60,giant,
 breed-romanian-raven.jpg,romanian-raven,Romanian Raven Shepherd,Rumunų varninis aviganis,Румунська ворона вівчарка,Owczarek rumuński kruczy,Romania,35–50,large,
 breed-russo-european-laika.jpg,russo-european-laika,Russian-European Laika,Rusų-europinė laika,Російсько-європейська лайка,Łajka rosyjsko-europejska,Russia,18–23,medium,
-breed-saarloos.jpg,saarloos,Saarloos Wolfdog,Sarlo vilkšunis,Вовчак Сарлоса,Wilczak saarlooski,the Netherlands,30–45,large,
+breed-saarloos.jpg,saarloos,Saarloos Wolfdog,Sarloso vilkšunis,Вовчак Сарлоса,Wilczak saarlooski,the Netherlands,30–45,large,
 breed-braque-saint-germain.jpg,braque-saint-germain,Saint Germain Pointer,Sen Žermeno brakas,Сен-жерменський брак,Wyżeł Saint-Germain,France,18–26,medium,
 breed-sao-miguel.jpg,sao-miguel,Saint Miguel Cattle Dog,San Miguelio galvijų šuo,Азорський пастуший собака,Pies z Azorów,Portugal,20–35,large,
 breed-saluki.jpg,saluki,Saluki,Saliukis,Салюкі,Saluki,the Middle East,16–29,medium,
 breed-schillerstovare.jpg,schillerstovare,Schillerstövare,Šilerio skalikas,Шиллерстеваре,Gończy Schillera,Sweden,18–25,medium,
-breed-schipperke.jpg,schipperke,Schipperke,Šipkė,Шипперке,Schipperke,Belgium,3–9,small,
+breed-schipperke.jpg,schipperke,Schipperke,Šiperkas,Шипперке,Schipperke,Belgium,3–9,small,
 breed-sealyham.jpg,sealyham,Sealyham Terrier,Silihemo terjeras,Сіліхем-тер'єр,Sealyham terrier,Great Britain,8–9,small,
 breed-segugio-maremmano.jpg,segugio-maremmano,Segugio Maremmano,Maremos segugis,Мареммський сегуджіо,Gończy maremmański,Italy,18–28,medium,
 breed-serbian-hound.jpg,serbian-hound,Serbian Hound,Serbų skalikas,Сербська гонча,Gończy serbski,Serbia,20–25,medium,
@@ -314,8 +314,8 @@ breed-slovakian-hound.jpg,slovakian-hound,Slovakian Hound,Slovakų skalikas,Сл
 breed-slovakian-pointer.jpg,slovakian-pointer,Slovakian Wire-haired Pointer,Slovakų šiurkščiaplaukis paukštinis šuo,Словацький жорсткошерстий пойнтер,Słowacki wyżeł szorstkowłosy,Slovakia,25–35,large,
 breed-small-munsterlander.jpg,small-munsterlander,Small Münsterländer,Mažasis miunsterlenderis,Малий мюнстерлендер,Mały münsterländer,Germany,17–26,medium,
 breed-small-swiss-hound.jpg,small-swiss-hound,Small Swiss Hound,Mažasis šveicarų skalikas,Малий швейцарський гончак,Mały gończy szwajcarski,Switzerland,12–18,medium,
-breed-collie-smooth.jpg,collie-smooth,Smooth Collie,Trumpaplaukis koli,Короткошерстий колі,Owczarek szkocki krótkowłosy,Great Britain,18–30,medium,
-breed-fox-smooth.jpg,fox-smooth,Smooth Fox Terrier,Lygiaplaukis foksterjeras,Гладкошерстий фокстер'єр,Foksterier krótkowłosy,Great Britain,7–9,small,
+breed-collie-smooth.jpg,collie-smooth,Smooth Collie,Trumpaplaukis kolis,Короткошерстий колі,Owczarek szkocki krótkowłosy,Great Britain,18–30,medium,
+breed-fox-smooth.jpg,fox-smooth,Smooth Fox Terrier,Trumpaplaukis foksterjeras,Гладкошерстий фокстер'єр,Foksterier krótkowłosy,Great Britain,7–9,small,
 breed-smalandsstovare.jpg,smalandsstovare,Smålandsstövare,Smalando skalikas,Смоландстеваре,Gończy smalandzki,Sweden,15–20,medium,
 breed-south-russian.jpg,south-russian,South Russian Shepherd,Pietų Rusijos aviganis,Південноросійська вівчарка,Owczarek południoworosyjski,Russia,45–55,giant,
 breed-galgo.jpg,galgo,Spanish Greyhound (Galgo),Ispanų kurtas (galgas),Іспанський гальго,Galgo hiszpański,Spain,20–30,large,
@@ -343,8 +343,8 @@ breed-tyrolean-hound.jpg,tyrolean-hound,Tyrolean Hound,Tirolio skalikas,Тіро
 breed-cimarron.jpg,cimarron,Uruguayan Cimarron,Urugvajaus simaronas,Уругвайський сімаррон,Cimarron urugwajski,Uruguay,33–45,large,
 breed-valencian-terrier.jpg,valencian-terrier,Valencian Terrier,Valensijos terjeras,Валенсійський тер'єр,Terier walencki,Spain,5–8,small,
 breed-volpino.jpg,volpino,Volpino Italiano,Italų volpinas,Італійський вольпіно,Szpic włoski (volpino),Italy,4–5,toy,
-breed-corgi-cardigan.jpg,corgi-cardigan,Welsh Corgi Cardigan,Velso korgis kardiganas,Вельш-коргі кардиган,Welsh corgi cardigan,Great Britain,11–17,medium,
-breed-welsh-springer.jpg,welsh-springer,Welsh Springer Spaniel,Velso springerspanielis,Валлійський спрингер-спанієль,Welsh springer spaniel,Great Britain,16–25,medium,
+breed-corgi-cardigan.jpg,corgi-cardigan,Welsh Corgi Cardigan,Valų korgis kardiganas,Вельш-коргі кардиган,Welsh corgi cardigan,Great Britain,11–17,medium,
+breed-welsh-springer.jpg,welsh-springer,Welsh Springer Spaniel,Valų springerspanielis,Валлійський спрингер-спанієль,Welsh springer spaniel,Great Britain,16–25,medium,
 breed-welsh-terrier.jpg,welsh-terrier,Welsh Terrier,Velso terjeras,Вельштер'єр,Welsh terrier,Great Britain,9–10,small,
 breed-westphalian-dachsbracke.jpg,westphalian-dachsbracke,Westphalian Dachsbracke,Vestfalijos taksinis skalikas,Вестфальська таксоподібна гонча,Westfalski krótkonożny gończy,Germany,13–18,medium,
 breed-wetterhoun.jpg,wetterhoun,Wetterhoun,Veterhunas,Ветерхун,Fryzyjski pies dowodny (wetterhoun),the Netherlands,25–35,large,

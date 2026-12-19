@@ -3,28 +3,28 @@ malinois	Belgian Shepherd (Malinois)	Belgų aviganis (malinua)	Бельгійс�
 groenendael	Belgian Shepherd (Groenendael)	Belgų aviganis (grunendalis)	Бельгійська вівчарка (грюнендаль)	Owczarek belgijski groenendael	20	30	5	be	herd	groenendael,belgian
 tervueren	Belgian Shepherd (Tervueren)	Belgų aviganis (tervurenas)	Бельгійська вівчарка (тервюрен)	Owczarek belgijski tervueren	20	30	5	be	herd	tervueren,tervuren,belgian
 laekenois	Belgian Shepherd (Laekenois)	Belgų aviganis (lakenua)	Бельгійська вівчарка (лакенуа)	Owczarek belgijski laekenois	20	30	5	be	herd	laekenois,belgian
-schipperke	Schipperke	Šiperkas	Шипперке	Schipperke	3	9	4	be	guard	schipperke
+schipperke	Schipperke	Šiperkas	Шипперке	Schipperke	3	9	4	be	guard	schipperke,šipkė
 croatian-shepherd	Croatian Shepherd Dog	Kroatų aviganis	Хорватська вівчарка	Owczarek chorwacki	13	20	5	hr	herd
 cz-wolfdog	Czechoslovakian Wolfdog	Čekoslovakų vilkšunis	Чехословацький вовчак	Czechosłowacki wilczak	20	32	5	cs	working	wolfdog,vlcak
-beauceron	Beauceron	Boseronas	Босерон	Owczarek francuski beauceron	30	45	5	fr	herd	beauceron
+beauceron	Beauceron	Boseronas	Босерон	Owczarek francuski beauceron	30	45	5	fr	herd	beauceron,bosų aviganis
 briard	Briard	Briaras	Бріар	Owczarek francuski briard	30	45	4	fr	herd	briard
 pyrenean-shepherd-long	Pyrenean Sheepdog (long-haired)	Ilgaplaukis Pirėnų aviganis	Довгошерста піренейська вівчарка	Owczarek pirenejski długowłosy	8	15	5	fr	herd
 picardy-shepherd	Picardy Sheepdog	Pikardijos aviganis	Пікардійська вівчарка	Owczarek pikardyjski	23	32	4	fr	herd	berger picard
 pyrenean-shepherd-smooth	Pyrenean Sheepdog (smooth-faced)	Trumpaplaukis Pirėnų aviganis	Короткошерста піренейська вівчарка	Owczarek pirenejski o krótkiej sierści na kufie	8	15	5	fr	herd
-bearded-collie	Bearded Collie	Barzdotasis kolis	Бородатий колі	Bearded collie	18	27	5	gb	herd	beardie
-collie-rough	Rough Collie	Ilgaplaukis kolis	Довгошерстий колі	Owczarek szkocki długowłosy	18	30	4	gb	herd	collie,lassie
-collie-smooth	Smooth Collie	Trumpaplaukis kolis	Короткошерстий колі	Owczarek szkocki krótkowłosy	18	30	4	gb	herd	collie
-oes	Old English Sheepdog	Bobteilas	Староанглійська вівчарка (бобтейл)	Owczarek staroangielski bobtail	27	45	4	gb	herd	bobtail
-sheltie	Shetland Sheepdog	Šeltis	Шелті	Owczarek szetlandzki	6	12	4	gb	herd	sheltie
+bearded-collie	Bearded Collie	Barzdotasis kolis	Бородатий колі	Bearded collie	18	27	5	gb	herd	beardie,barzdotasis koli
+collie-rough	Rough Collie	Ilgaplaukis kolis	Довгошерстий колі	Owczarek szkocki długowłosy	18	30	4	gb	herd	collie,lassie,ilgaplaukis koli
+collie-smooth	Smooth Collie	Trumpaplaukis kolis	Короткошерстий колі	Owczarek szkocki krótkowłosy	18	30	4	gb	herd	collie,trumpaplaukis koli
+oes	Old English Sheepdog	Bobteilas	Староанглійська вівчарка (бобтейл)	Owczarek staroangielski bobtail	27	45	4	gb	herd	bobtail,senoji anglų avių šuo
+sheltie	Shetland Sheepdog	Šeltis	Шелті	Owczarek szetlandzki	6	12	4	gb	herd	sheltie,šetlando aviganis
 komondor	Komondor	Komondoras	Комондор	Komondor	40	60	3	hu	flockguard
 kuvasz	Kuvasz	Kuvasas	Кувас	Kuvasz	30	52	3	hu	flockguard
 mudi	Mudi	Mudis	Муді	Mudi	8	13	5	hu	herd
 puli	Puli	Pulis	Пулі	Puli	10	15	4	hu	herd
 pumi	Pumi	Pumis	Пумі	Pumi	8	15	5	hu	herd
-maremma	Maremma and Abruzzes Sheepdog	Maremmano-Abrucio aviganis	Мареммо-абруцька вівчарка	Owczarek maremmańsko-abruzyjski	30	45	3	it	flockguard	maremma
-bergamasco	Bergamasco Shepherd	Bergamasko aviganis	Бергамська вівчарка	Owczarek bergamaski	26	38	3	it	herd
+maremma	Maremma and Abruzzes Sheepdog	Maremmano-Abrucio aviganis	Мареммо-абруцька вівчарка	Owczarek maremmańsko-abruzyjski	30	45	3	it	flockguard	maremma,abrucų-maremos aviganis
+bergamasco	Bergamasco Shepherd	Bergamasko aviganis	Бергамська вівчарка	Owczarek bergamaski	26	38	3	it	herd	bergamo aviganis
 pon	Polish Lowland Sheepdog	Lenkų žemumų aviganis	Польська низинна вівчарка	Polski owczarek nizinny	14	22	4	pl	herd	pon
-tatra	Polish Tatra Sheepdog	Podhalės aviganis	Польська татранська вівчарка	Polski owczarek podhalański	36	59	3	pl	flockguard	podhalan
+tatra	Polish Tatra Sheepdog	Podhalės aviganis	Польська татранська вівчарка	Polski owczarek podhalański	36	59	3	pl	flockguard	podhalan,lenkų tatrų aviganis
 portuguese-sheepdog	Portuguese Sheepdog	Portugalų aviganis	Португальська вівчарка	Owczarek portugalski	17	27	4	pt	herd
 carpathian	Romanian Carpathian Shepherd	Rumunų Karpatų aviganis	Румунська карпатська вівчарка	Owczarek rumuński karpacki	35	55	3	ro	flockguard
 mioritic	Romanian Mioritic Shepherd	Rumunų Mioricos aviganis	Румунська міорицька вівчарка	Owczarek rumuński mioritic	40	60	3	ro	flockguard
@@ -35,12 +35,12 @@ majorca-shepherd	Majorca Shepherd Dog	Maljorkos aviganis	Майоркська в
 white-swiss	White Swiss Shepherd	Baltasis šveicarų aviganis	Біла швейцарська вівчарка	Biały owczarek szwajcarski	25	40	4	ch	herd	white shepherd
 schapendoes	Dutch Schapendoes	Olandų šapendusas	Нідерландський шапендус	Holenderski owczarek schapendoes	12	20	4	nl	herd
 dutch-shepherd	Dutch Shepherd	Olandų aviganis	Нідерландська вівчарка	Owczarek holenderski	23	32	5	nl	herd
-saarloos	Saarloos Wolfdog	Sarloso vilkšunis	Вовчак Сарлоса	Wilczak saarlooski	30	45	4	nl	working	wolfdog
-cattle-dog	Australian Cattle Dog	Australų piemenų šuo	Австралійський пастуший собака	Australijski pies pasterski	15	22	5	au	cattle	heeler,blue heeler
+saarloos	Saarloos Wolfdog	Sarloso vilkšunis	Вовчак Сарлоса	Wilczak saarlooski	30	45	4	nl	working	wolfdog,sarlo vilkšunis
+cattle-dog	Australian Cattle Dog	Australų galvijų šuo	Австралійський пастуший собака	Australijski pies pasterski	15	22	5	au	cattle	heeler,blue heeler
 bouvier-ardennes	Bouvier des Ardennes	Ardėnų buvjė	Арденський був'є	Bouvier des Ardennes	22	35	4	be	cattle
 bouvier-flandres	Bouvier des Flandres	Flandrijos buvjė	Фландрський був'є	Bouvier des Flandres	27	40	4	befr	cattle
-corgi-cardigan	Welsh Corgi Cardigan	Valų korgis kardiganas	Вельш-коргі кардиган	Welsh corgi cardigan	11	17	4	gb	cattle	corgi
-corgi-pembroke	Welsh Corgi Pembroke	Valų korgis pembrukas	Вельш-коргі пемброк	Welsh corgi pembroke	10	14	4	gb	cattle	corgi
+corgi-cardigan	Welsh Corgi Cardigan	Valų korgis kardiganas	Вельш-коргі кардиган	Welsh corgi cardigan	11	17	4	gb	cattle	corgi,velso korgis kardiganas
+corgi-pembroke	Welsh Corgi Pembroke	Valų korgis pembrukas	Вельш-коргі пемброк	Welsh corgi pembroke	10	14	4	gb	cattle	corgi,velso korgis pembrokas
 affenpinscher	Affenpinscher	Afenpinčeris	Афенпінчер	Affenpinscher	3	6	3	de	ratter
 austrian-pinscher	Austrian Pinscher	Austrų pinčeris	Австрійський пінчер	Pinczer austriacki	12	18	4	at	farm
 farmdog	Danish-Swedish Farmdog	Danų-švedų ūkio šuo	Датсько-шведський фермерський собака	Duńsko-szwedzki pies gospodarski	7	12	4	dkse	farm
@@ -50,7 +50,7 @@ min-pinscher	Miniature Pinscher	Nykštukinis pinčeris	Мініатюрний п
 giant-schnauzer	Giant Schnauzer	Didysis šnauceris	Різеншнауцер	Sznaucer olbrzym	35	47	5	de	guard	riesenschnauzer
 schnauzer	Standard Schnauzer	Vidutinis šnauceris	Мітельшнауцер	Sznaucer średni	14	20	4	de	farm	mittelschnauzer,schnauzer
 smoushond	Dutch Smoushond	Olandų smoushondas	Нідерландський смоусхонд	Smoushond holenderski	9	10	3	nl	ratter
-black-russian	Black Russian Terrier	Juodasis rusų terjeras	Російський чорний тер'єр	Czarny terier rosyjski	45	60	3	ru	working
+black-russian	Black Russian Terrier	Juodasis rusų terjeras	Російський чорний тер'єр	Czarny terier rosyjski	45	60	3	ru	working	rusų juodasis terjeras
 dogo-argentino	Dogo Argentino	Argentinos dogas	Аргентинський дог	Dog argentyński	40	45	4	ar	biggame
 fila	Fila Brasileiro	Brazilų fila	Бразильська філа	Fila brasileiro	40	75	3	br	molosser
 shar-pei	Shar Pei	Šarpėjus	Шарпей	Shar pei	18	29	2	cn	guard	sharpei
@@ -62,7 +62,7 @@ rottweiler	Rottweiler	Rotveileris	Ротвейлер	Rottweiler	38	60	3	de	cattl
 bulldog	English Bulldog	Anglų buldogas	Англійський бульдог	Buldog angielski	22	25	1	gb	molosser	bulldog
 bullmastiff	Bullmastiff	Bulmastifas	Бульмастиф	Bullmastiff	41	59	2	gb	guard
 mastiff	English Mastiff	Anglų mastifas	Англійський мастиф	Mastif angielski	70	100	2	gb	molosser	mastiff
-cane-corso	Cane Corso	Cane Corso	Кане-корсо	Cane corso	40	50	3	it	molosser	corso
+cane-corso	Cane Corso	Cane Corso	Кане-корсо	Cane corso	40	50	3	it	molosser	corso,italų korsų šuo,kane korso
 neapolitan	Neapolitan Mastiff	Neapolio mastifas	Неаполітанський мастиф	Mastif neapolitański	50	70	2	it	molosser	mastino
 tosa	Tosa	Tosa inu	Тоса-іну	Tosa	36	61	2	jp	molosser	tosa inu
 sao-miguel	Saint Miguel Cattle Dog	San Miguelio galvijų šuo	Азорський пастуший собака	Pies z Azorów	20	35	4	pt	cattle	fila de sao miguel
