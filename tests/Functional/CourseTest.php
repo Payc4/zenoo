@@ -45,7 +45,7 @@ final class CourseTest extends AppTestCase
         $this->assertSame(['en', 'lt'], [$en->getLocale(), $lt->getLocale()]);
         $this->assertCount(30, $en->getLessons());
         $this->assertSame('The Poop Review', $en->getLessons()->first()->getTitle());
-        $this->assertSame('Išmatų apžvalga', $lt->getLessons()->first()->getTitle());
+        $this->assertSame('Ką apie šuns sveikatą pasako išmatos?', $lt->getLessons()->first()->getTitle());
         $uk = $this->course('kurs-zdorovia-sobak');
         $pl = $this->course('kurs-zdrowia-psa');
         $this->assertSame(['uk', 'pl'], [$uk->getLocale(), $pl->getLocale()]);

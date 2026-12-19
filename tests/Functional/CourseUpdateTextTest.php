@@ -98,4 +98,22 @@ final class CourseUpdateTextTest extends AppTestCase
         $this->assertTrue(self::field($lessons[3], 'listen', 'ai_voice'));
         $this->assertSame($script3, self::field($lessons[3], 'listen', 'script'), 'with audio, the transcript stays as recorded');
     }
+
+    public function testProductionsLessonsTakeTheReviewedText(): void
+    {
+        // Production imported the course before the Lithuanian review: set the lessons up the same way.
+        $this->command('app:course:import', ['--lang' => 'lt']);
+        $dir = static::getContainer()->getParameter('kernel.project_dir');
+        $old = (new \App\Course\CourseDocumentParser())->parse((string) file_get_contents($dir . '/content/courses/imported/zenoo-dog-wellness.md'));
+        $old = array_column($old['lt'], null, 'number');
+        foreach ($this->lessons() as $n => $l) {
+            $l->setTitle($old[$n]['title'])->setSubtitle($old[$n]['subtitle'] ?: null)->setSlides(\App\Course\LessonLayouts::sanitizeSlides($old[$n]['slides']));
+        }
+        $this->em->flush();
+        $this->assertSame('Išmatų apžvalga', $this->lessons()[1]->getTitle());
+
+        $run = $this->command('app:course:update-text', ['lang' => 'lt', '--apply' => true]);
+        $this->assertStringContainsString('30 lessons updated, 0 already up to date, 0 skipped', preg_replace('/\s+/', ' ', $run->getDisplay()));
+        $this->assertSame('Ką apie šuns sveikatą pasako išmatos?', $this->lessons()[1]->getTitle());
+    }
 }
