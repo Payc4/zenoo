@@ -4909,7 +4909,7 @@ You've completed 30 lessons. Here's how to keep the momentum:
 
 ## Lietuviška versija
 
-### 1 pamoka — Išmatų apžvalga
+### 1 pamoka — Ką apie šuns sveikatą pasako išmatos?
 
 Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
@@ -4917,13 +4917,13 @@ Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Pats sąžiningiausias sveikatos pranešimas, kurį šiandien gausite
 
-7 valanda ryto. Dar pusiau miegate, rankoje maišelis, o jūsų šuo ieško tobulos vietos.
+7 valanda ryto. Dar gerai neprabudote. Rankoje laikote maišelį, o šuo vis ieško tinkamiausios vietos.
 
-Dauguma mūsų nusisuka. Šiandien prašau — pažiūrėkite.
+Dažniausiai tokią akimirką nusisukame. Šįryt kviečiu trumpam žvilgtelėti.
 
 Sveiki, aš Agota, ZENOO įkūrėja. *\[Agota: čia įrašykite vieną sakinį iš savo patirties.\]* Kiekvieną rytą jūsų šuo jums įteikia nemokamą sveikatos ataskaitą. Spalva, forma ir kiekis parodo, kaip gerai virškinamas maistas, kaip jaučiasi žarnynas ir kartais — kad reikia veterinaro.
 
-Pamokos pabaigoje ją perskaitysite per dešimt sekundžių.
+Pamokos pabaigoje mokėsite ją perskaityti vos per dešimt sekundžių.
 
 **Šioje pamokoje:**
 
@@ -4931,19 +4931,19 @@ Pamokos pabaigoje ją perskaitysite per dešimt sekundžių.
 
 - Ką reiškia kiekviena spalva ir kada reikia veterinaro
 
-- Kodėl šunys, maitinami šviežiu, namuose gamintu ar žaliu maistu, dažnai tuštinasi rečiau ir išmatos tvirtesnės
+- Kodėl šviežiu, namuose ruoštu ar žaliu maistu šeriami šunys dažnai tuštinasi rečiau, o jų išmatos būna tvirtesnės
 
 - Kaip pradėti paprastą 7 dienų išmatų žurnalą
 
 #### 2 ekranas · Skaityk — Mokslas paprastai
 
-**Skalė.** Daug veterinarų naudoja 1–7 išmatų skalę. **1** — kietos, sausos granulės. **2** — idealu: tvirtos, segmentuotos, išlaiko formą ir pakeliant beveik nieko nepalieka. **3** — minkštesnės, bet forma išlieka; daugeliui šunų tai normalu. **4–5** — šlapios, praranda formą. **6–7** — košė ir vanduo.
+**Skalė.** Daugelis veterinarų išmatų konsistenciją vertina pagal 1–7 balų skalę. **1** – kieti, sausi gumulėliai. **2** – idealios išmatos. Jos tvirtos, sudarytos iš atskirų dalių, išlaiko formą, o surinkus beveik nelieka pėdsakų. **3** – minkštesnės, bet išlaiko formą. Daugeliui šunų tai normalu. **4–5** – drėgnos, praranda formą. **6–7** – košės pavidalo arba vandeningos.
 
-**Spalva.** Sveikos išmatos yra šokoladinės rudos spalvos dėl tulžies. Maistas gali ją šiek tiek pakeisti: kepenys ir kiti subproduktai išmatas patamsina, moliūgas ar morkos — suteikia oranžinio atspalvio.
+**Spalva.** Dėl tulžies sveiko šuns išmatos paprastai būna šokolado rudumo. Atspalvis gali šiek tiek keistis nuo maisto. Kepenys ir kiti subproduktai išmatas patamsina, o moliūgai ir morkos suteikia oranžinį atspalvį.
 
-**Kiekis.** Išmatos daugiausia yra tai, ko organizmas *negalėjo* suvirškinti. Gerai virškinamas maistas palieka mažiau. Tyrime, kuriame buvo lyginami granuliuoti sausieji pašarai su švelniai termiškai apdorotu ir žaliu maistu, šviežias ir žalias maistas buvo geriau suvirškinamas, o išmatų susidarė mažiau (Algya ir kt., 2018). Todėl šunys, valgantys šviežą, gerai sudarytą namuose gamintą ar žalią maistą, dažnai tuštinasi rečiau, o išmatos būna tvirtesnės.
+**Kiekis.** Didžiąją išmatų dalį sudaro tai, ko organizmas *negalėjo* suvirškinti. Kuo geriau šuo suvirškina maistą, tuo mažiau lieka išmatų. Viename tyrime mokslininkai lygino sausą granuliuotą, švelniai termiškai apdorotą ir žalią maistą. Šunys geriau suvirškino šviežią ir žalią maistą, tad ir išmatų susidarė mažiau (Algya ir kt., 2018). Todėl šviežiu, tinkamai subalansuotu naminiu ar žaliu maistu šeriami šunys dažnai tuštinasi rečiau, o jų išmatos būna tvirtesnės.
 
-**Kodėl svarbu tvirtumas.** Gerai suformuotos išmatos, eidamos lauk, švelniai paspaudžia dvi mažas analės liaukas ir padeda joms natūraliai išsituštinti. Daug veterinarų ir šviežiu maistu maitinančių šeimininkių tvirtas išmatas sieja su mažesniu analės liaukų problemų skaičiumi. Mityba yra tik vienas iš veiksnių, bet jį galite valdyti kasdien.
+**Kodėl svarbus išmatų tvirtumas?** Šuniui tuštinantis, tvirtos išmatos švelniai spusteli dvi nedideles išangės liaukas. Taip jos lengviau išsituština. Daugelis veterinarų ir šviežiu maistu šunis šeriančių šeimininkų pastebi, kad kai išmatos tvirtos, bėdų dėl šių liaukų kyla rečiau. Mityba – tik vienas iš veiksnių, tačiau ja galite pasirūpinti kasdien.
 
 #### 3 ekranas · Klausyk — Dešimties sekundžių patikra
 
@@ -5021,13 +5021,13 @@ Pamokos pabaigoje ją perskaitysite per dešimt sekundžių.
 
 **Užduotis:** Kito pasivaikščiojimo metu įvertinkite išmatas pagal 1–7 skalę programėlėje.
 
-13. Pažiūrėkite į formą prieš pakeldami.
+13. Prieš surinkdami išmatas, apžiūrėkite jų formą.
 
 14. Atlikite pakėlimo testą.
 
 15. Jei galite, spalvą vertinkite dienos šviesoje.
 
-16. Nebūtina: nufotografuokite žurnalui. Per savaitę nuotraukose pokyčiai matosi daug aiškiau.
+16. Jei norite, nufotografuokite išmatas ir nuotrauką pridėkite prie žurnalo įrašo. Po savaitės palyginę nuotraukas lengviau pastebėsite pokyčius.
 
 #### 7 ekranas · Giliau — Spalvų vadovas
 
@@ -5056,7 +5056,7 @@ Pamokos pabaigoje ją perskaitysite per dešimt sekundžių.
 
 - Viduriavimą kartu su vėmimu, nuovargiu ar atsisakymu ėsti
 
-- Stangėjimą, kai beveik niekas neišeina
+- Stangas tuštinantis, kai išmatų beveik nėra
 
 - Kirmėles ar galimą apsinuodijimą
 
@@ -5064,11 +5064,11 @@ Pamokos pabaigoje ją perskaitysite per dešimt sekundžių.
 
 **Svarbiausia:**
 
-- Tikslas — 2 balai: tvirtos, segmentuotos, lengvai pakeliamos.
+- Siekite 2 balų. Tokios išmatos tvirtos, sudarytos iš atskirų dalių, jas lengva surinkti.
 
-- Spalva pasako daug; juodos lipnios ar daug kraujo — skambinkite veterinarui.
+- Atkreipkite dėmesį į spalvą. Jei išmatos juodos ir lipnios arba jose daug kraujo, skambinkite veterinarui.
 
-- Geriau virškinamas maistas paprastai reiškia mažiau ir tvirtesnes išmatas.
+- Kai šuo geriau suvirškina maistą, išmatų paprastai būna mažiau ir jos tvirtesnės.
 
 #### 9 ekranas · Pasiekimas
 
@@ -5078,7 +5078,7 @@ Pamokos pabaigoje ją perskaitysite per dešimt sekundžių.
 
 **Sveikinimas:** Dabar jūsų šuns kasdienę sveikatos ataskaitą skaitote geriau nei dauguma šeimininkių. Toliau: ko iš tikrųjų reikia jūsų šuns kūnui.
 
-### 2 pamoka — Ko iš tikrųjų reikia jūsų šuniui: baltymai, riebalai ir angliavandeniai
+### 2 pamoka — Baltymai, riebalai ir angliavandeniai. Ko reikia jūsų šuniui?
 
 Apie 9 minutes. Veterinaro peržiūra: įprasta.
 
@@ -5086,13 +5086,13 @@ Apie 9 minutes. Veterinaro peržiūra: įprasta.
 
 **Antraštė:** Skaičius ant maišo nepasako visos tiesos
 
-Stovite gyvūnų prekių parduotuvėje ir lyginate du produktus. Ant maišo parašyta 26 % baltymų. Ant šalia stovinčios skardinės — 8 %.
+Gyvūnų prekių parduotuvėje lyginate dvi maisto pakuotes. Ant maišo nurodyta, kad baltymų yra 26 %, o ant šalia stovinčios skardinės – 8 %.
 
-Pasirinkimas lengvas? Maiše baltymų daugiau nei tris kartus.
+Atrodytų, pasirinkti lengva. Juk ant maišo nurodytas baltymų kiekis daugiau nei tris kartus didesnis.
 
-Iš tikrųjų skardinėje jų gali būti *daugiau*. Skirtumas — vanduo. Sužinoję šią gudrybę, etikečių niekada nebeskaitysite taip pat.
+Iš tiesų skardinėje baltymų gali būti net *daugiau*. Viskas priklauso nuo vandens kiekio. Kai žinosite, kaip į jį atsižvelgti, etiketes skaitysite visai kitaip.
 
-Šiandien grįžtame prie pagrindų: ko iš tikrųjų reikia šuns organizmui ir kiek.
+Grįžkime prie pagrindų. Kokių maistinių medžiagų reikia šuniui ir kiek jų turėtų būti maiste?
 
 **Šioje pamokoje:**
 
@@ -5106,11 +5106,11 @@ Iš tikrųjų skardinėje jų gali būti *daugiau*. Skirtumas — vanduo. Sužin
 
 #### 2 ekranas · Skaityk — Mokslas paprastai
 
-**Baltymai** kuria ir atkuria raumenis, odą, kailį, fermentus ir imuninę sistemą. Jie sudaryti iš amino rūgščių, ir **10 nepakeičiamųjų amino rūgščių** šuo turi gauti su maistu, nes organizmas jų pasigaminti negali. Gyvūninės kilmės baltymai turi visas dešimt gerame balanse. Europos rekomendacijos (FEDIAF) suaugusiems šunims nustato minimumą — apie 18 g baltymų 100 g sausojo maisto. Tai riba iš apačios, o ne tikslas; daugeliui šunų tinka gerokai daugiau.
+**Baltymai** būtini raumenims, odai ir kailiui augti bei atsinaujinti. Jų reikia ir fermentų gamybai bei imuninei sistemai. Baltymus sudaro aminorūgštys. **10 nepakeičiamųjų aminorūgščių** šuo turi gauti su maistu, nes pats jų pasigaminti negali. Gyvūninės kilmės baltymuose visų dešimties santykis palankus. Pagal Europos rekomendacijas (FEDIAF) suaugusiam šuniui skirtame maiste turėtų būti bent apie 18 g baltymų 100 g sausojo maisto. Tai apatinė riba. Daugeliui šunų tinka gerokai daugiau baltymų.
 
-**Riebalai** — koncentruočiausias energijos šaltinis: viename grame apie du kartus daugiau kalorijų nei baltymuose ar angliavandeniuose. Jie perneša vitaminus A, D, E ir K bei teikia nepakeičiamųsias riebalų rūgštis: linolo rūgštį (omega-6) odai ir EPR bei DHR (omega-3) smegenims, sąnariams ir kailiui.
+**Riebalai** – koncentruočiausias energijos šaltinis. Grame riebalų yra maždaug dvigubai daugiau kalorijų nei grame baltymų ar angliavandenių. Riebalai perneša vitaminus A, D, E ir K. Su jais šuo gauna ir nepakeičiamųjų riebalų rūgščių. Linolo rūgštis (omega-6) svarbi odai, o EPR ir DHR (omega-3) – smegenims, sąnariams ir kailiui.
 
-**Angliavandeniai** suteikia greitos energijos, o skaidulos maitina žarnyno bakterijas. Bet štai staigmena: JAV Nacionalinė mokslų taryba (NRC) **nenustatė minimalaus angliavandenių poreikio** suaugusiems šunims, jei racione pakanka baltymų ir riebalų. Šuns kepenys gali pačios pasigaminti reikiamą gliukozę. Išimtis — vingį nešiojančios ir žindančios kalės, joms šiek tiek angliavandenių naudinga. Skaidulos protingais kiekiais vis tiek naudingos žarnynui.
+**Angliavandeniai** greitai suteikia energijos, o skaidulos maitina žarnyno bakterijas. Ar žinojote, kad JAV Nacionalinė mokslų taryba (NRC) **nenustatė minimalaus angliavandenių poreikio** suaugusiems šunims, jei jų maiste pakanka baltymų ir riebalų? Šuns kepenys gali pačios pagaminti reikiamą gliukozės kiekį. Išimtis – vaikingos ir žindančios kalės. Joms šiek tiek angliavandenių naudinga. Saikingas skaidulų kiekis taip pat naudingas žarnynui.
 
 **Apibendrinant:** šunies prigimčiai tinkamas racionas remiasi kokybiškais gyvūniniais baltymais ir riebalais, o angliavandeniai ir skaidulos — tik pagalbininkai, ne pagrindas.
 
@@ -5192,13 +5192,13 @@ Iš tikrųjų skardinėje jų gali būti *daugiau*. Skirtumas — vanduo. Sužin
 
 **Užduotis:** Pasverkite šunį ir sužinokite jo paros kalorijų poreikį.
 
-17. Pasisverkite patys, tada — laikydami šunį ant rankų. Skirtumas — šuns svoris. (Mažiems šunims tiks virtuvinės ar kūdikių svarstyklės.)
+17. Pirmiausia pasisverkite vieni, paskui – su šunimi ant rankų. Iš antrojo skaičiaus atimkite pirmąjį. Taip sužinosite šuns svorį. (Mažiems šunims tiks virtuvinės arba kūdikių svarstyklės.)
 
 18. Įveskite svorį programėlėje. Ji apskaičiuos **ramybės energijos poreikį**: 70 × svoris kg^0,75.
 
-19. Tipiškam kastruotam suaugusiam šuniui paros poreikis — apie **1,6 × ramybės energijos**. Aktyviems šunims reikia daugiau, tinginiams ir senjorams — mažiau.
+19. Kastruoto suaugusio šuns paros energijos poreikį paprastai galima apskaičiuoti taip: **1,6 × energijos poreikis ramybės būsenoje**. Aktyviems šunims energijos reikia daugiau, mažiau judriems ir vyresniems – mažiau.
 
-20. Palyginkite su kalorijomis to, ką šeriate dabar (kcal 100 g, nurodyta ant pakuotės).
+20. Palyginkite šį skaičių su kalorijų kiekiu, kurį šuo gauna dabar. Ant pakuotės rasite, kiek kcal yra 100 g maisto.
 
 **Pavyzdys:** 20 kg šuns ramybės poreikis — apie 660 kcal, o tipiškas paros poreikis — apie 1 060 kcal.
 
@@ -5218,7 +5218,7 @@ Pastaba apie porcijas: sausas ir liofilizuotas maistas mažame kiekyje turi daug
 
 - Šuo staiga daug labiau alksta ar trošta nei paprastai
 
-- Planuojate didelius mitybos pokyčius šuniukui, vingį nešiojančiai kalei ar sergančiam šuniui
+- Ketinate iš esmės keisti šuniuko, vaikingos kalės ar sergančio šuns mitybą
 
 **Per kitas 24 valandas:** pasverkite šunį, įrašykite svorį jo profilyje ir palyginkite šiandienos porciją su kalorijų poreikiu.
 
@@ -5246,9 +5246,9 @@ Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Antibiotikai suveikė. Tai kodėl pilvukas vis dar nerimsta?
 
-Jūsų šuo turėjo infekciją. Veterinaras paskyrė antibiotikų, ir jie padarė savo darbą.
+Jūsų šuo sirgo infekcine liga. Veterinaras paskyrė antibiotikų. Jie padėjo.
 
-Bet dabar išmatos minkštos, dujų daugiau nei įprastai, o šuo prie dubenelės elgiasi kiek kitaip.
+Tačiau dabar šuns išmatos minkštos, dažniau kaupiasi dujos. Net prie dubenėlio jis elgiasi kiek kitaip.
 
 Tai ne jūsų vaizduotė. Antibiotikai neskiria gerųjų bakterijų nuo blogųjų. Jie įveikia infekciją, bet kartu sumažina ir naudingas žarnyno bakterijas. Kai kuriems šunims žarnynas atsigauna ne vieną savaitę.
 
@@ -5414,7 +5414,7 @@ ZENOO nurodo, kad jo Kalakutienos receptas turi natūralių prebiotikų ir yra l
 
 **Sveikinimas:** Dabar apie šuns žarnyną žinote daugiau nei dauguma gyvūnų prekių lentynų. Toliau: vėmimas ir regurgitacija — kada nusiraminti, o kada skambinti veterinarui.
 
-### 4 pamoka — Vėmimas ar regurgitacija?
+### 4 pamoka — Šuo vemia ar atpila?
 
 Apie 8 minutes. Veterinaro peržiūra: kritinė.
 
@@ -5422,9 +5422,9 @@ Apie 8 minutes. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Išėjo atgal. Ką dabar daryti?
 
-Iš kito kambario išgirstate tą neįsivaizduojamą garsą. Ant grindų randate nedidelę krūvelę, o šuo atrodo šiek tiek susigėdęs.
+Iš kito kambario pasigirsta garsas, kurio su niekuo nesupainiosite. Ant grindų – nedidelė krūvelė. Šuo žiūri į jus lyg truputį susigėdęs.
 
-Širdis sustoja. Ar tai rimta?
+Akimirką suklūstate. Ar verta sunerimti?
 
 Dažniausiai vienas epizodas nėra priežastis panikuoti. Bet *kaip* tai išėjo ir *kas* išėjo, pasako labai daug. Veterinarai apie tai klausia pirmiausia, tad verta išmokti šiandien.
 
@@ -5440,11 +5440,11 @@ Dažniausiai vienas epizodas nėra priežastis panikuoti. Bet *kaip* tai išėjo
 
 #### 2 ekranas · Skaityk — Mokslas paprastai
 
-**Regurgitacija** yra pasyvi. Maistas grįžta iš stemplės dar nepasiekęs skrandžio. Nėra jokio įspėjimo ir žiaukčiojimo: šuo nuleidžia galvą, ir maistas tiesiog iškrinta. Jis paprastai nesuvirškintas, dažnai vamzdelio formos ir padengtas gleivėmis, o tai nutinka netrukus po ėdimo. Dažna priežastis — per greitas ryšimas. Dažnai pasikartojanti regurgitacija reikalauja veterinaro, nes gali rodyti stemplės problemą, o maisto gali patekti į plaučius.
+**Regurgitacija** – tai pasyvus atpylimas. Maistas iš stemplės grįžta dar nepasiekęs skrandžio. Viskas įvyksta netikėtai. Šuo nežiaukčioja, tik nuleidžia galvą, ir maistas iškrinta iš burnos. Taip paprastai nutinka netrukus po šėrimo. Maistas būna nesuvirškintas, dažnai primena vamzdelį ir būna padengtas gleivėmis. Viena dažnų priežasčių – šuo per greitai ryja. Jei šuo dažnai atpila, kreipkitės į veterinarą. Tai gali būti stemplės sutrikimo požymis. Be to, maisto gali patekti į plaučius.
 
-**Vėmimas** yra aktyvus. Jis kyla iš skrandžio ar viršutinės žarnyno dalies, ir kūnas stipriai stengiasi turįinį išstumti. Pirmiausia pasirodo įspėjamieji ženklai: seilėjimasis, lūpų laižymas, neramumas, rijimas. Tada pilvas ima trauktis. Išėjusi masė iš dalies suvirškinta, dažnai su skysčiu ar geltona tulžimi.
+**Vėmimas** – aktyvus procesas. Organizmas stipriais susitraukimais išstumia skrandžio ar viršutinės žarnyno dalies turinį. Prieš vemdamas šuo gali seilėtis, laižytis lūpas, nerimauti, dažnai ryti. Tada ima trauktis pilvo raumenys. Išvemtas maistas būna iš dalies suvirškintas, dažnai su skysčiu ar geltona tulžimi.
 
-**Geltonos putos ryte** tuščiu skrandžiu dažnai reiškia, kad tulžis dirgina skrandį po ilgos pertraukos tarp valgių. Daug veterinarų pataria duoti nedidelį vėlyvą užkandį arba padalyti maistą į daugiau valgių, bet pasikartojantis vėmimas visada vertas veterinaro patikros.
+**Geltonos putos ryte** dažnai rodo, kad po ilgos pertraukos tarp šėrimų tulžis dirgina tuščią skrandį. Daugelis veterinarų pataria vėlai vakare duoti nedidelį užkandį arba dienos maistą padalyti į daugiau porcijų. Jei vėmimas kartojasi, visada kreipkitės į veterinarą.
 
 **Apibendrinant:** žiaukčiojimas reiškia vėmimą; be pastangų — regurgitaciją. Abu verta užsirašyti; pasikartojantys atvejai verti vizito pas veterinarą.
 
@@ -5520,13 +5520,13 @@ Dažniausiai vienas epizodas nėra priežastis panikuoti. Bet *kaip* tai išėjo
 
 **Užduotis:** Stebėkite, kaip šuo ėda kitą valgį.
 
-25. Pamatuokite laiką. Ar dubenėlis ištuštėja per mažiau nei minutę?
+25. Pažiūrėkite į laikrodį. Ar šuo viską suėda greičiau nei per minutę?
 
-26. Stebėkite, ar šuo ryja, kosti ar atpila maistą.
+26. Stebėkite, ar šuo ryja paskubomis, kosti arba atpila maistą.
 
-27. Jei šuo ėda labai greitai, pabandykite maistą ištepti ant laižymo kilimėlio ar naudoti lėto ėdimo dubenėlį (daugiau 19 pamokoje).
+27. Jei šuo ėda labai greitai, pamėginkite užtepti maisto ant laižymo kilimėlio arba naudokite lėto ėdimo dubenėlį. Daugiau apie tai sužinosite 19 pamokoje.
 
-28. Išsaugokite ėdimo laiką programėlėje.
+28. Programėlėje užrašykite, kiek laiko šuo ėdė.
 
 #### 7 ekranas · Giliau — Po vieno epizodo
 
@@ -5576,7 +5576,7 @@ Nedarykite to su šuniukais, senjorais, mažų veislių ar sergančiais šunimis
 
 **Sveikinimas:** Dabar žinote, ką stebėti, kai šuns skrandis skundžiasi, ir kada nelaukti. Toliau: kaip pasirinkti maitinimo būdą, tinkantį jūsų šuniui ir gyvenimui.
 
-### 5 pamoka — Maitinimo būdo pasirinkimas
+### 5 pamoka — Kaip pasirinkti šėrimo būdą?
 
 Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
@@ -5584,11 +5584,11 @@ Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Žalias, virtas, naminis ar visko po truputį?
 
-Paklauskite penkių šunų šeimininkų, kaip jie maitina, ir išgirsite penkis aistringus atsakymus. Vienas prisiekia žaliu maistu. Kitas gamina kiekvieną sekmadienį. Trečias į sausą maistą įmaišo šviežių priedų. Kiekvienas įsitikinęs, kad rado teisingą kelią.
+Paklauskite penkių šeimininkų, kuo šeria savo šunis. Tikriausiai išgirsite penkis skirtingus atsakymus. Vienas nė už ką nekeistų žalio maisto. Kitas kiekvieną sekmadienį verda šuniui maistą. Trečias į sausą maistą įmaišo šviežių priedų. Ir kiekvienas įsitikinęs, kad jo būdas geriausias.
 
-Tiesa tokia: vieno teisingo kelio nėra. Yra teisingas kelias **jūsų šuniui, jūsų namams ir jūsų savaitei**.
+Vieno visiems tinkamo būdo nėra. Svarbu rasti tokį, kuris tiktų **jūsų šuniui, šeimai ir savaitės ritmui**.
 
-Šiandien pamatysite pagrindinius maitinimo būdus greta: ką kiekvienas daro gerai ir kur gali suklysti.
+Kartu palyginsime pagrindinius šėrimo būdus. Aptarsime kiekvieno privalumus ir tai, kur lengva suklysti.
 
 **Šioje pamokoje:**
 
@@ -5693,7 +5693,7 @@ Tiesa tokia: vieno teisingo kelio nėra. Yra teisingas kelias **jūsų šuniui, 
 
 **Užduotis:** Patikrinkite, kas šiandien šuns dubenėlyje.
 
-29. Suraskite pagrindinio maisto etiketę. Ar parašyta **visavertis**, ar **papildomasis**?
+29. Paimkite pagrindinio šuns maisto pakuotę. Ar etiketėje parašyta **visavertis**, ar **papildomasis**?
 
 30. Jei gaminate namuose, ar receptas yra iš veterinarijos mitybos specialisto ar recepto įrankio, kuris prideda vitaminų ir mineralų papildą?
 
@@ -5745,7 +5745,7 @@ Liofilizavimas ir švelnus virimas sutrumpina darbą su žalia mėsa, bet geros 
 
 **Sveikinimas:** Suderinote maitinimo būdą su savo tikru gyvenimu. Toliau: kaip naminį maistą padaryti tikrai subalansuotą.
 
-### 6 pamoka — Naminio maisto balansavimas
+### 6 pamoka — Kaip subalansuoti namuose ruošiamą maistą?
 
 Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
@@ -5753,15 +5753,15 @@ Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Vištiena, ryžiai ir meilė. Ar to pakanka?
 
-Ant viryklos puodas su vištiena, ryžiais ir morkomis. Šuo sėdi prie viryklės, uodega šluoja grindis. Kvepia rūpesčiu — ir tai tiesa.
+Puode kunkuliuoja vištiena su ryžiais ir morkomis. Šuo įsitaisęs prie viryklės, uodega šluoja grindis. Kiek rūpesčio telpa viename dubenėlyje!
 
-Tačiau meilė kalcio neprideda. Tyrimai, patikrinę naminius šunų receptus iš knygų ir interneto, nustatė, kad **daugumai jų trūko bent vienos būtinos maistinės medžiagos**. Šuo mėnesius atrodo gerai, o maži trūkumai po truputį kaupiasi.
+Kad ir kiek meilės įdėtume, kalcio nuo to nepadaugės. Mokslininkai ištyrė knygose ir internete skelbiamus šunų maisto receptus. **Pagal daugumą jų paruoštame maiste trūko bent vienos būtinos maistinės medžiagos**. Trūkumas gali pamažu didėti, nors šuo dar ne vieną mėnesį atrodo sveikas.
 
 Šiandien sužinosite apie keturis dažniausius trūkumus ir kaip juos užpildyti.
 
 **Šioje pamokoje:**
 
-- Kodėl naminiai receptai taip dažnai nepilnaverčiai
+- Kodėl pagal naminius receptus paruoštas maistas dažnai nėra visavertis
 
 - „Didžiasis ketvertas“: kalcis, cinkas, vitaminas D ir jodas
 
@@ -5858,13 +5858,13 @@ Tačiau meilė kalcio neprideda. Tyrimai, patikrinę naminius šunų receptus i�
 
 **Užduotis:** Patikrinkite vieną naminį receptą.
 
-33. Surašykite visus vienos dienos valgių ingredientus ir kiekius.
+33. Surašykite visus produktus, iš kurių ruošiate šuniui vienos dienos maistą. Prie kiekvieno nurodykite kiekį.
 
 34. Pažymėkite kalcio, cinko, vitamino D ir jodo šaltinius.
 
-35. Kas trūksta, užsirašykite šuns profilyje.
+35. Šuns profilyje užrašykite, ko trūksta.
 
-36. Jei kas nors trūksta, o naminis maistas sudaro daugiau nei maždaug 10 % raciono, su veterinaru ar veterinarijos mitybos specialistu suplanuokite subalansuotą receptą.
+36. Jei ko nors trūksta, o naminis maistas sudaro daugiau nei maždaug 10 % raciono, receptą sudarykite kartu su veterinaru arba veterinarinės mitybos specialistu. Jis padės subalansuoti racioną.
 
 Jei naminis maistas yra tik priedas prie visaverčio pašaro, pagrindinis maistas šiuos poreikius jau padengia. Priedai turi likti nedideli.
 
@@ -5902,7 +5902,7 @@ Būkite atsargūs ir priešinga kryptimi: kepenyse daug vitamino A ir vario, o j
 
 **Sveikinimas:** Išmokote žiūrėti ne tik į puodą, bet ir į maistines medžiagas. Toliau: kaip pakeisti maistą nesutrikdant pilvuko.
 
-### 7 pamoka — Saugus maisto keitimas
+### 7 pamoka — Kaip saugiai pakeisti šuns maistą?
 
 Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
@@ -5910,15 +5910,15 @@ Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Naujas maistas, tas pats laimingas pilvukas
 
-Radote geresnį maistą. Džiaugiatės. Šį vakarą įpilate pilna dubenį, o ryte ant virtuvės grindų jau netvarka.
+Radote geresnį maistą ir nekantraujate juo palepinti šunį. Vakare pripildote dubenėlį, o ryte tenka valyti virtuvės grindis.
 
-Naujas maistas nėra blogas. Tiesiog žarnynas nebuvo pasiruošęs. Šuns žarnyno mikroorganizmai prisitaikę prie to, ką jis ėdė, ir jiems reikia laiko persiorientuoti.
+Tai dar nereiškia, kad naujas maistas blogas. Šuns žarnynas tiesiog nespėjo prisitaikyti. Jame gyvenantys mikroorganizmai įpratę prie ankstesnio maisto. Pokyčiams reikia laiko.
 
 Šiandien išmoksite ramaus, žingsnis po žingsnio maisto keitimo, tinkančio šviežiam, naminiam, liofilizuotam ar žaliam maistui.
 
 **Šioje pamokoje:**
 
-- Kodėl staigūs pokyčiai sutrikdo žarnyną
+- Kodėl staiga pakeitus maistą gali sutrikti virškinimas
 
 - 7–14 dienų keitimo planas
 
@@ -6019,13 +6019,13 @@ Jautriems šunims, senjorams ar esant dideliam šuoliui (pvz., nuo sauso maisto 
 
 **Užduotis:** Pradėkite 1 dieną arba suplanuokite pradžios datą.
 
-37. Pasverkite šiandienos porciją: 75 % seno maisto, 25 % naujo.
+37. Pasverkite šiandienos porciją. Ją turėtų sudaryti 75 % įprasto ir 25 % naujo maisto.
 
-38. Užsirašykite datą ir porciją programėlėje.
+38. Programėlėje pažymėkite datą ir porcijos dydį.
 
-39. Rytoj ryte įvertinkite išmatas ir užsirašykite.
+39. Rytoj ryte įvertinkite išmatas ir užrašykite, ką pastebėjote.
 
-40. Nustatykite priminimą kitam žingsniui po dviejų dienų.
+40. Nustatykite priminimą, kad po dviejų dienų laikas žengti kitą žingsnį.
 
 Jau maitinate tinkamu maistu? Naudokite šią pamoką kaip planą kitą kartą, kai keisite baltymų šaltinį ar gamintoją.
 
@@ -6065,7 +6065,7 @@ Labai jautriam žarnynui veterinaras gali pasiūlyti trumpą švelnaus raciono l
 
 **Sveikinimas:** Visa mokymosi savaitė ir ramus keitimo planas kišenėje. Toliau: ką gali reikšti niežtinčios letenos ir ausys.
 
-### 8 pamoka — Letų laižymas, ausys ir žarnynas
+### 8 pamoka — Kodėl šuo laižo letenas? Ausų ir žarnyno sveikata
 
 Apie 9 minutes. Veterinaro peržiūra: kritinė.
 
@@ -6073,15 +6073,15 @@ Apie 9 minutes. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Tas garsas naktimis: laiž, laiž, laiž
 
-Vėlu. Namuose tylu, išskyrus vieną garsą iš šuns gulto. Laiž, laiž, laiž. Ryte tarp pirštų matyti rausvai rudų dėmių, o šuo vis purto galvą.
+Vėlus vakaras. Namuose tylu, tik iš šuns guolio vis girdėti, kaip jis laižo letenas. Ryte tarpupirščiuose pastebite rausvai rudų dėmių. Šuo vis purto galvą.
 
-Niežtinčios letenos ir ausys — viena dažniausių vizito pas veterinarą priežastis. Kartais tai nuobodulys ar rėžis. Dažnai — alergija, o kai kuriems šunims prisideda ir maistas.
+Dėl letenų ir ausų niežulio šeimininkai į veterinarą kreipiasi itin dažnai. Kartais šuo laižo leteną iš nuobodulio arba dėl įstrigusios rakšties. Dažna niežulio priežastis – alergija. Kai kuriems šunims įtakos turi ir maistas.
 
 Šiandien sužinosite, ką gali reikšti šie ženklai, kaip patikrinti ir kodėl veterinaras čia yra jūsų partneris.
 
 **Šioje pamokoje:**
 
-- Dažniausios niežtinčių letų ir ausų priežastys
+- Kodėl šunims dažniausiai niežti letenas ir ausis
 
 - Kuo skiriasi aplinkos ir maisto alergijos
 
@@ -6105,7 +6105,7 @@ Niežtinčios letenos ir ausys — viena dažniausių vizito pas veterinarą pri
 
 **Žarnyno ir odos ryšys:** žarnyno gleivinė ir oda — abu barjerai, ir abu bendrauja su imunine sistema. Tyrimai rodo, kad alergiškų šunų žarnyno mikrobiomas dažnai skiriasi nuo sveikų šunų. Sveikas žarnynas alergijos neišgydo, bet yra didesnio paveikslo dalis.
 
-**Vienintelis patikimas maisto alergijos testas** yra **eliminacinė dieta**: 8 savaitės su vienu nauju baltymu (arba hidrolizuotu racionu) ir niekuo kitu, po to — išbandymas senuoju maistu. Kraujo ir plaukų testai maisto alergijai nustatyti nėra patikimi.
+**Vienintelis patikimas būdas nustatyti alergiją maistui** – **eliminacinė dieta**. 8 savaites šuniui duodate tik maistą su vienu jam nauju baltymų šaltiniu arba tik maistą su hidrolizuotais baltymais. Paskui vėl duodate ankstesnio maisto ir stebite reakciją. Kraujo ir plaukų tyrimai alergijai maistui nustatyti nepatikimi.
 
 #### 3 ekranas · Klausyk — Kodėl „tiesiog pakeisti maistą“ nepakanka
 
@@ -6179,13 +6179,13 @@ Niežtinčios letenos ir ausys — viena dažniausių vizito pas veterinarą pri
 
 **Užduotis:** Švelni letų ir ausų patikra.
 
-41. Praskleiskite kiekvienos letenos pirštus. Ieškokite paraudimo, patinimo, rudų dėmių, įpjovimų, žolių sėklų ar nulūžusių nagų.
+41. Atsargiai praskėskite kiekvienos letenos pirštus. Apžiūrėkite, ar nėra paraudimų, patinimų, rudų dėmių ir įpjovimų. Patikrinkite, ar tarp pirštų neįstrigo žolių sėklų, ar nenulūžo nagai.
 
-42. Pakelkite kiekvieną ausį. Ieškokite paraudimo, tamsios sieros, išskyrų ir pauostykite.
+42. Pakelkite po vieną ausį. Apžiūrėkite, ar nėra paraudimų, tamsios ausų sieros ar išskyrų. Pauostykite abi ausis.
 
-43. Užsirašykite pastebėjimus ir nufotografuokite.
+43. Užrašykite, ką pastebėjote, ir padarykite nuotrauką.
 
-44. Kartokite kas savaitę, kad pokytį pastebėtumėte anksti.
+44. Tikrinkite kas savaitę. Taip greičiau pastebėsite pokyčius.
 
 Jei šuo iš skausmo traukiasi, neverskite. Tai priežastis apsilankyti pas veterinarą.
 
@@ -6195,7 +6195,7 @@ Kai veterinaras sudaro planą, odos barjerą gali palaikyti:
 
 - **Omega-3 riebalų rūgštys (EPR ir DHR)** iš žuvų ar dumblių aliejaus: tyrimai patvirtina jų vaidmenį odos sveikatai ir alergiškam niežėjimui. Dozę turėtų nurodyti veterinaras (žr. 9 pamoką).
 
-- **Letų valymas po pasivaikščiojimų** drėgna šluoste, kad būtų pašalintos žiedadulkės.
+- **Po pasivaikščiojimo nuvalykite letenas** drėgna šluoste. Taip pašalinsite žiedadulkes.
 
 - **Reguliari apsauga nuo blusų** ištisus metus.
 
@@ -6221,7 +6221,7 @@ Nė vienas iš jų nepakeičia diagnozės. Vis grįžtantis niežėjimas vertas 
 
 **Svarbiausia:**
 
-- Daugumai niežtinčių šunų yra aplinkos, o ne maisto alergija.
+- Dažniausiai šunims niežulį sukelia alergija aplinkoje esančioms medžiagoms, o ne maistui.
 
 - Maisto alergija nustatoma 8 savaičių eliminacine dieta, o ne plaukų ar kraujo testu.
 
@@ -6235,7 +6235,7 @@ Nė vienas iš jų nepakeičia diagnozės. Vis grįžtantis niežėjimas vertas 
 
 **Sveikinimas:** Dabar žinote, į ką žiūrėti ir ko klausti. Toliau: riebalai, nuo kurių kailis žiba.
 
-### 9 pamoka — Omega-3 ir omega-6 balansas
+### 9 pamoka — Omega-3 ir omega-6 riebalų rūgščių pusiausvyra
 
 Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
@@ -6243,9 +6243,9 @@ Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Blizgesys, matomas per visą parką
 
-Parke esate matę tokį šunį: kailis žiba saulėje, minkštas liečiant, ant antkaklio jokių pleiskanų. Galbūt pažvelgėte į savo šunį ir pagalvojote: kodėl jo kailis toks blankus?
+Gal parke esate sutikę šunį, kurio kailis saulėje žvilga, o glostant toks švelnus? Net ant antkaklio nematyti nė pleiskanėlės. Pažvelgiate į savo šunį ir susimąstote, kodėl jo kailis toks blankus.
 
-Dažnai dalis atsakymo — riebalai. Ne daugiau riebalų, o **tinkamas jų balansas**.
+Viena iš priežasčių gali būti riebalai. Dažnai svarbiau už jų kiekį yra **tinkama riebalų pusiausvyra**.
 
 Šiandien sužinosite apie omega-3 ir omega-6, kodėl abu svarbūs ir kaip pakreipti balansą šuns naudai.
 
@@ -6261,7 +6261,7 @@ Dažnai dalis atsakymo — riebalai. Ne daugiau riebalų, o **tinkamas jų balan
 
 #### 2 ekranas · Skaityk — Mokslas paprastai
 
-**Omega-6 riebalai** (daugiausia linolo rūgštis) yra būtini. Jie palaiko stiprų odos barjerą. Šaltiniai: vištienos ir kiaulienos riebalai, saulėgrąžų, kukurūzų ir sojų aliejai. Daugumoje racionų jų apstu.
+**Omega-6 riebalų rūgštys** (daugiausia linolo rūgštis) būtinos apsauginiam odos barjerui palaikyti. Jų yra vištienos ir kiaulienos riebaluose, saulėgrąžų, kukurūzų ir sojų aliejuose. Daugumos šunų maiste jų gausu.
 
 **Omega-3 riebalai** būna dviejų grupių:
 
@@ -6347,13 +6347,13 @@ Dažnai dalis atsakymo — riebalai. Ne daugiau riebalų, o **tinkamas jų balan
 
 **Užduotis:** Kailio blizgesio patikra.
 
-45. Natūraliai dienos šviesai apžiūrėkite šuns kailį. Ar jis žba, ar blankus?
+45. Apžiūrėkite šuns kailį dienos šviesoje. Ar jis žvilga, ar atrodo blankus?
 
-46. Perbraukite ranka prieš plaukų augimo kryptį. Ar yra pleiskanų, riebių lopų ar sausos odos?
+46. Perbraukite kailį prieš plauką. Ar matote pleiskanų? Gal vietomis oda riebi arba sausa?
 
-47. Apžiūrėkite antkaklį ir guolį, ar nėra pleiskanų.
+47. Patikrinkite, ar ant antkaklio ir guolyje nėra pleiskanų.
 
-48. Nufotografuokite ir įvertinkite kailį nuo 1 (blankus, pleiskanojantis) iki 5 (blizgus, minkštas). Jei keisite riebalų balansą, pakartokite po 6–8 savaičių: odai ir kailiui reikia laiko.
+48. Nufotografuokite kailį ir įvertinkite jį nuo 1 (blankus, pleiskanojantis) iki 5 (žvilgantis, švelnus). Jei keisite riebalų santykį maiste, pakartokite patikrą po 6–8 savaičių. Odos ir kailio pokyčiams reikia laiko.
 
 #### 7 ekranas · Giliau — Ne tik kailis
 
@@ -6403,9 +6403,9 @@ Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Grybai šunims: madingas šūkis ar tikra pagalba?
 
-Penkias minutes pažiūrėkite augintinių socialinius tinklus ir jų pamatysite: grybų milteliai, žadantys ramybę, dėmesį, imunitetą ir ilgą gyvenimą. Kai kurios etiketės skamba beveik stebuklingai.
+Vos kelias minutes panaršę po augintinių šeimininkų paskyras socialiniuose tinkluose, tikriausiai pamatysite grybų miltelių reklamą. Žadama, kad šuo bus ramesnis, geriau susikaups, turės stipresnį imunitetą ir ilgiau gyvens. Skamba beveik kaip stebuklas.
 
-Tiesa įdomesnė ir kuklesnė. Keli grybai turi tikrų tyrimų. Daugelis teiginių gerokai lenkia įrodymus.
+O ką rodo mokslas? Kai kurių grybų poveikis išties tirtas. Vis dėlto daugeliui tokių pažadų pagrįsti įrodymų kol kas trūksta.
 
 Šiandien sužinosite, kurie grybai tyrinėti, ką iš tiesų rodo tyrimai ir kaip skaityti etiketę, kad nemokėtumėte už reklamą.
 
@@ -6430,7 +6430,7 @@ Funkciniuose grybuose yra **beta gliukanų** ir kitų molekulių, sąveikaujanč
 | Lion's mane (*Hericium erinaceus*)  | Nervų ir smegenų sveikata   | Laboratoriniai ir graužikų tyrimai; su šunimis mažai                                                       |
 | Chaga (*Inonotus obliquus*)         | Antioksidantai              | Laboratoriniai tyrimai; labai daug oksalatų                                                                |
 
-**Vaisiakūnis ar micelis?** Vaisiakūnis — tai grybas, kurį matytumėte ant medžio. Daug pigių produktų yra **ant grūdų užaugintas micelis**, kuris gali būti daugiausia grūdų krakmolas su mažiau beta gliukanų. Kokybiška etiketė nurodo, kuri dalis naudojama, ir **beta gliukanų kiekį**.
+**Vaisiakūnis ar grybiena?** Vaisiakūnis – ta grybo dalis, kurią matote ant medžio. Daugelyje pigesnių produktų naudojama **ant grūdų užauginta grybiena**, dar vadinama miceliu. Tokiame produkte gali vyrauti grūdų krakmolas, o beta gliukanų gali būti mažiau. Etiketėje turėtų būti nurodyta, kuri grybo dalis naudojama, ir **beta gliukanų kiekis**.
 
 #### 3 ekranas · Klausyk — Kaip skaityti grybų etiketę
 
@@ -6508,13 +6508,13 @@ Funkciniuose grybuose yra **beta gliukanų** ir kitų molekulių, sąveikaujanč
 
 **Užduotis:** Perskaitykite grybų produkto etiketę.
 
-49. Pasirinkite vieną grybų produktą namuose ar internete.
+49. Išsirinkite vieną grybų produktą iš turimų namuose arba susiraskite jį internete.
 
-50. Įvertinkite pagal penkis kriterijus: lotyniškas pavadinimas, naudojama dalis, beta gliukanai, dozė šunims, sąžiningi teiginiai.
+50. Įvertinkite produktą pagal penkis kriterijus. Ar nurodytas lotyniškas grybo pavadinimas, naudojama dalis, beta gliukanų kiekis ir dozė šunims? Ar pažadai skamba sąžiningai?
 
 51. Išsaugokite įvertinimą programėlėje.
 
-52. Jei ketinate pradėti duoti, pirmiausia pasitarkite su veterinaru, ypač jei šuo vartoja vaistus.
+52. Prieš pradėdami duoti šuniui šį produktą, pasitarkite su veterinaru. Tai ypač svarbu, jei šuo vartoja vaistus.
 
 #### 7 ekranas · Giliau — Sąžiningi lūkesčiai
 
@@ -6560,9 +6560,9 @@ Apie 7 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Šiltas dubenėlis, sakantis „sveikas sugrįžęs“
 
-Šaltas, drėgnas vakaras. Ant vakarienės užpilate šiek tiek šilto sultinio, ir šuns nosis iškart panyra į dubenėlį. Net išrankiausias ėdikas suėda iki paskutinio kąsnio.
+Lauke šalta ir drėgna. Ant šuns vakarienės užpilate truputį šilto sultinio. Nosis tuoj pat panyra į dubenėlį. Net išrankus šuo suėda viską iki paskutinio kąsnio.
 
-Kaulų sultinys — vienas paprasčiausių dalykų, kuriuos galite pagaminti šuniui. Jis prideda skysčių, skonio ir jaukumo. Tai ne stebuklingas vaistas, o puiki, praktiška priemonė, jei gaminate šuniui saugiu būdu.
+Kaulų sultinį šuniui paruošti visai paprasta. Su juo maistas tampa gardesnis, šuo gauna daugiau skysčių, o šiltas dubenėlis suteikia jaukumo. Stebuklų iš sultinio nesitikėkite. Saugiai paruoštas jis gali labai praversti.
 
 **Šioje pamokoje:**
 
@@ -6666,13 +6666,13 @@ Kaulų sultinys — vienas paprasčiausių dalykų, kuriuos galite pagaminti šu
 
 **Užduotis:** Saugiai pasiūlykite sultinio.
 
-53. Pašildykite nedidelį kiekį iki kūno temperatūros (ne karštai).
+53. Truputį sultinio pašildykite iki kūno temperatūros. Jis neturi būti karštas.
 
-54. Užpilkite ant maisto apie 1 valgomąjį šaukštą 5 kg kūno svorio arba pasiūlykite dubenėlyje.
+54. Užpilkite sultinio ant maisto arba pasiūlykite jo atskirame dubenėlyje. Skirkite apie 1 valgomąjį šaukštą 5 kg kūno svorio.
 
-55. Užsirašykite, kaip šuniui patiko ir kaip atrodė išmatos kitą dieną.
+55. Užrašykite, ar šuniui patiko sultinys. Kitą dieną pasižymėkite, kaip atrodė išmatos.
 
-56. Sultinį įskaičiuokite į dienos 10 % „priedų“ kvotą.
+56. Įskaičiuokite sultinį į priedams skirtus 10 % dienos raciono.
 
 #### 7 ekranas · Giliau — Gudrūs panaudojimo būdai
 
@@ -6720,9 +6720,9 @@ Apie 8 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Žiupsnelis spalvų
 
-Užkandžiaujate mėlynėmis. Šuo stebi kiekvieną uogą, keliaujančią iš dubenėlio į jūsų burną. Ar jam galima?
+Valgote mėlynes. Šuo akimis palydi kiekvieną uogą nuo dubenėlio iki jūsų burnos. Gal ir jam duoti vieną?
 
-Galima, ir ta maža mėlynė — gera pradžia. Keli natūralūs produktai prideda šuns dubenėliui spalvų, skaidulų ir augalinių junginių. Svarbiausia — pasirinkti tinkamus ir tinkamais kiekiais.
+Taip, mėlynė puikiai tiks pradžiai. Keli natūralūs produktai suteiks šuns maistui spalvų, papildys jį skaidulomis ir augaliniais junginiais. Svarbu žinoti, ką rinktis ir kiek duoti.
 
 **Šioje pamokoje:**
 
@@ -6823,9 +6823,9 @@ Galima, ir ta maža mėlynė — gera pradžia. Keli natūralūs produktai pride
 
 57. Pasirinkite vieną produktą iš lentelės.
 
-58. Šiandien duokite mažiausią kiekį.
+58. Šiandien duokite mažiausią nurodytą kiekį.
 
-59. Užsirašykite programėlėje.
+59. Programėlėje pažymėkite, ką ir kiek davėte.
 
 60. Rytoj ir 3–5 dienas vėliau patikrinkite išmatas.
 
@@ -6877,7 +6877,7 @@ Kiti geri priedai: paprastas virtas moliūgas, garuose virti brokoliai, morkos, 
 
 **Sveikinimas:** Šuns dubenėlis tapo ryškesnis ir saugesnis. Toliau: sąnarių palaikymas aktyviam gyvenimui.
 
-### 13 pamoka — Sąnarių palaikymas ir artritas
+### 13 pamoka — Sąnarių sveikata ir artritas
 
 Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
@@ -6885,9 +6885,9 @@ Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Lėtas rytinis pasiraižymas
 
-Anksčiau jūsų šuo šokdavo nuo sofos. Dabar prieš atsikeldamas jis stabteli, lėtai pasiraižo, o šaltais rytais pirmieji žingsniai būna sustingusiai. Sakote sau, kad tai tiesiog amžius.
+Anksčiau šuo nuo sofos nušokdavo akimirksniu. Dabar prieš keldamasis stabteli ir lėtai pasirąžo. Šaltais rytais pirmuosius žingsnius žengia sustingęs. Gal ir jūs pagalvojate, kad tai tiesiog senatvė?
 
-Dažnai tai **osteoartritas**, ir jis labai dažnas: ženklų turi daug vyresnių nei aštuonerių metų šunų, o kai kurie — ir gerokai jaunesni. Gera žinia: galite daug padaryti, kad šuo judėtų patogiai.
+Dažna priežastis – **osteoartritas**. Jo požymių pastebima daugeliui vyresnių nei aštuonerių metų šunų, o kartais ir gerokai jaunesniems. Jūs galite daug nuveikti, kad šuniui būtų lengviau judėti.
 
 **Šioje pamokoje:**
 
@@ -6917,13 +6917,13 @@ Sveikame sąnaryje lygi kremzlė ir sąnario skystis leidžia kaulams slysti. Se
 
 **Kas padeda labiausiai, pagal įrodymų stiprumą:**
 
-61. **Sveikas kūno svoris.** Svarbiame tyrime liesi laikyti labradorai gyveno maždaug dvejais metais ilgiau ir artritas jiems išsivystė vėliau nei sunkesniems jų broliams ir seserims. Net nedidelis svorio sumažėjimas antsvorio turintiems šunims gali pastebimai sumažinti šlubavimą.
+61. **Sveikas kūno svoris.** Viename svarbiame tyrime liekni išlikę labradorai gyveno maždaug dvejais metais ilgiau už daugiau svėrusius savo brolius ir seseris. Artritas jiems taip pat išsivystė vėliau. Antsvorio turintis šuo gali pastebimai mažiau šlubuoti net ir numetęs šiek tiek svorio.
 
 62. **Reguliarus, švelnus judėjimas:** kasdieniai pasivaikščiojimai, plaukiojimas, vengiant staigių proverdžių.
 
 63. **Omega-3 (EPR ir DHR):** sąnarių papildas, turintis stipriausius įrodymus šunims.
 
-64. **Veterinaro skausmo malšinimas ir kitos terapijos**, kai reikia.
+64. **Veterinaro paskirtos priemonės skausmui malšinti ir kiti gydymo būdai**, jei jų reikia.
 
 #### 3 ekranas · Klausyk — Papildai sąžiningai
 
@@ -6999,13 +6999,13 @@ Sveikame sąnaryje lygi kremzlė ir sąnario skystis leidžia kaulams slysti. Se
 
 **Užduotis:** Judrumo patikra.
 
-65. Stebėkite, kaip šuo keliasi po snaudulio. Įvertinkite nuo 0 (lengvai) iki 3 (labai sustingsęs).
+65. Stebėkite, kaip šuo keliasi po miego. Įvertinkite nuo 0 (keliasi lengvai) iki 3 (labai sustingęs).
 
-66. Stebėkite, kaip jis užlipa 3–4 laiptais ar įšoka į automobilį. Įvertinkite 0–3.
+66. Stebėkite, kaip šuo užlipa 3–4 laipteliais ar įšoka į automobilį. Įvertinkite 0–3 balais.
 
-67. Nufilmuokite 10 sekundžių ėjimo lygiu paviršiumi. Ieškokite šlubavimo, galvos linkčiojimo ar nelygių žingsnių.
+67. Filmuokite 10 sekundžių, kaip šuo eina lygiu paviršiumi. Stebėkite, ar jis nešlubuoja, ar nelinkčioja galva, ar žingsniai vienodi.
 
-68. Išsaugokite balus ir vaizdo įrašą. Kartokite kas mėnesį ir parodykite veterinarui.
+68. Išsaugokite balus ir vaizdo įrašą. Patikrą kartokite kas mėnesį, o rezultatus parodykite veterinarui.
 
 #### 7 ekranas · Giliau — Namuose
 
@@ -7061,9 +7061,9 @@ Apie 7 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Kūno klijai ir pagalvėlė
 
-Tikriausiai esate matę kolageno miltelių savo ar draugų virtuvėje. Dabar yra ir versijų šunims — su hialurono rūgštimi, žadančia „sultingus sąnarius“.
+Gal ir jūsų virtuvėje stovi kolageno miltelių indelis? O gal matėte tokį pas draugus? Dabar kolageno papildų su hialurono rūgštimi siūloma ir šunims. Reklamose žadama, kad sąnariai bus „gerai sutepti“.
 
-Kas tai per medžiagos, ką sako tyrimai ir ar jas galima gauti natūraliai su maistu? Sužinokime.
+Kas tai per medžiagos? Ką apie jas žinome iš tyrimų? Ar šuo gali jų gauti su maistu? Pažiūrėkime kartu.
 
 **Šioje pamokoje:**
 
@@ -7077,13 +7077,13 @@ Kas tai per medžiagos, ką sako tyrimai ir ar jas galima gauti natūraliai su m
 
 #### 2 ekranas · Skaityk — Mokslas paprastai
 
-**Kolagenas** — gausiausias organizmo baltymas. Jis suteikia struktūrą odai, sausgyslėms, raiščiams, kremzlei ir kaulams. Jame daug aminorūgščių glicino, prolino ir hidroksiprolino.
+**Kolagenas** – baltymas, kurio organizme daugiausia. Jis suteikia tvirtumo odai, sausgyslėms, raiščiams, kremzlėms ir kaulams. Kolagene gausu aminorūgščių – glicino, prolino ir hidroksiprolino.
 
-**Hialurono rūgštis (HR)** — natūrali sąnario skysčio ir kremzlės medžiaga. Ji sulaiko vandenį ir padeda sąnario skysčiui išlikti tirštam ir slidžiam, tarsi pagalvėlė ir tepalas.
+**Hialurono rūgštis (HR)** – natūrali sąnarių skysčio ir kremzlių sudedamoji dalis. Ji sulaiko vandenį, todėl sąnarių skystis išlieka tirštas ir slidus. Taip jis padeda sušvelninti smūgius ir sumažinti trintį.
 
 **Maisto šaltiniai:** oda, kremzlės, sausgyslės ir jungiamasis audinys: vištų kojelės, kalakutų kaklai, jautienos trachėja, kiaulių ausys, žuvų oda ir iš jų virtas sultinys (11 pamoka). Gaidžių skiauterės — tradicinis HR šaltinis.
 
-**Ar suvalgytas kolagenas keliauja tiesiai į sąnarius?** Ne tiesiogiai. Jis suvirškinamas į mažus gabalėlius (peptidus ir aminorūgštis). Kai kurie tyrimai rodo, kad tam tikri peptidai gali signalizuoti organizmui palaikyti kremzlę, bet tai dar tiriama.
+**Ar su maistu gautas kolagenas patenka tiesiai į sąnarius?** Ne. Virškinant jis suskaidomas į mažesnes dalis – peptidus ir aminorūgštis. Kai kurių tyrimų duomenimis, tam tikri peptidai gali perduoti organizmui signalus, padedančius palaikyti kremzlės būklę. Mokslininkai tai dar tiria.
 
 **Įrodymai šunims:** keli nedideli tyrimai su kolageno peptidais ir nedenatūruotu II tipo kolagenu (UC-II) nurodė geresnius judrumo įverčius artritu sergantiems šunims. Tyrimai maži, kai kuriuos finansavo gamintojai. Įrodymų apie per burną vartojamą HR šunims nedaug.
 
@@ -7181,7 +7181,7 @@ Kolageno gausūs kramtukai, pvz., trachėja, kiaulių ausys ir žuvų oda, taip 
 
 **Svarbiausia:**
 
-- Kolagenas suteikia struktūrą; hialurono rūgštis sąnariams tarnauja kaip pagalvėlė.
+- Kolagenas suteikia audiniams tvirtumo, o hialurono rūgštis padeda sušvelninti sąnariams tenkančius smūgius.
 
 - Pirmiausia maisto šaltiniai; papildų įrodymai nedideli ir ankstyvi.
 
@@ -7195,7 +7195,7 @@ Kolageno gausūs kramtukai, pvz., trachėja, kiaulių ausys ir žuvų oda, taip 
 
 **Sveikinimas:** Dvi pilnos savaitės! Kaupiate tikrą kompetenciją. Toliau: saugus, tolygus svorio mažinimas.
 
-### 15 pamoka — Saugus svorio mažinimas
+### 15 pamoka — Kaip saugiai padėti šuniui sulieknėti?
 
 Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
@@ -7203,9 +7203,9 @@ Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Meilė matuojama ne skanėstais
 
-Sūrio gabalėlis už gražų atsisėdimą. Plutelė nuo jūsų skrebučio. Sausainis, nes toms akims neįmanoma atsispirti. Kiekvienas jų — meilė, o kartu jie sumuojasi.
+Gabaliukas sūrio, nes taip gražiai atsisėdo. Skrebučio plutelė nuo jūsų lėkštės. Dar sausainis, nes kaip atsispirti toms akims? Kiekvienu kąsneliu parodome meilę. Tik retai susimąstome, kiek jų susidaro per dieną.
 
-Visoje Europoje daug veterinarų vertina, kad antsvorį turi maždaug pusė namų šunų. Antsvoris susijęs su artritu, kvėpavimo problemomis, diabetu ir trumpesniu gyvenimu. O daugelis šeimininkų to nemato, nes apkūnus šuo tapo „normaliu“.
+Daugelio Europos veterinarų vertinimu, maždaug pusė namuose auginamų šunų turi antsvorio. Jis siejamas su artritu, kvėpavimo sutrikimais, diabetu ir trumpesniu gyvenimu. Esame taip įpratę matyti apkūnius šunis, kad savo šuns antsvorio dažnai nė nepastebime.
 
 Šiandien išmoksite sąžiningai įvertinti šuns kūno formą ir suplanuoti saugų, tolygų svorio mažinimą.
 
@@ -7320,7 +7320,7 @@ Kiekvienas balas virš 5 reiškia maždaug **10 % papildomo kūno svorio**.
 
 71. **Pilvas:** pažvelkite iš šono. Ar pilvas už šonkaulių įtrauktas?
 
-72. Pagal lentelę įvertinkite 1–9, pasverkite šunį ir abu skaičius išsaugokite programėlėje su nuotrauka iš viršaus ir iš šono.
+72. Pagal lentelę įvertinkite šuns kūno būklę 1–9 balais. Pasverkite šunį ir nufotografuokite jį iš viršaus bei iš šono. Abu skaičius ir nuotraukas išsaugokite programėlėje.
 
 #### 7 ekranas · Giliau — Kai svarstyklės nejuda
 
@@ -7356,7 +7356,7 @@ Jei po 4 savaičių kruopštaus šėrimo svoris nesikeičia, patikrinkite paslė
 
 **Sveikinimas:** Pusė kelio! Išmokote vieną galingiausių sveikatos įgūdžių. Toliau: kitoji pusė — kaip padėti liesam šuniui sveikai priaugti svorio.
 
-### 16 pamoka — Sveikas svorio priaugimas
+### 16 pamoka — Kaip saugiai padėti šuniui priaugti svorio?
 
 Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
@@ -7364,9 +7364,9 @@ Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Kai šonkauliai matyti per daug
 
-Glostote šuns nugarą ir jaučiate kiekvieną stuburo gumbelį. Parke žmonės klausia, ar jis pakankamai ėda. Pripilate dubenėlį, o šuo nueina suėdęs tik pusę.
+Glostydami šuniui nugarą užčiuopiate kiekvieną slankstelį. Parke žmonės vis paklausia, ar šuo pakankamai ėda. O namie pripildote dubenėlį, šuo suėda pusę ir nueina.
 
-Kai kurie šunys natūraliai liesi, kai kurios veislės atrodo grakščios. Bet per liesas ar be priežasties svorį metantis šuo reikalauja dėmesio. Šiandien išmoksite atskirti šiuos atvejus ir sveikai pridėti svorio.
+Kai kurie šunys iš prigimties liekni. Kai kurioms veislėms būdingas grakštus sudėjimas. Visai kas kita, jei šuo per liesas ar jo svoris krinta be aiškios priežasties. Šiandien aptarsime, kaip tai atskirti ir kaip saugiai padėti šuniui priaugti svorio.
 
 **Šioje pamokoje:**
 
@@ -7382,7 +7382,7 @@ Kai kurie šunys natūraliai liesi, kai kurios veislės atrodo grakščios. Bet 
 
 **Kūno būklės balas** (15 pamoka) rodo riebalus. Balas **3 ar mažesnis** reiškia per liesumą.
 
-**Raumenų būklės balas** rodo raumenis, o tai dar svarbiau senyviems ar sergantiems šunims. Veterinarai tikrina raumenis virš stuburo, mentų, kaukolės ir klubų: normalūs, lengvas, vidutinis ar didelis netekimas. Šuo gali turėti antsvorio ir vis tiek prarasti raumenų.
+**Raumenų būklės balas** parodo, ar šuo nepraranda raumenų masės. Tai ypač svarbu vyresniems ir sergantiems šunims. Veterinaras apžiūri ir apčiuopia raumenis ties stuburu, mentėmis, kaukole ir klubais. Jis įvertina, ar raumenų masė normali, ar jos sumažėjo nedaug, vidutiniškai ar smarkiai. Net ir antsvorio turintis šuo gali netekti raumenų.
 
 **Dažnos per mažo svorio priežastys:**
 
@@ -7476,9 +7476,9 @@ Kai kurie šunys natūraliai liesi, kai kurios veislės atrodo grakščios. Bet 
 
 **Užduotis:** Raumenų būklės patikra.
 
-73. Perbraukite pirštais palei stuburą. Ar abiejose pusėse jaučiate raumenis, ar aštrius kaulus?
+73. Pirštais perbraukite palei stuburą. Ar abipus jo jaučiate raumenis? Gal aiškiai užčiuopiate kaulų kraštus?
 
-74. Apčiuopkite mentes ir klubus. Tvirti raumenys ar kauluota?
+74. Apčiuopkite mentes ir klubus. Ar jaučiate tvirtus raumenis, ar labiau išryškėja kaulai?
 
 75. Švelniai apčiuopkite kaukolės viršų. Ar smilkiniai įdubę?
 
@@ -7512,7 +7512,7 @@ Išrankus ėdikas, kuris kitaip yra žvalus, aktyvus ir išlaiko svorį, dažnai
 
 - Tikrinkite raumenis, ne tik riebalus.
 
-- Daugiau, mažesni, skanesni valgiai ir švelnus judėjimas.
+- Šerkite dažniau, mažesnėmis porcijomis. Pasiūlykite gardesnio maisto ir skatinkite šunį ramiai judėti.
 
 #### 9 ekranas · Pasiekimas
 
@@ -7522,7 +7522,7 @@ Išrankus ėdikas, kuris kitaip yra žvalus, aktyvus ir išlaiko svorį, dažnai
 
 **Sveikinimas:** Dabar mokate įvertinti ir riebalus, ir raumenis. Toliau: cukrus kraujyje ir ankstyvieji diabeto ženklai.
 
-### 17 pamoka — Cukrus kraujyje ir diabetas
+### 17 pamoka — Cukraus kiekis kraujyje ir diabetas
 
 Apie 9 minutes. Veterinaro peržiūra: kritinė.
 
@@ -7530,9 +7530,9 @@ Apie 9 minutes. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Vandens dubenėlis, kuris visada tuščias
 
-Ryte pripilate vandens dubenėlį. Iki pietų jis tuščias. Naktimis šuo prašosi laukan, ko anksčiau niekada nedarė. Jis gerai ėda, gal net daugiau nei bet kada, bet atrodo liesesnis.
+Ryte pripildote dubenėlį vandens, o iki pietų jis jau tuščias. Naktį šuo prašosi į lauką, nors anksčiau ramiai išmiegodavo. Ėda noriai, gal net daugiau nei anksčiau, bet atrodo sulysęs.
 
-Tai gali būti ankstyvieji **cukrinio diabeto** ženklai. Laiku pastebėtas ir su veterinaru valdomas, diabetas daugeliui šunų netrukdo gyventi pilnaverčio, laimingo gyvenimo. Šiandien sužinosite ženklus ir koks čia maisto vaidmuo.
+Tai gali būti pirmieji **cukrinio diabeto** požymiai. Laiku pastebėjus ligą ir kartu su veterinaru ją kontroliuojant, daugelis šunų gali gyventi visavertį, laimingą gyvenimą. Šiandien aptarsime, į ką atkreipti dėmesį ir kuo svarbi mityba.
 
 **Šioje pamokoje:**
 
@@ -7640,13 +7640,13 @@ Po valgio cukrus (gliukozė) patenka į kraują. Kasos gaminamas hormonas **insu
 
 **Užduotis:** Žinokite ankstyvuosius ženklus.
 
-77. Išmatuokite per 24 valandas išgertą vandenį (žr. viršuje).
+77. Išmatuokite, kiek vandens šuo išgeria per 24 valandas (žr. aukščiau).
 
-78. Užsirašykite šlapinimosi namuose atvejus, naktinius išėjimus ar didesnes šlapimo balas.
+78. Pasižymėkite, ar šuo pasišlapino namuose, ar naktį prašėsi į lauką ir ar šlapimo balutės didesnės nei įprastai.
 
-79. Pasverkite šunį ir palyginkite su praėjusiu mėnesiu.
+79. Pasverkite šunį. Palyginkite dabartinį svorį su praėjusio mėnesio svoriu.
 
-80. Išsaugokite programėlėje. Jei koks nors ženklas naujas, užsiregistruokite pas veterinarą.
+80. Išsaugokite duomenis programėlėje. Pastebėję bent vieną naują požymį, užsiregistruokite pas veterinarą.
 
 #### 7 ekranas · Giliau — Mažas cukraus kiekis kraujyje (hipoglikemija)
 
@@ -7684,7 +7684,7 @@ Veterinaras duos skubios pagalbos planą. Dažnai jis apima šiek tiek medaus ar
 
 **Sveikinimas:** Žinote svarbiausius ženklus. Toliau: įdomus žarnyno ir smegenų ryšys.
 
-### 18 pamoka — Žarnyno ir smegenų ašis
+### 18 pamoka — Kaip žarnynas ir smegenys veikia vieni kitus?
 
 Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
@@ -7692,9 +7692,9 @@ Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Nervingas pilvukas
 
-Ištraukiamas automobilis, atsiranda lagaminas arba prasideda perkūnija. Po kelių valandų šuniui sutrinka skrandis. Arba atvirkščiai: savaitę trukusios pilvuko bėdos, ir paprastai linksmas šuo atrodo prislogęs ir lipnus.
+Išvarote automobilį iš garažo, išsitraukiate lagaminą ar nugriaudėja perkūnija. Po kelių valandų šuniui sutrinka virškinimas. Būna ir atvirkščiai. Po savaitės pilvo negalavimų paprastai linksmas šuo atrodo prislėgtas ir nė per žingsnį nuo jūsų nesitraukia.
 
-Tai ne sutapimas. Žarnynas ir smegenys nuolat kalbasi. Šiandien sužinosite, kaip jie bendrauja ir ką galite padaryti, kad palaikytumėte abu.
+Tai ne sutapimas. Žarnynas ir smegenys nuolat keičiasi signalais. Šiandien pažiūrėsime, kaip tai vyksta ir kuo galite padėti tiek žarnynui, tiek smegenims.
 
 **Šioje pamokoje:**
 
@@ -7796,13 +7796,13 @@ Tai ne sutapimas. Žarnynas ir smegenys nuolat kalbasi. Šiandien sužinosite, k
 
 **Užduotis:** Pradėkite 7 dienų nuotaikos ir maisto dienoraštį.
 
-81. Užsirašykite valgius ir skanėstus.
+81. Užrašykite, ką šuo ėdė ir kokių skanėstų gavo.
 
-82. Įvertinkite išmatas (1 pamoka) ir nuotaiką nuo 1 (labai įtempęs) iki 5 (labai atsipalaidavęs).
+82. Įvertinkite išmatas, kaip mokėtės 1 pamokoje. Tada įvertinkite šuns nuotaiką nuo 1 (labai įsitempęs) iki 5 (visiškai atsipalaidavęs).
 
-83. Užsirašykite stresinius įvykius.
+83. Pasižymėkite, kas šuniui sukėlė stresą.
 
-84. Po 7 dienų ieškokite dėsningumų ir, jei reikia, parodykite veterinarui ar dresuotojui.
+84. Po 7 dienų peržiūrėkite įrašus. Ar pastebite, kas kartojasi? Jei reikia, parodykite užrašus veterinarui ar dresuotojui.
 
 #### 7 ekranas · Giliau — Skaidulos ir ramybė
 
@@ -7826,7 +7826,7 @@ Kai žarnyno mikroorganizmai fermentuoja skaidulas, jie gamina trumposios grandi
 
 - Stresas veikia virškinimą; žarnyno sveikata gali veikti nuotaiką.
 
-- Rutina, skaidulos ir ramios veiklos palaiko abu.
+- Pastovi dienotvarkė, skaidulos ir rami veikla padeda pasirūpinti ir žarnynu, ir smegenimis.
 
 #### 9 ekranas · Pasiekimas
 
@@ -7836,7 +7836,7 @@ Kai žarnyno mikroorganizmai fermentuoja skaidulas, jie gamina trumposios grandi
 
 **Sveikinimas:** Matote savo šunį vientisai — kūną ir protą. Toliau: kaip valgymą paversti smegenų darbu.
 
-### 19 pamoka — Šėrimas kaip smegenų darbas
+### 19 pamoka — Kaip šėrimą paversti užduotimi šuns protui?
 
 Apie 7 minutes. Veterinaro peržiūra: standartinė.
 
@@ -7844,9 +7844,9 @@ Apie 7 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Vakarienė per 30 sekundžių
 
-Padedate dubenėlį. Atsisukate išplauti puodelio. Kai atsigręžiate, dubenėlis švarutėlis, o šuo žiūri į jus, tarsi klaustų: „Ir viskas?“
+Padedate dubenėlį ir nusisukate išplauti puodelio. Kai atsigręžiate, dubenėlis jau tuščias. Šuo žiūri į jus, lyg klaustų: „Ir viskas?“
 
-Laukiniai šunys valandas praleidžia ieškodami, vydamiesi ir užsidirbdami maistą. Mūsų šunys jį gauna per kelias sekundes. Lieka daug proto jėgų ir energijos, kurioms nėra kur dingti.
+Laukiniai šunys valandų valandas ieško grobio, jį vejasi ir gaudo. Mūsų šunims maistas patiekiamas per kelias sekundes. O kur tada dėti energiją? Kuo užimti protą?
 
 Šiandien išmoksite valgymo laiką paversti užsiėmimu, kuris ramina, tenkina ir gerai nuvargina.
 
@@ -7856,7 +7856,7 @@ Laukiniai šunys valandas praleidžia ieškodami, vydamiesi ir užsidirbdami mai
 
 - Laižymo kilimėliai, KONG, uostymo kilimėliai ir lėto ėdimo dubenėliai
 
-- Kaip juos pritaikyti bet kuriam maitinimo būdui
+- Kaip juos pritaikyti, kad ir kokį šėrimo būdą pasirinkote
 
 - Higiena ir sauga
 
@@ -8008,9 +8008,9 @@ Apie 10 minučių. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Kuriame kūną nuo nulio
 
-Per pirmuosius metus šuniukas gali užaugti daug kartų sunkesnis nei gimė. Kiekvienas kaulas, raumuo, dantis ir nervas kuriamas iš to, kas patenka į dubenėlį.
+Per pirmuosius metus šuniuko svoris gali padidėti daug kartų. Iš medžiagų, kurias jis gauna su maistu, formuojasi kiekvienas kaulas, raumuo, dantis ir nervas.
 
-Šių metų klaidos gali likti visam gyvenimui, ypač didelėms veislėms. Gera žinia: taisyklės aiškios, ir šiandien jas išmoksite.
+Pirmaisiais metais padarytų mitybos klaidų pasekmės gali likti visam gyvenimui. Tai ypač svarbu didelių veislių šuniukams. Laimei, pagrindinės taisyklės aiškios. Šiandien jas kartu aptarsime.
 
 **Šioje pamokoje:**
 
@@ -8112,13 +8112,13 @@ Per pirmuosius metus šuniukas gali užaugti daug kartų sunkesnis nei gimė. Ki
 
 **Užduotis:** Pradėkite augimo sekimą kas savaitę.
 
-85. Pasverkite šuniuką (laikydami jį ant buitinių svarstyklių ir atimdami savo svorį, arba ant kūdikių svarstyklių).
+85. Pasisverkite su šuniuku ant rankų ir atimkite savo svorį. Šuniuką galite pasverti ir kūdikių svarstyklėmis.
 
-86. Patikrinkite kūno būklę: šonkauliai lengvai čiuopiami, matomas liemuo (15 pamoka).
+86. Įvertinkite kūno būklę. Šonkaulius turėtumėte lengvai apčiuopti, o liemenį – matyti (15 pamoka).
 
 87. Svorį ir nuotrauką išsaugokite programėlėje.
 
-88. Kartokite kas savaitę ir grafiką parodykite veterinarui.
+88. Kartokite kas savaitę. Svorio grafiką parodykite veterinarui.
 
 Namuose nėra šuniuko? Išsaugokite šią pamoką ateičiai arba pasidalykite su draugu, kuris jį turi.
 
@@ -8128,9 +8128,9 @@ Namuose nėra šuniuko? Išsaugokite šią pamoką ateičiai arba pasidalykite s
 
 - **Vidutinės veislės** baigia augti apie 12 mėn.
 
-- **Didelės ir milziniškos veislės** auga iki 15–24 mėn. Jos dažnai ilgiau lieka ant didelių veislių šuniukų maisto.
+- **Didelių ir milžiniškų veislių šuniukai** auga iki 15–24 mėn. Todėl juos dažnai tenka ilgiau šerti didelių veislių šuniukams skirtu maistu.
 
-Kada pereiti prie suaugusiųjų maisto, paklauskite veterinaro. Ir per ankstyvas, ir per vėlyvas perėjimas turi trūkumų.
+Paklauskite veterinaro, kada pradėti šerti suaugusiems šunims skirtu maistu. Svarbu maisto nepakeisti nei per anksti, nei per vėlai.
 
 #### 8 ekranas · Veterinaro patikra ir šiandienos praktika
 
@@ -8162,7 +8162,7 @@ Kada pereiti prie suaugusiųjų maisto, paklauskite veterinaro. Ir per ankstyvas
 
 **Sveikinimas:** Du trečdaliai baigti! Mokate kurti stiprų kūną nuo pirmos dienos. Toliau: rūpinimasis šunimi auksiniais jo metais.
 
-### 21 pamoka — Senyvi šunys
+### 21 pamoka — Vyresnių šunų mityba ir priežiūra
 
 Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
@@ -8170,9 +8170,9 @@ Apie 9 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Žilo snukio metai
 
-Snukis žyla. Pasivaikščiojimai šiek tiek trumpesni, snaudimai šiek tiek ilgesni. Šuo vis dar pasitinka jus prie durų, tik keliomis sekundėmis vėliau nei anksčiau.
+Snukutis žyla. Pasivaikščiojimai trumpėja, o popiečio miegas ilgėja. Šuo vis dar pasitinka jus prie durų, tik keliomis sekundėmis vėliau.
 
-Senyvi metai gali būti vieni gražiausių. Su tinkamu maistu, priežiūra ir dėmesiu daugelis šunų išlieka žvals ir jaučiasi gerai iki gilios senatvės. Šiandien sužinosite, kaip keičiasi poreikiai ir ką stebėti.
+Metai su vyresniu šunimi gali būti vieni gražiausių. Tinkamai šeriami ir prižiūrimi šunys dažnai išlieka žvalūs ir gerai jaučiasi iki gilios senatvės. Šiandien aptarsime, kaip keičiasi jų poreikiai ir ką verta stebėti.
 
 **Šioje pamokoje:**
 
@@ -8186,7 +8186,7 @@ Senyvi metai gali būti vieni gražiausių. Su tinkamu maistu, priežiūra ir d�
 
 #### 2 ekranas · Skaityk — Mokslas paprastai
 
-**Kada „senjoras“?** Maždaug paskutinį tikėtinos gyvenimo trukmės ketvirtį: apie 7–8 metus didelėms ir milziniškoms veislėms, 9–11 vidutinėms ir mažoms, bet kiekvienas šuo skirtingas.
+**Kada šuo tampa senjoru?** Paprastai tada, kai jam lieka maždaug ketvirtadalis numatomos gyvenimo trukmės. Didelių ir milžiniškų veislių šunims tuo metu būna apie 7–8 metus, vidutinių ir mažų – 9–11 metų. Kiekvienas šuo sensta savo tempu.
 
 **Kaip keičiasi poreikiai:**
 
@@ -8338,9 +8338,9 @@ Apie 9 minutes. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Ėda už visą vadą
 
-Ji tylesnė nei įprastai, pilvas apvalėja, o skalbinių krepšyje ji pradeda sukti lizdą. Ateina šuniukai.
+Kalė tylesnė nei įprastai. Pilvas apvalėja, o skalbinių krepšyje ji jau suka guolį. Netrukus sulauksite šuniukų.
 
-Nėštumas ir žindymas — reikliausi laikotarpiai šuns gyvenime. Žindančiai kalei gali prireikti dviejų–keturių kartų daugiau energijos nei įprastai. Teisingai šerdami palaikote ją ir kiekvieną šuniuką. Suklysti galima ir su gerais ketinimais — kai kurios idėjos gali būti pavojingos.
+Daugiausia jėgų kalei reikia laukiantis šuniukų ir juos žindant. Žindančiai kalei gali prireikti nuo dviejų iki keturių kartų daugiau energijos nei įprastai. Tinkamai ją šerdami rūpinatės ir ja, ir kiekvienu šuniuku. Kai kurie iš pažiūros geri sumanymai gali būti pavojingi.
 
 **Šioje pamokoje:**
 
@@ -8348,7 +8348,7 @@ Nėštumas ir žindymas — reikliausi laikotarpiai šuns gyvenime. Žindančiai
 
 - Kodėl papildomas kalcis nėštumo metu rizikingas
 
-- Ką ir kaip dažnai šerti
+- Kuo ir kaip dažnai šerti kalę
 
 - Pavojaus ženklai, kai veterinaro reikia nedelsiant
 
@@ -8475,7 +8475,7 @@ Jei jūsų kalė vaikinga: pasverkite ją šiandien, pažymėkite nėštumo sava
 
 **Sveikinimas:** Žinote, kaip saugiai palaikyti motiną ir jos vadą. Toliau: šėrimas atsigaunant po operacijos.
 
-### 23 pamoka — Atsigavimas po operacijos
+### 23 pamoka — Kaip prižiūrėti šunį po operacijos?
 
 Apie 8 minutes. Veterinaro peržiūra: kritinė.
 
@@ -8483,9 +8483,9 @@ Apie 8 minutes. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Namo iš veterinarijos klinikos su apykakle
 
-Po operacijos parsivežate šunį namo. Jis mieguistas, šiek tiek svyruoja, dėvi apsauginę apykaklę ir žiūri į jus taip, lyg būtumėte jį išdavę. Norite viską daryti teisingai.
+Po operacijos parsivežate šunį namo. Jis dar mieguistas, eidamas truputį svyruoja. Iš po apsauginės apykaklės žvelgia į jus taip, lyg būtumėte jį išdavę. Kaip norisi viskuo tinkamai pasirūpinti!
 
-Poilsis, veterinaro nurodymai ir tinkamas maistas padeda organizmui gyti. Šiandien sužinosite, kaip šerti ir prižiūrėti sveikstantį šunį ir kokie įspėjamieji ženklai reiškia skambutį veterinarui.
+Šuniui sveikti padeda poilsis, tinkamas maistas ir tai, kad laikotės veterinaro nurodymų. Šiandien aptarsime, kaip šerti ir prižiūrėti sveikstantį šunį. Taip pat sužinosite, kokius požymius pastebėjus reikia skambinti veterinarui.
 
 **Šioje pamokoje:**
 
@@ -8507,11 +8507,11 @@ Poilsis, veterinaro nurodymai ir tinkamas maistas padeda organizmui gyti. Šiand
 
 - **Cinko, vitamino A ir vitamino C** odai ir žaizdoms gyti (paprastai juos padengia visavertis racionas).
 
-- **Omega-3** (EPR ir DHR) tiriamos dėl sveiko uždegimo atsako palaikymo.
+- **Omega-3 riebalų rūgštys** (EPR ir DHR) tiriamos siekiant išsiaiškinti, ar jos padeda palaikyti normalią uždegiminę reakciją.
 
 - **Vandens** kiekvienam organizmo procesui.
 
-**Visada pirmiausia laikykitės veterinaro išrašymo nurodymų.** Po kai kurių operacijų (pvz., skrandžio ar žarnyno, sergant pankreatitu) veterinaras paskirs konkretų racioną ir šėrimo grafiką.
+**Pirmiausia visada laikykitės nurodymų, kuriuos veterinaras davė išleisdamas šunį namo.** Po kai kurių operacijų, pavyzdžiui, skrandžio ar žarnyno, taip pat sergant pankreatitu, veterinaras paskirs konkretų maistą ir nurodys, kada šerti šunį.
 
 #### 3 ekranas · Klausyk — Pirmosios dvi dienos
 
@@ -8633,9 +8633,9 @@ Apie 10 minučių. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Žodis, kurio niekas nenori išgirsti
 
-Tai gali būti guzas, aptiktas glostant, ar tyrimo rezultatas veterinaro ekrane. Vėžys senyviems šunims dažnas, o kai jis ateina, šeimininkai dažnai užduoda vieną klausimą: *kuo šerti?*
+Kartais glostydami šunį užčiuopiate guzelį. Kartais pirmąją žinią išgirstate, kai veterinaras parodo tyrimų rezultatus. Vyresni šunys vėžiu serga dažnai. Išgirdus diagnozę, daugeliui šeimininkų kyla klausimas: *kuo dabar šerti šunį?*
 
-Internete pilna garsų atsakymų: nuo „cukrus maitina vėžį“ iki „šis racionas jį išgydo“. Tiesa tylesnė ir naudingesnė. Šiandien sužinosite, ką iš tiesų sako įrodymai, kad galėtumėte ramiai ir pagrįstai rinktis kartu su veterinaru.
+Internete apstu kategoriškų teiginių – nuo „cukrus maitina vėžį“ iki „šis racionas jį išgydo“. Pasikalbėkime apie tai, ką iš tiesų rodo tyrimai. Taip bus lengviau ramiai apsvarstyti galimybes ir kartu su veterinaru priimti pagrįstą sprendimą.
 
 **Šioje pamokoje:**
 
@@ -8643,7 +8643,7 @@ Internete pilna garsų atsakymų: nuo „cukrus maitina vėžį“ iki „šis r
 
 - Tyrimai apie mitybą ir vėžį šunims
 
-- Ką gera mityba gali padaryti sergant vėžiu
+- Kuo tinkama mityba gali padėti vėžiu sergančiam šuniui
 
 - Klausimai veterinarui
 
@@ -8653,7 +8653,7 @@ Internete pilna garsų atsakymų: nuo „cukrus maitina vėžį“ iki „šis r
 
 **Ką rodo įrodymai:**
 
-- Vėžio ląstelės gali naudoti ir kitą kurą, įskaitant riebalus ir kai kurias aminorūgštis.
+- Vėžio ląstelės energijos gali gauti ir iš kitų šaltinių, įskaitant riebalus ir kai kurias aminorūgštis.
 
 - Organizmas išlaiko stabilų cukraus kiekį kraujyje net su labai mažai angliavandenių turinčiu racionu, gamindamas savą gliukozę.
 
@@ -8759,7 +8759,7 @@ Kai kurie papildai gali sąveikauti su vėžio gydymu. Pavyzdžiui, didžiosios 
 
 **Svarbiausia:**
 
-- Joks racionas vėžio neišgydo; saugokitės tai teigiančiųjų.
+- Joks maistas vėžio neišgydo. Būkite atsargūs, jei kas nors žada priešingai.
 
 - Gera mityba padeda išlaikyti svorį, raumenis ir gyvenimo kokybę.
 
@@ -8773,7 +8773,7 @@ Kai kurie papildai gali sąveikauti su vėžio gydymu. Pavyzdžiui, didžiosios 
 
 **Sveikinimas:** Pasirinkote sąžiningumą, o ne šūkį — tai dovana jūsų šuniui. Toliau: kasdieniai žingsniai sveikesniems namams.
 
-### 25 pamoka — Vėžį vertinantis šėrimas ir toksinų auditas
+### 25 pamoka — Mityba, vėžio rizika ir kenksmingos medžiagos namuose
 
 Apie 9 minutes. Veterinaro peržiūra: kritinė.
 
@@ -8781,9 +8781,9 @@ Apie 9 minutes. Veterinaro peržiūra: kritinė.
 
 **Antraštė:** Sveikesni namai, po vieną lentyną
 
-Jūsų šuns nosis — vos per sprindį nuo grindų. Po pasivaikščiojimo vejoje jis laižo letenas, geria iš balų ir guli ant ką tik išvalytų kilimų. Jo pasaulis žemesnis, artimesnis ir tiesioginis nei mūsų.
+Šuns nosis – vos per sprindį nuo grindų. Šuo laksto po veją, paskui laižo letenas, geria iš balų, gulasi ant ką tik išvalyto kilimo. Pagalvokite, su kuo jis kasdien susiliečia iš taip arti.
 
-Jokių namų negalima padaryti visiškai be rizikos, o daugumos vėžių priežasties daug, įskaitant genus ir amžių. Bet yra protingi, nebrangūs žingsniai, mažinantys kai kurių žinomų rizikų poveikį. Šiandien sužinosite juos ir produktus, apie kuriuos yra įdomių ankstyvųjų tyrimų.
+Visiškai išvengti rizikos namuose neįmanoma. Dauguma vėžio formų išsivysto dėl daugelio veiksnių, tarp jų – paveldimumas ir amžius. Vis dėlto kai kurių žinomų rizikos veiksnių poveikį galite sumažinti paprastai ir nebrangiai. Šiandien aptarsime, kaip tai padaryti. Taip pat apžvelgsime, ką apie kai kuriuos maisto produktus rodo pirmieji tyrimai.
 
 **Šioje pamokoje:**
 
@@ -8791,7 +8791,7 @@ Jokių namų negalima padaryti visiškai be rizikos, o daugumos vėžių prieža
 
 - Tiriami produktai: omega-3, brokolių daigai, turkey tail
 
-- Praktiškas namų toksinų auditas
+- Kaip namuose pastebėti galimus kenksmingų medžiagų šaltinius
 
 - Kaip išlaikyti perspektyvą
 
@@ -8897,13 +8897,13 @@ Jokių namų negalima padaryti visiškai be rizikos, o daugumos vėžių prieža
 
 **Užduotis:** Atlikite namų toksinų auditą.
 
-89. Apeikite kambarį po kambario, paskui sodą.
+89. Apžiūrėkite kiekvieną kambarį, paskui apeikite sodą.
 
-90. Kiekvienoje srityje užrašykite po vieną pokytį (naudokite lauko tekstą).
+90. Prie kiekvienos srities užrašykite po vieną dalyką, kurį galėtumėte pakeisti (remkitės įrašo laukelyje pateiktu tekstu).
 
-91. Išsirinkite du lengviausius ir įgyvendinkite juos šią savaitę.
+91. Šią savaitę imkitės dviejų lengviausiai įgyvendinamų pokyčių.
 
-92. Išsaugokite auditą programėlėje.
+92. Patikros rezultatus išsaugokite programėlėje.
 
 #### 7 ekranas · Giliau — Kaip išlaikyti perspektyvą
 
@@ -8927,9 +8927,9 @@ Vėžys šunims dažnas daugiausia todėl, kad šunys gyvena ilgiau nei bet kada
 
 **Svarbiausia:**
 
-- Kai kurie poveikiai (dūmai, kai kurie vejų chemikalai, saulė) siejami su vėžio rizika.
+- Kai kuriuose tyrimuose dūmų, tam tikrų vejos priežiūros priemonių ir saulės poveikis siejamas su vėžio rizika.
 
-- Keli produktai turi ankstyvų tyrimų; nė vienas negydo vėžio.
+- Kai kurie maisto produktai dar tik pradėti tirti. Nė vienas iš jų vėžio negydo.
 
 - Svarbūs maži pokyčiai namuose ir reguliarios veterinaro patikros.
 
@@ -8949,9 +8949,9 @@ Apie 8 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Kodėl viena baisi akimirka gali trukti kelias dienas
 
-Šeštadienį per pasivaikščiojimą didelis šuo šoko ant jūsų šuns. Niekas nenukentėjo. Bet sekmadienį jūsų šuo lojo ant kaimyno, pirmadienį suurzė ant svečio, o antradienį vakare niekaip negalėjo nurimti.
+Šeštadienį per pasivaikščiojimą ant jūsų šuns šoko didelis šuo. Niekas nenukentėjo. Vis dėlto sekmadienį jūsų šuo aplojo kaimyną, pirmadienį suurzgė ant svečio, o antradienio vakarą niekaip negalėjo nurimti.
 
-Tai gali atrodyti nepanašu į jį. Bet taip nėra. Gali būti, kad šuo vis dar „joja“ streso hormonų bangą nuo šeštadienio. Šiandien sužinosite, kaip tai veikia ir kaip padėti jam nurimti.
+Svarstote, kas nutiko? Juk paprastai jūsų šuo taip nesielgia. Gali būti, kad jį vis dar veikia per šeštadienio išgąstį išsiskyrę streso hormonai. Šiandien paaiškinsiu, kaip jie veikia ir kaip galite padėti šuniui nurimti.
 
 **Šioje pamokoje:**
 
@@ -9103,9 +9103,9 @@ Apie 8 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Jie mokosi visada, net kai jūs nemokote
 
-Jūsų šuo atpažįsta jūsų automobilio garsą iš trijų gatvių. Žino, kad raktų žvėgesys reiškia pasivaikščiojimą, o atsidarantis šaldytuvas vertas dėmesio. Niekas jo to sąmoningai nemokė.
+Jūsų šuo atpažįsta jūsų automobilio garsą net už trijų gatvių. Išgirdęs raktų žvangėjimą, jau tikisi pasivaikščiojimo. O kai atidarote šaldytuvą, tuoj pat suklūsta. Niekas jo to specialiai nemokė.
 
-Šunys mokosi nuolat. Supratus, kaip, galite išmokyti bet ko maloniau ir greičiau, o šuniui tai patiks.
+Šunys mokosi nuolat. Kai suprasite, kaip jie mokosi, galėsite mokyti greičiau ir švelniau. O šuniui bus smagu.
 
 **Šioje pamokoje:**
 
@@ -9207,9 +9207,9 @@ Jūsų šuo atpažįsta jūsų automobilio garsą iš trijų gatvių. Žino, kad
 
 93. Padėkite ant grindų du skirtingus, saugius daiktus nedideliu atstumu (pvz., laižymo kilimėlį su maistu ir mėgstamą žaislą arba du skirtingus kramtukus).
 
-94. Leiskite šuniui laisvai rinktis. Nenukreipkite.
+94. Leiskite šuniui pasirinkti pačiam. Nieko jam nesufleruokite.
 
-95. Užsirašykite, ką jis pasirinko ir kaip su tuo žaidė.
+95. Užrašykite, ką šuo pasirinko ir kaip žaidė.
 
 96. Kelias dienas kartokite su kitomis poromis. Sužinosite šuns pomėgius, o jam patiks turėti savo nuomonę.
 
@@ -9247,7 +9247,7 @@ Skausmas, klausos ar regėjimo praradimas ir kai kurios ligos gali atrodyti kaip
 
 **Sveikinimas:** Dabar kalbate jūsų šuns mokymosi kalba. Toliau: smegenis maitinančios medžiagos.
 
-### 28 pamoka — Smegenų maitinimas
+### 28 pamoka — Mityba ir smegenų sveikata
 
 Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
@@ -9255,9 +9255,9 @@ Apie 8 minutes. Veterinaro peržiūra: aukšta.
 
 **Antraštė:** Aiškus protas visam gyvenimui
 
-Jūsų senyvas šuo stovi koridoriuje ir spokso į sieną. Arba laukia prie durų vyrių pusės. Arba naktimis vaikšto pirmyn atgal, nors anksčiau miegodavo iki ryto.
+Vyresnis šuo sustoja koridoriuje ir ilgai žiūri į sieną. Prie durų laukia toje pusėje, kur vyriai. O gal naktimis vaikštinėja pirmyn ir atgal, nors anksčiau ramiai išmiegodavo iki ryto?
 
-Smegenys sensta, kaip ir sąnariai. Kai kurie pokyčiai normalūs; kiti gali būti šunų kognityvinė disfunkcija — būklė, kai kuriais atvejais panaši į žmonių demenciją. Maistas ir gyvenimo būdas gali atlikti palaikomąjį vaidmenį. Šiandien sužinosite kaip.
+Smegenys sensta, kaip ir sąnariai. Kai kurie pokyčiai įprasti. Kiti gali rodyti šunų kognityvinę disfunkciją. Ši būklė kai kuriais atžvilgiais primena žmonių demenciją. Šiandien aptarsime, kaip mityba ir kasdieniai įpročiai gali padėti palaikyti smegenų veiklą.
 
 **Šioje pamokoje:**
 
@@ -9383,7 +9383,7 @@ Kokosų aliejus ir VGT turi daug riebalų ir kalorijų; prieš juos pridėdami p
 
 **Svarbiausia:**
 
-- DHR ir EPR, VGT ir antioksidantai tiriami smegenų palaikymui.
+- Mokslininkai tiria, ar DHR ir EPR, VGT ir antioksidantai padeda palaikyti smegenų veiklą.
 
 - Maistas geriausiai veikia kartu su protiniu užimtumu.
 
@@ -9397,7 +9397,7 @@ Kokosų aliejus ir VGT turi daug riebalų ir kalorijų; prieš juos pridėdami p
 
 **Sveikinimas:** Beveik baigta! Maitinate ir kūną, ir protą. Toliau: gudrūs šeimininkų triukai.
 
-### 29 pamoka — Gudrūs šeimininkų triukai
+### 29 pamoka — Kasdieniai patyrusių šeimininkų patarimai
 
 Apie 7 minutes. Veterinaro peržiūra: standartinė.
 
@@ -9405,9 +9405,9 @@ Apie 7 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Maži triukai, didelis skirtumas
 
-Geriausi šunų šeimininkai — ne tie, kurie turi daugiausia laiko ar pinigų. Tai tie, kurie turi geras mažas sistemas: šaldiklyje paruoštą užšaldytą KONG, rankšluostį prie durų, savaitei padalytą maistą.
+Norint gerai pasirūpinti šunimi, nebūtina turėti daug laiko ar pinigų. Kartais labiausiai padeda smulkūs įpročiai. Šaldiklyje laukia užšaldytas KONG žaislas, prie durų – rankšluostis, o maistas jau suskirstytas porcijomis visai savaitei.
 
-Šiandien — lengvesnė pamoka: praktiški patyrusių šeimininkų triukai, kurie taupo laiką, padeda išlaikyti šunį sveikesnį ir palengvina gyvenimą.
+Šiandien jūsų laukia lengvesnė pamoka. Pasidalysiu patyrusių šeimininkų gudrybėmis, kurios taupo laiką, palengvina kasdienybę ir padeda rūpintis šuns sveikata.
 
 **Šioje pamokoje:**
 
@@ -9525,11 +9525,11 @@ Geriausi šunų šeimininkai — ne tie, kurie turi daugiausia laiko ar pinigų.
 
 97. Pasirinkite tris.
 
-98. Šiandien pradėkite lengviausią.
+98. Šiandien išbandykite tai, kas atrodo lengviausia.
 
-99. Programėlėje pažymėkite kiekvieną, kai pradedate.
+99. Kaskart išbandę naują gudrybę, pažymėkite ją programėlėje.
 
-100. Savaitės pabaigoje pasilikite tuos, kurie pasiteisino.
+100. Savaitės pabaigoje atsirinkite gudrybes, kurios jums pasiteisino.
 
 #### 7 ekranas · Giliau — Triukai, kurių reikia vengti
 
@@ -9575,7 +9575,7 @@ Jei triukas skamba per lengvai ar per „natūraliai“, kad būtų rizikingas, 
 
 **Sveikinimas:** Liko viena pamoka! Toliau: paprasti trijų ingredientų užkandžiai, kuriuos galite pasigaminti namuose.
 
-### 30 pamoka — Trijų ingredientų užkandžių receptai
+### 30 pamoka — Skanėstai iš trijų ingredientų
 
 Apie 8 minutes. Veterinaro peržiūra: standartinė.
 
@@ -9583,9 +9583,9 @@ Apie 8 minutes. Veterinaro peržiūra: standartinė.
 
 **Antraštė:** Pagaminta su meile, paprastai
 
-Yra kažkas ypatingo, kai skanėstą pagaminate savo rankomis. Šuo sėdi virtuvės tarpdury, nosis dirba visu pajėgumu, o kvapas sklinda po namus.
+Smagu patiems pagaminti šuniui skanėstą. Kvapas pasklinda po visus namus, o šuo jau sėdi virtuvės tarpduryje ir ištempęs nosį uodžia orą.
 
-Naminiai užkandžiai neturi būti sudėtingi. Trys ingredientai, kelios minutės, ir tiksliai žinote, kas viduje. Šiandien, paskutinėje pamokoje, švenčiame: paprasti receptai kiekvienam maitinimo būdui.
+Naminiams skanėstams kartais pakanka trijų ingredientų ir kelių minučių. Ir jūs tiksliai žinote, ką šuo ėda. Paskutinę mūsų pamoką kviečiu atšvęsti kartu. Paruošiau paprastų receptų, kad ir kokį šėrimo būdą esate pasirinkę.
 
 **Šioje pamokoje:**
 
@@ -9719,9 +9719,9 @@ Baigėte 30 pamokų. Štai kaip išlaikyti tempą:
 
 **Svarbiausia:**
 
-- Paprasti trijų ingredientų skanėstai lengvi ir saugūs.
+- Iš trijų ingredientų paprasta paruošti saugių skanėstų.
 
-- Gabalėliai maži, laikantis 10 % taisyklės.
+- Duokite mažus gabalėlius ir laikykitės 10 % taisyklės.
 
 - Niekada nenaudokite nuodingų ingredientų, pvz., ksilitolio, svogūnų ar razinų.
 
