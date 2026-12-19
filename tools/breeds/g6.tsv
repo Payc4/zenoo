@@ -1,4 +1,4 @@
-bloodhound	Bloodhound (St. Hubert Hound)	Šv. Huberto šuo (bladhaundas)	Бладгаунд (собака святого Губерта)	Posokowiec św. Huberta (bloodhound)	36	54	4	be	tracker	bloodhound,saint hubert
+bloodhound	Bloodhound (St. Hubert Hound)	Bladhaundas	Бладгаунд (собака святого Губерта)	Posokowiec św. Huberta (bloodhound)	36	54	4	be	tracker	bloodhound,saint hubert
 brazilian-tracker	Brazilian Tracker	Brazilų pėdsekys	Бразильський слідопит	Rastreador brasileiro	23	29	4	br	largehound
 billy	Billy	Bilis	Біллі	Billy	25	32	5	fr	largehound
 french-tricolour	French Tricolour Hound	Prancūzų trispalvis skalikas	Французька триколірна гонча	Gończy francuski trójbarwny	27	33	5	fr	largehound
@@ -56,10 +56,10 @@ basset-fauve	Basset Fauve de Bretagne	Bretanės rusvasis basetas	Рудий бр
 basset-bleu	Basset Bleu de Gascogne	Mėlynasis Gaskonės basetas	Блакитний гасконський басет	Basset gaskoński	16	20	3	fr	packhound
 gbgv	Grand Basset Griffon Vendéen	Didysis Vandėjos basetas grifonas	Великий вандейський басет-грифон	Duży basset gryfon vendeeński	18	20	4	fr	packhound
 basset-artesien	Basset Artésien Normand	Artua-Normandijos basetas	Нормандсько-артуазький басет	Basset artezyjsko-normandzki	14	17	3	fr	packhound
-pbgv	Petit Basset Griffon Vendéen	Mažasis Vandėjos basetas grifonas	Малий вандейський басет-грифон	Mały basset gryfon vendeeński	14	18	4	fr	packhound	pbgv
+pbgv	Petit Basset Griffon Vendéen	Vandėjos mažasis basetas grifonas	Малий вандейський басет-грифон	Mały basset gryfon vendeeński	14	18	4	fr	packhound	pbgv
 german-hound	German Hound (Deutsche Bracke)	Vokiečių skalikas	Німецька гонча (дойче бракке)	Gończy niemiecki	16	18	4	de	packhound	bracke
 westphalian-dachsbracke	Westphalian Dachsbracke	Vestfalijos taksinis skalikas	Вестфальська таксоподібна гонча	Westfalski krótkonożny gończy	13	18	4	de	packhound
-basset-hound	Basset Hound	Baseto skalikas	Басет-гаунд	Basset hound	20	29	2	gb	packhound	basset
+basset-hound	Basset Hound	Basethaundas	Басет-гаунд	Basset hound	20	29	2	gb	packhound	basset
 drever	Drever	Dreveris	Древер	Drever	14	16	4	se	packhound
 small-swiss-hound	Small Swiss Hound	Mažasis šveicarų skalikas	Малий швейцарський гончак	Mały gończy szwajcarski	12	18	4	ch	packhound	niederlaufhund
 alpine-dachsbracke	Alpine Dachsbracke	Alpių taksinis skalikas	Альпійська таксоподібна гонча	Alpejski gończy krótkonożny	15	18	4	at	tracker
