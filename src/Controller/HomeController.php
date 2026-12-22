@@ -187,13 +187,13 @@ class HomeController extends AbstractController
         }
 
         return $common + [
-            'badge' => $offer['badge'] ? $t('Special offer') : null,
-            'text' => $t('Your recommendations, daily plan and lessons open with the free month.'),
+            'badge' => $t('%days% days free', ['%days%' => $days]),
+            'text' => $t('Your recommendations, daily plan and lessons open with the free trial.'),
             'start' => $t('Start free trial'),
             'terms' => ($price !== null
                 ? $t('Free for %days% days, then %price% a month. Cancel any time in your account.', ['%days%' => $days, '%price%' => $price])
                 : $t('Free for %days% days, then a monthly plan. Cancel any time in your account.', ['%days%' => $days]))
-                . ' ' . $t('A card is needed to start; nothing is charged during the free month.'),
+                . ' ' . $t('A card is needed to start; nothing is charged during the free trial.'),
         ];
     }
 }

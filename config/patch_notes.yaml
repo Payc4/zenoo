@@ -1,5 +1,11 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-22'
+  title: '7-day free trial, and offers chosen by link'
+  items:
+    - 'A link now chooses the offer, with no redeploy: ?offer=deal is the first month at the coupon price (€9.99, then €19.99), ?offer=trial a 7-day free trial, then €19.99; ?offer=default goes back to the address’s own offer. The choice stays in the visitor’s browser for 90 days and works with ?usd.'
+    - 'app.myzenoo.com can have the 7-day trial by default (FREE_TRIAL_HOSTS); app.zenoo.lt keeps the deal. FREE_TRIAL_DAYS sets the length.'
+    - 'The trial pages, quiz card, front page, account page and messages now say “free trial” instead of “free month”, in all four languages, and the ribbon shows the number of free days.'
 - date: '2026-12-13'
   title: 'A photo for every breed'
   items:

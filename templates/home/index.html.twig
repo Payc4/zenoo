@@ -337,7 +337,7 @@
                 <a class="home-btn home-btn--sun" href="{{ path('app_quiz') }}">{{ 'Start the free check'|trans }}</a>
                 <p class="home-small">
                     {%- if mode == 'intro' -%}{{ '%intro% for the first month, then %price% a month. Cancel any time in your account.'|trans(price_vars) }}
-                    {%- elseif mode == 'trial' -%}{{ 'Free for %days% days, then %price% a month. A card is needed to start the free month, but nothing is charged during it. Cancel any time in your account.'|trans(price_vars) }}
+                    {%- elseif mode == 'trial' -%}{{ 'Free for %days% days, then %price% a month. A card is needed to start the free trial, but nothing is charged during it. Cancel any time in your account.'|trans(price_vars) }}
                     {%- else -%}{{ '%price% a month. Cancel any time in your account.'|trans(price_vars) }}{%- endif -%}
                 </p>
             </div>

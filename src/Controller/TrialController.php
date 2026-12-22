@@ -182,13 +182,13 @@ final class TrialController extends AbstractController
         }
         if ($this->getUser() !== $user) {
             if (!$mayLogIn) {
-                $this->addFlash('success', $this->translator->trans($this->subscriptions->hasIntroCoupon() ? 'Your ZENOO plan has started. Log in to open everything.' : 'Your free month has started. Log in to open everything.', [], null, $user->getLocale()));
+                $this->addFlash('success', $this->translator->trans($this->subscriptions->hasIntroCoupon() ? 'Your ZENOO plan has started. Log in to open everything.' : 'Your free trial has started. Log in to open everything.', [], null, $user->getLocale()));
                 return $this->redirectToRoute('app_login');
             }
             $security->login($user, LoginFormAuthenticator::class, 'main');
         }
         $request->setLocale($user->getLocale());
-        $this->addFlash('success', $this->translator->trans($this->subscriptions->hasIntroCoupon() ? 'Your ZENOO plan has started. Everything is open now.' : 'Your free month has started. Everything is open now.', [], null, $user->getLocale()));
+        $this->addFlash('success', $this->translator->trans($this->subscriptions->hasIntroCoupon() ? 'Your ZENOO plan has started. Everything is open now.' : 'Your free trial has started. Everything is open now.', [], null, $user->getLocale()));
 
         return $this->redirectToRoute('app_dashboard');
     }

@@ -31,6 +31,12 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  * what Stripe charges. A coupon with a fixed amount needs that amount in each currency it's used in
  * (Stripe: "Add currency"); without one, that currency simply pays the full price.
  *
+ * The free trial instead of the deal: a first plan starts with FREE_TRIAL_DAYS free days (default 7),
+ * then the full price. A link chooses it (?offer=trial, App\Payment\Offer), or the deal (?offer=deal),
+ * so a campaign can switch without a redeploy. Without a choice, the addresses in FREE_TRIAL_HOSTS
+ * (comma-separated, e.g. "app.myzenoo.com") have the free trial and the others the deal; with no
+ * coupon set at all, the free month (TRIAL_DAYS).
+ *
  * US dollars (a ?usd link, App\Payment\Currency): SUBSCRIPTION_PRICE_ID_USD, a USD Stripe Price, if
  * set; otherwise an inline monthly price of SUBSCRIPTION_PRICE_USD (default 9.99) on the same Stripe
  * product as the euro price. Like the euro price it is the final price, any tax included. A USD
@@ -58,6 +64,9 @@ final class Subscriptions
         // checkouts need a coupon made in dollars.
         #[Autowire('%env(default::SUBSCRIPTION_COUPON_ID_USD)%')] private readonly ?string $couponIdUsd = null,
         private readonly ?\Symfony\Contracts\Cache\CacheInterface $cache = null,
+        #[Autowire('%env(default::FREE_TRIAL_HOSTS)%')] private readonly ?string $freeTrialHosts = null,
+        #[Autowire('%env(default::FREE_TRIAL_DAYS)%')] private readonly ?string $freeTrialDays = null,
+        private readonly ?\Symfony\Component\HttpFoundation\RequestStack $requests = null,
     ) {
     }
 
@@ -83,10 +92,38 @@ final class Subscriptions
         return $price === null ? null : Currency::format($price, $currency, $locale);
     }
 
-    /** Whether an intro coupon is set (the deal replaces the free month). */
+    /** Whether the intro deal is on for this visit: a coupon is set and the visit doesn't have the free trial (the deal replaces it). */
     public function hasIntroCoupon(): bool
     {
-        return trim((string) $this->couponId) !== '';
+        return trim((string) $this->couponId) !== '' && !$this->isFreeTrial();
+    }
+
+    /** How many free days a first plan starts with: FREE_TRIAL_DAYS with the free trial, otherwise the free month. */
+    public function trialDays(): int
+    {
+        if (!$this->isFreeTrial()) {
+            return self::TRIAL_DAYS;
+        }
+        $days = (int) trim((string) $this->freeTrialDays);
+
+        return $days > 0 && $days <= 90 ? $days : 7;
+    }
+
+    /** Whether this visit has the free trial: its link chose it (?offer=trial), or it chose nothing and the address is one of FREE_TRIAL_HOSTS. */
+    private function isFreeTrial(): bool
+    {
+        $request = $this->requests?->getMainRequest();
+        $chosen = Offer::of($request);
+        if ($chosen !== null) {
+            return $chosen === Offer::TRIAL;
+        }
+        $host = strtolower((string) $request?->getHost());
+        if ($host === '') {
+            return false;
+        }
+        $hosts = array_filter(array_map(fn ($h) => strtolower(trim($h)), explode(',', (string) $this->freeTrialHosts)));
+
+        return \in_array($host, $hosts, true);
     }
 
     /** The first month's price with the coupon, in this currency; null when there's no deal in it. */
@@ -116,7 +153,7 @@ final class Subscriptions
 
     /**
      * Everything the pages say about the offer for this person:
-     * mode "intro" (first month at the coupon price), "trial" (a free month) or "paid" (full price now).
+     * mode "intro" (first month at the coupon price), "trial" (free days: trialDays()) or "paid" (full price now).
      *
      * @return array{mode: string, price: ?string, perDay: ?string, intro: ?string, introPerDay: ?string, days: int, next: \DateTimeImmutable, badge: bool}
      */
@@ -132,9 +169,9 @@ final class Subscriptions
             'perDay' => $this->perDayLabel($currency, $locale),
             'intro' => $intro === null ? null : Currency::format($intro, $currency, $locale),
             'introPerDay' => $intro === null ? null : Currency::format(round($intro / 30, 2), $currency, $locale),
-            'days' => self::TRIAL_DAYS,
+            'days' => $this->trialDays(),
             // When the full monthly price is first charged.
-            'next' => match ($mode) { 'intro' => $now->modify('+1 month'), 'trial' => $now->modify('+' . self::TRIAL_DAYS . ' days'), default => $now },
+            'next' => match ($mode) { 'intro' => $now->modify('+1 month'), 'trial' => $now->modify('+' . $this->trialDays() . ' days'), default => $now },
             'badge' => $this->showBadge(),
         ];
     }
@@ -220,7 +257,7 @@ final class Subscriptions
             'mode' => 'subscription',
             'line_items' => [$item],
             // The intro deal (coupon) replaces the free month; without a coupon, a first plan gets the free month.
-            'subscription_data' => ($this->hasIntroCoupon() || $this->trialUsed($user) ? [] : ['trial_period_days' => self::TRIAL_DAYS]) + ['metadata' => $metadata],
+            'subscription_data' => ($this->hasIntroCoupon() || $this->trialUsed($user) ? [] : ['trial_period_days' => $this->trialDays()]) + ['metadata' => $metadata],
             'payment_method_collection' => 'always',
             'metadata' => $metadata,
             'locale' => \in_array($locale, ['lt', 'pl', 'en'], true) ? $locale : 'auto',

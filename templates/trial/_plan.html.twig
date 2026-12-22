@@ -4,7 +4,7 @@
   <h2 id="{{ id }}-h">{{ dog ? 'Your plan for %dog%'|trans({'%dog%': dog.name}) : 'Your ZENOO plan'|trans }}</h2>
   <div class="plan-opt">
     {% if mode == 'intro' %}<p class="plan-opt__ribbon">{{ badge ? 'Black Friday: −50% first month'|trans : '−50% first month'|trans }}</p>
-    {% elseif mode == 'trial' %}<p class="plan-opt__ribbon">{{ badge ? 'Special offer'|trans : '%days% days free'|trans({'%days%': days}) }}</p>{% endif %}
+    {% elseif mode == 'trial' %}<p class="plan-opt__ribbon">{{ '%days% days free'|trans({'%days%': days}) }}</p>{% endif %}
     <div class="plan-opt__body">
       <span class="plan-opt__radio" aria-hidden="true"></span>
       <span class="plan-opt__name">
@@ -21,7 +21,7 @@
   <p class="plan-note">
     {% if mode == 'intro' %}{{ 'You pay %intro% today for the first month. From %date%, %price% a month.'|trans({'%intro%': intro, '%price%': price, '%date%': firstCharge}) }}
     {% elseif mode == 'paid' %}{{ price ? 'You pay %price% today, then every month.'|trans({'%price%': price}) : 'You pay monthly from today.'|trans }}
-    {% else %}{{ price ? 'Nothing to pay today. Your first payment of %price% is on %date%.'|trans({'%price%': price, '%date%': firstCharge}) : 'Nothing to pay during the free month.'|trans }}{% endif %}
+    {% else %}{{ price ? 'Nothing to pay today. Your first payment of %price% is on %date%.'|trans({'%price%': price, '%date%': firstCharge}) : 'Nothing to pay during the free trial.'|trans }}{% endif %}
   </p>
   <p class="plan-step">{{ 'No payment on this step, you will review and confirm next.'|trans }}</p>
   <form method="post" action="{{ path('app_trial_start') }}">

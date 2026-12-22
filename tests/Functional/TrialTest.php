@@ -21,6 +21,7 @@ final class TrialTest extends AppTestCase
         unset($_SERVER['SUBSCRIPTION_PRICE_EUR'], $_ENV['SUBSCRIPTION_PRICE_EUR'], $_SERVER['TRIAL_BADGE_UNTIL'], $_ENV['TRIAL_BADGE_UNTIL'], $_SERVER['PAYWALL'], $_ENV['PAYWALL']);
         unset($_SERVER['SUBSCRIPTION_TAX_RATE_ID'], $_ENV['SUBSCRIPTION_TAX_RATE_ID'], $_SERVER['STRIPE_AUTOMATIC_TAX'], $_ENV['STRIPE_AUTOMATIC_TAX']);
         unset($_SERVER['SUBSCRIPTION_PRICE_ID'], $_ENV['SUBSCRIPTION_PRICE_ID'], $_SERVER['SUBSCRIPTION_PRICE_ID_USD'], $_ENV['SUBSCRIPTION_PRICE_ID_USD']);
+        unset($_SERVER['FREE_TRIAL_HOSTS'], $_ENV['FREE_TRIAL_HOSTS'], $_SERVER['FREE_TRIAL_DAYS'], $_ENV['FREE_TRIAL_DAYS']);
         unset($_SERVER['SUBSCRIPTION_COUPON_ID'], $_ENV['SUBSCRIPTION_COUPON_ID'], $_SERVER['SUBSCRIPTION_COUPON_ID_USD'], $_ENV['SUBSCRIPTION_COUPON_ID_USD'], $_SERVER['SUBSCRIPTION_PRICE_USD'], $_ENV['SUBSCRIPTION_PRICE_USD']);
         parent::tearDown();
     }
@@ -65,7 +66,7 @@ final class TrialTest extends AppTestCase
         $this->assertSelectorTextContains('.trial-inside', 'Personal AI coach built with vets');
         $this->assertSelectorTextContains('.trial-inside', 'Interactive lessons on health and wellness');
         $this->assertSelectorTextContains('.trial-inside', 'Recommendations for a longer, healthier life');
-        $this->assertSelectorTextContains('.plan-opt__ribbon', 'Special offer');
+        $this->assertSelectorTextContains('.plan-opt__ribbon', '30 days free');
         $this->assertSelectorTextContains('.plan-opt', 'Then €9.99 a month');
         $this->assertSelectorTextContains('.plan-opt__price', '€0.33');
         $this->assertSelectorTextContains('.plan-note', 'Nothing to pay today. Your first payment of €9.99 is on '
@@ -109,11 +110,11 @@ final class TrialTest extends AppTestCase
         $this->assertResponseRedirects('/dashboard');
         $this->client->followRedirect();
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('body', 'Your free month has started');
+        $this->assertSelectorTextContains('body', 'Your free trial has started');
 
         // Account: the plan and Stripe's billing page.
         $crawler = $this->client->request('GET', '/account');
-        $this->assertSelectorTextContains('#plan', 'Free month until');
+        $this->assertSelectorTextContains('#plan', 'Free trial until');
         $this->client->submit($crawler->selectButton('Manage billing')->form());
         $this->assertResponseRedirects('https://billing.stripe.com/p/session/test_1');
     }
@@ -130,7 +131,7 @@ final class TrialTest extends AppTestCase
 
         unset($_SERVER['SUBSCRIPTION_COUPON_ID'], $_ENV['SUBSCRIPTION_COUPON_ID']);
         $this->client->request('GET', '/?lang=lt');
-        $this->assertSelectorTextContains('.home-hero__note', '30 dienų nemokamai, vėliau 19,99 € per mėnesį');
+        $this->assertSelectorTextContains('.home-hero__note', '30 d. nemokamai, vėliau 19,99 € per mėnesį');
     }
 
     /** Fresh from the quiz (no account yet): the full trial page for their dog, and Start goes to Stripe with the quiz token. */
@@ -232,7 +233,7 @@ final class TrialTest extends AppTestCase
         $this->client->request('GET', '/dashboard');
         $this->assertResponseRedirects('/trial');
         $this->client->followRedirect();
-        $this->assertSelectorTextContains('h1', 'Your free month has ended');
+        $this->assertSelectorTextContains('h1', 'Your free trial has ended');
     }
 
     public function testAdminsAndTheSwitchOff(): void
@@ -273,7 +274,7 @@ final class TrialTest extends AppTestCase
         $this->em->flush();
         $crawler = $this->client->request('GET', '/trial');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Your free month has ended');
+        $this->assertSelectorTextContains('h1', 'Your free trial has ended');
         $this->assertSelectorNotExists('.plan-opt__ribbon');
         $this->assertSelectorTextContains('.plan-note', 'You pay €9.99 today, then every month.');
         $this->assertSelectorTextNotContains('.trial', 'Free for');
@@ -429,7 +430,7 @@ final class TrialTest extends AppTestCase
         $this->assertSelectorTextContains('.plan-opt__price', '€0.33');
         $this->assertSelectorTextContains('.plan-note', 'You pay €9.99 today for the first month. From '
             . (new \IntlDateFormatter('en', \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format(new \DateTimeImmutable('+1 month')) . ', €19.99 a month.');
-        $this->assertSelectorTextNotContains('.trial', 'free month');
+        $this->assertSelectorTextNotContains('.trial', 'free trial');
         $this->assertSelectorTextNotContains('.trial', 'Free for');
 
         $this->client->submit($crawler->filter('form[action="/trial/start"]')->form());
@@ -488,5 +489,78 @@ final class TrialTest extends AppTestCase
         $this->assertSelectorTextContains('.trial-head__cta', 'Start my plan');
         $this->client->submit($crawler->filter('.trial-head__cta')->form());
         $this->assertArrayNotHasKey('discounts', $this->lastCheckout());
+    }
+
+    /** A link picks the offer (?offer=trial, ?offer=deal), and it stays for the visit after: no redeploy to switch a campaign. */
+    public function testALinkPicksTheOffer(): void
+    {
+        $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
+        $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $this->member();
+
+        // The 7-day free trial, then the full price.
+        $crawler = $this->client->request('GET', '/trial?offer=trial');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start free trial');
+        $this->assertSelectorTextContains('.plan-opt__ribbon', '7 days free');
+        $this->assertSelectorTextContains('.trial-head__terms', '7 days free');
+        $this->assertSelectorTextContains('.plan-note', (new \IntlDateFormatter('en', \IntlDateFormatter::LONG, \IntlDateFormatter::NONE))->format(new \DateTimeImmutable('+7 days')));
+        $this->assertSelectorTextNotContains('.trial', '€9.99');
+        $this->assertSelectorTextNotContains('.trial', 'free month');
+        $this->client->submit($crawler->filter('form[action="/trial/start"]')->form());
+        $p = $this->lastCheckout();
+        $this->assertSame('7', $p['subscription_data']['trial_period_days']);
+        $this->assertArrayNotHasKey('discounts', $p);
+        $this->assertSame('1999', $p['line_items'][0]['price_data']['unit_amount']);
+
+        // Kept for the rest of the visit: the quiz card and the front page say the same.
+        $this->client->request('GET', '/quiz/');
+        preg_match('/window\.ZQ_CONFIG = (\{.*?\});/s', $this->client->getResponse()->getContent(), $m);
+        $trial = json_decode($m[1], true)['trial'];
+        $this->assertSame('Start free trial', $trial['start']);
+        $this->assertSame('7 days free', $trial['badge']);
+        $this->assertStringContainsString('Free for 7 days, then €19.99 a month.', $trial['terms']);
+
+        // ?offer=deal: the first month at the coupon price.
+        $this->client->request('GET', '/trial?offer=deal');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start for €9.99');
+        $this->client->request('GET', '/trial?offer=trial');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start free trial');
+        // ?offer=default: back to the address's own offer (here the deal).
+        $this->client->request('GET', '/trial?offer=default');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start for €9.99');
+        $this->client->request('GET', '/trial');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start for €9.99');
+    }
+
+    /** FREE_TRIAL_HOSTS: app.myzenoo.com has the 7-day trial by default, the other addresses the deal; a link still switches. */
+    public function testAnAddressCanHaveTheFreeTrialByDefault(): void
+    {
+        $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
+        $_SERVER['SUBSCRIPTION_PRICE_USD'] = $_ENV['SUBSCRIPTION_PRICE_USD'] = '19.99';
+        $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $_SERVER['SUBSCRIPTION_COUPON_ID_USD'] = $_ENV['SUBSCRIPTION_COUPON_ID_USD'] = 'BLACKFRIDAYUSD';
+        $_SERVER['FREE_TRIAL_HOSTS'] = $_ENV['FREE_TRIAL_HOSTS'] = 'app.myzenoo.com';
+        $this->client->setServerParameter('HTTP_HOST', 'app.myzenoo.com');
+        $user = $this->member();
+
+        $crawler = $this->client->request('GET', '/trial?usd');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start free trial');
+        $this->assertSelectorTextContains('.plan-opt__ribbon', '7 days free');
+        $this->assertSelectorTextContains('.plan-opt', '$19.99');
+        $this->client->submit($crawler->filter('form[action="/trial/start"]')->form());
+        $p = $this->lastCheckout();
+        $this->assertSame('7', $p['subscription_data']['trial_period_days']);
+        $this->assertArrayNotHasKey('discounts', $p);
+        $this->assertSame('usd', $p['line_items'][0]['price_data']['currency']);
+
+        $this->client->request('GET', '/trial?offer=deal');
+        $this->assertSelectorTextContains('.trial-head__cta', 'Start for $9.99');
+
+        // Another address keeps the deal.
+        $this->client->setServerParameter('HTTP_HOST', 'app.zenoo.lt');
+        $this->client->getCookieJar()->clear();
+        $this->client->loginUser($user);
+        $this->client->request('GET', '/trial');
+        $this->assertSelectorTextContains('.trial-head__cta', '9,99');
     }
 }

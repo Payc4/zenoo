@@ -2,7 +2,7 @@
 
 {# The paywall (TrialController::index): the Bowl Score is free, the rest opens with the free trial.
    Layout: what's inside (first screen on a phone) → Now/Goal → chart → plan → reviews → plan → FAQ. #}
-{% block title %}{{ mode == 'trial' ? 'Start your free month'|trans : 'Start your ZENOO plan'|trans }} · ZENOO{% endblock %}
+{% block title %}{{ mode == 'trial' ? 'Start your free trial'|trans : 'Start your ZENOO plan'|trans }} · ZENOO{% endblock %}
 {% block importmap %}{{ importmap(['app', 'dashboard']) }}{% endblock %}
 
 {% set subLabels = {protein: 'Protein', carbs: 'Carb load', freshness: 'Freshness', body: 'Body shape', activity: 'Activity', signals: 'Bowl signals', routine: 'Portions & routine'} %}
@@ -13,17 +13,17 @@
 <section class="today-head trial-head">
   <div class="wrap">
     {% if dog %}
-      <h1>{{ lapsed ? 'Your free month has ended'|trans : 'Your plan for %dog% is ready'|trans({'%dog%': dog.name}) }}</h1>
+      <h1>{{ lapsed ? 'Your free trial has ended'|trans : 'Your plan for %dog% is ready'|trans({'%dog%': dog.name}) }}</h1>
       <div class="today-score">
         <span class="today-score__ring" style="--p: {{ dog.bowlScore }}"><span>{{ dog.bowlScore }}</span></span>
         <span><strong>{{ 'Bowl Score'|trans }}{% if dog.get('score_title') %}: {{ dog_text(dog, 'score_title')|lower }}{% endif %}</strong></span>
       </div>
     {% else %}
-      <h1>{{ lapsed ? 'Your free month has ended'|trans : (mode == 'trial' ? 'Start your free month'|trans : 'Start your ZENOO plan'|trans) }}</h1>
+      <h1>{{ lapsed ? 'Your free trial has ended'|trans : (mode == 'trial' ? 'Start your free trial'|trans : 'Start your ZENOO plan'|trans) }}</h1>
     {% endif %}
 
     {# On top of the Bowl Score: what opens with the plan, on the first screen. #}
-    <p class="trial-inside__kicker">{{ mode == 'trial' ? 'With the free month you get'|trans : 'With the plan you get'|trans }}</p>
+    <p class="trial-inside__kicker">{{ mode == 'trial' ? 'With the free trial you get'|trans : 'With the plan you get'|trans }}</p>
     <ul class="trial-inside">
       <li><span class="trial-inside__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <span><strong>{{ 'Personal AI coach built with vets'|trans }}</strong>{{ 'Ask anything about %dog%’s food and health, any time.'|trans({'%dog%': dog ? dog.name : 'your dog'|trans}) }}</span></li>
@@ -111,7 +111,7 @@
       <ol class="trial-locked__list" aria-hidden="true">
         {% for i in 1..3 %}<li><span class="trial-locked__n">{{ i }}</span><span class="trial-locked__blur">{{ ['Weigh the food for two weeks and adjust by ten percent', 'Count treats into the daily amount', 'Change one thing in the bowl and watch the stool'][i - 1]|trans }}</span></li>{% endfor %}
       </ol>
-      <p class="trial-locked__note">🔒 {{ mode == 'trial' ? 'Your recommendations, daily plan and lessons open with the free month.'|trans : (lapsed ? 'Your recommendations, daily plan and lessons open again with the plan.'|trans : 'Your recommendations, daily plan and lessons open when your plan starts.'|trans) }}</p>
+      <p class="trial-locked__note">🔒 {{ mode == 'trial' ? 'Your recommendations, daily plan and lessons open with the free trial.'|trans : (lapsed ? 'Your recommendations, daily plan and lessons open again with the plan.'|trans : 'Your recommendations, daily plan and lessons open when your plan starts.'|trans) }}</p>
     </section>
   {% endif %}
 
@@ -141,11 +141,11 @@
       <summary>{{ 'When will I be charged?'|trans }}</summary>
       <p>{% if mode == 'intro' %}{{ 'Today you pay %intro% for the first month, half the usual price. From %date% it’s %price% a month. Prices include VAT.'|trans({'%intro%': intro, '%price%': price, '%date%': firstCharge}) }}
         {% elseif mode == 'paid' %}{{ price ? 'Today, when you start the plan, and then every month. %price% a month, VAT included.'|trans({'%price%': price}) : 'Today, when you start the plan, and then every month.'|trans }}
-        {% else %}{{ price ? 'Nothing is charged today. The first %price% is charged on %date%, when the free month ends, and then every month. The price includes VAT.'|trans({'%price%': price, '%date%': firstCharge}) : 'Nothing is charged during the free month; the plan is monthly after that.'|trans }}{% endif %}</p>
+        {% else %}{{ price ? 'Nothing is charged today. The first %price% is charged on %date%, when the free trial ends, and then every month. The price includes VAT.'|trans({'%price%': price, '%date%': firstCharge}) : 'Nothing is charged during the free trial; the plan is monthly after that.'|trans }}{% endif %}</p>
     </details>
     <details class="faq">
       <summary>{{ 'How do I cancel?'|trans }}</summary>
-      <p>{{ mode == 'trial' ? 'Any time: in your account, open ZENOO plan → Manage billing. If you cancel during the free month, you’re never charged.'|trans : 'Any time: in your account, open ZENOO plan → Manage billing.'|trans }}</p>
+      <p>{{ mode == 'trial' ? 'Any time: in your account, open ZENOO plan → Manage billing. If you cancel during the free trial, you’re never charged.'|trans : 'Any time: in your account, open ZENOO plan → Manage billing.'|trans }}</p>
     </details>
     <details class="faq">
       <summary>{{ 'Is the coach a vet?'|trans }}</summary>
