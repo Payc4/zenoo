@@ -563,4 +563,38 @@ final class TrialTest extends AppTestCase
         $this->client->request('GET', '/trial');
         $this->assertSelectorTextContains('.trial-head__cta', '9,99');
     }
+
+    /** The influencer link (?offer=30d): 30 free days, then 9.99 every month, on a first plan only. */
+    public function testTheInfluencerLink(): void
+    {
+        $_SERVER['SUBSCRIPTION_PRICE_EUR'] = $_ENV['SUBSCRIPTION_PRICE_EUR'] = '19.99';
+        $_SERVER['SUBSCRIPTION_COUPON_ID'] = $_ENV['SUBSCRIPTION_COUPON_ID'] = 'BLACKFRIDAY';
+        $user = $this->member();
+
+        $crawler = $this->client->request('GET', '/trial?lang=lt&offer=30d');
+        $this->assertSelectorTextContains('.plan-opt__ribbon', '30 d. nemokamai');
+        $this->assertSelectorTextContains('.plan-opt__deal s', '19,99');
+        $this->assertSelectorTextContains('.plan-opt__deal b', '9,99');
+        $this->assertSelectorTextContains('.plan-note', '9,99');
+        $this->assertSelectorTextNotContains('.plan-note', '19,99');
+        $this->client->submit($crawler->filter('form[action="/trial/start"]')->form());
+        $p = $this->lastCheckout();
+        $this->assertSame('30', $p['subscription_data']['trial_period_days']);
+        $this->assertSame('999', $p['line_items'][0]['price_data']['unit_amount']);
+        $this->assertSame('eur', $p['line_items'][0]['price_data']['currency']);
+        $this->assertSame('month', $p['line_items'][0]['price_data']['recurring']['interval']);
+        $this->assertSame('30d', $p['metadata']['offer']);
+        $this->assertArrayNotHasKey('discounts', $p);
+        $this->assertArrayNotHasKey('allow_promotion_codes', $p);
+
+        // Someone who had a plan before pays the full price, with no free days.
+        $user = $this->em->getRepository(\App\Entity\User::class)->find($user->getId());
+        $user->setSubscription('canceled', 'sub_old', 'cus_old', new \DateTimeImmutable('-1 day'));
+        $this->em->flush();
+        $crawler = $this->client->request('GET', '/trial?lang=lt&offer=30d');
+        $this->client->submit($crawler->filter('form[action="/trial/start"]')->form());
+        $p = $this->lastCheckout();
+        $this->assertArrayNotHasKey('trial_period_days', $p['subscription_data']);
+        $this->assertSame('1999', $p['line_items'][0]['price_data']['unit_amount']);
+    }
 }

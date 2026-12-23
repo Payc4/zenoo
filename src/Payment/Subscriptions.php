@@ -37,6 +37,10 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  * (comma-separated, e.g. "app.myzenoo.com") have the free trial and the others the deal; with no
  * coupon set at all, the free month (TRIAL_DAYS).
  *
+ * The influencer link (?offer=30d): a first plan starts with PARTNER_DAYS free days, then costs
+ * PARTNER_PRICE every month for as long as it runs. It is a price of its own on the same Stripe
+ * product, not a coupon, so nothing needs setting up in Stripe and it can't run out after one month.
+ *
  * US dollars (a ?usd link, App\Payment\Currency): SUBSCRIPTION_PRICE_ID_USD, a USD Stripe Price, if
  * set; otherwise an inline monthly price of SUBSCRIPTION_PRICE_USD (default 9.99) on the same Stripe
  * product as the euro price. Like the euro price it is the final price, any tax included. A USD
@@ -45,6 +49,9 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 final class Subscriptions
 {
     public const TRIAL_DAYS = 30;
+    /** The influencer link (?offer=30d): free days, then this much a month (euros or dollars). */
+    public const PARTNER_DAYS = 30;
+    public const PARTNER_PRICE = 9.99;
 
     public function __construct(
         private readonly StripeClient $stripe,
@@ -101,6 +108,9 @@ final class Subscriptions
     /** How many free days a first plan starts with: FREE_TRIAL_DAYS with the free trial, otherwise the free month. */
     public function trialDays(): int
     {
+        if ($this->isPartner()) {
+            return self::PARTNER_DAYS;
+        }
         if (!$this->isFreeTrial()) {
             return self::TRIAL_DAYS;
         }
@@ -109,13 +119,19 @@ final class Subscriptions
         return $days > 0 && $days <= 90 ? $days : 7;
     }
 
-    /** Whether this visit has the free trial: its link chose it (?offer=trial), or it chose nothing and the address is one of FREE_TRIAL_HOSTS. */
+    /** Whether this visit came from an influencer's link (?offer=30d). */
+    private function isPartner(): bool
+    {
+        return Offer::of($this->requests?->getMainRequest()) === Offer::PARTNER;
+    }
+
+    /** Whether this visit has a free trial: its link chose one (?offer=trial, ?offer=30d), or it chose nothing and the address is one of FREE_TRIAL_HOSTS. */
     private function isFreeTrial(): bool
     {
         $request = $this->requests?->getMainRequest();
         $chosen = Offer::of($request);
         if ($chosen !== null) {
-            return $chosen === Offer::TRIAL;
+            return $chosen !== Offer::DEAL;
         }
         $host = strtolower((string) $request?->getHost());
         if ($host === '') {
@@ -155,18 +171,23 @@ final class Subscriptions
      * Everything the pages say about the offer for this person:
      * mode "intro" (first month at the coupon price), "trial" (free days: trialDays()) or "paid" (full price now).
      *
-     * @return array{mode: string, price: ?string, perDay: ?string, intro: ?string, introPerDay: ?string, days: int, next: \DateTimeImmutable, badge: bool}
+     * @return array{mode: string, price: ?string, perDay: ?string, intro: ?string, introPerDay: ?string, days: int, next: \DateTimeImmutable, badge: bool, fullPrice: ?string}
      */
     public function offer(?User $user, string $currency, string $locale): array
     {
         $mode = $this->introDeal($user, $currency) ? 'intro' : (!$this->hasIntroCoupon() && !$this->trialUsed($user) ? 'trial' : 'paid');
         $intro = $mode === 'intro' ? $this->introPrice($currency) : null;
         $now = new \DateTimeImmutable();
+        $full = $this->priceLabel($currency, $locale);
+        // The influencer link's lower monthly price, on a first plan only.
+        $partner = $mode === 'trial' && $this->isPartner();
 
         return [
             'mode' => $mode,
-            'price' => $this->priceLabel($currency, $locale),
-            'perDay' => $this->perDayLabel($currency, $locale),
+            'price' => $partner ? Currency::format(self::PARTNER_PRICE, $currency, $locale) : $full,
+            'perDay' => $partner ? Currency::format(round(self::PARTNER_PRICE / 30, 2), $currency, $locale) : $this->perDayLabel($currency, $locale),
+            // The usual price, crossed out next to a lower one; null when there's nothing to compare.
+            'fullPrice' => $partner && ($this->monthlyPrice($currency) ?? 0) > self::PARTNER_PRICE ? $full : null,
             'intro' => $intro === null ? null : Currency::format($intro, $currency, $locale),
             'introPerDay' => $intro === null ? null : Currency::format(round($intro / 30, 2), $currency, $locale),
             'days' => $this->trialDays(),
@@ -252,7 +273,11 @@ final class Subscriptions
                 'product_data' => ['name' => 'ZENOO app'],
                 'tax_behavior' => 'inclusive', // €9.99 is the final price, VAT included
             ]]);
-        $metadata = array_filter(['user_id' => $user?->getId(), 'quiz' => $submissionToken, 'locale' => $locale, 'currency' => $currency], fn ($v) => $v !== null && $v !== '');
+        $partner = $this->isPartner() && !$this->trialUsed($user);
+        if ($partner) {
+            $item = $this->inlineItem($currency, self::PARTNER_PRICE);
+        }
+        $metadata = array_filter(['user_id' => $user?->getId(), 'quiz' => $submissionToken, 'locale' => $locale, 'currency' => $currency, 'offer' => $partner ? Offer::PARTNER : null], fn ($v) => $v !== null && $v !== '');
         $params = [
             'mode' => 'subscription',
             'line_items' => [$item],
@@ -269,6 +294,9 @@ final class Subscriptions
             // Stripe takes either a discount or the promotion-code box, not both.
             $params['discounts'] = [['coupon' => $this->couponIdFor($currency)]];
             unset($params['allow_promotion_codes']);
+        }
+        if ($partner) {
+            unset($params['allow_promotion_codes']); // already half price: no code on top
         }
         $taxRate = trim((string) $this->taxRateId);
         if ($taxRate !== '') {
@@ -297,6 +325,13 @@ final class Subscriptions
         if (($id = trim((string) $this->priceIdUsd)) !== '') {
             return ['price' => $id, 'quantity' => 1];
         }
+
+        return $this->inlineItem(Currency::USD, $this->monthlyPrice(Currency::USD) ?? 9.99);
+    }
+
+    /** A monthly price of this amount on the euro price's Stripe product (final price, any tax included). */
+    private function inlineItem(string $currency, float $amount): array
+    {
         $product = null;
         if (($eurId = trim((string) $this->priceId)) !== '') {
             try {
@@ -308,8 +343,8 @@ final class Subscriptions
         }
 
         return ['quantity' => 1, 'price_data' => [
-            'currency' => 'usd',
-            'unit_amount' => (int) round(($this->monthlyPrice(Currency::USD) ?? 9.99) * 100),
+            'currency' => $currency,
+            'unit_amount' => (int) round($amount * 100),
             'recurring' => ['interval' => 'month'],
             'tax_behavior' => 'inclusive', // $9.99 is the final price, as €9.99 is
         ] + (\is_string($product) && $product !== '' ? ['product' => $product] : ['product_data' => ['name' => 'ZENOO app']])];

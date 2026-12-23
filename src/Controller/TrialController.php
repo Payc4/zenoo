@@ -111,6 +111,7 @@ final class TrialController extends AbstractController
             'price' => $offer['price'],
             'perDay' => $offer['mode'] === 'intro' ? $offer['introPerDay'] : $offer['perDay'],
             'intro' => $offer['intro'],
+            'fullPrice' => $offer['fullPrice'],
             'firstCharge' => $date->format($offer['next']),
             'badge' => $offer['badge'],
             'days' => $offer['days'],

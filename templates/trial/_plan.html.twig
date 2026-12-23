@@ -12,6 +12,7 @@
         {% if mode == 'intro' %}
           <span class="plan-opt__deal"><s>{{ price }}</s> <b>{{ 'First month %price%'|trans({'%price%': intro}) }}</b></span>
           <span>{{ 'Then %price% a month'|trans({'%price%': price}) }}</span>
+        {% elseif fullPrice %}<span class="plan-opt__deal"><s>{{ fullPrice }}</s> <b>{{ 'Then %price% a month'|trans({'%price%': price}) }}</b></span>
         {% elseif price %}<span>{{ mode == 'paid' ? '%price% a month'|trans({'%price%': price}) : 'Then %price% a month'|trans({'%price%': price}) }}</span>{% endif %}
       </span>
       {% if perDay %}<span class="plan-opt__price"><strong>{{ perDay }}</strong><span>{{ 'per day'|trans }}</span></span>{% endif %}

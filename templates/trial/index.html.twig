@@ -7,7 +7,7 @@
 
 {% set subLabels = {protein: 'Protein', carbs: 'Carb load', freshness: 'Freshness', body: 'Body shape', activity: 'Activity', signals: 'Bowl signals', routine: 'Portions & routine'} %}
 {% set goal = dog ? max(80, dog.bowlScore) : 80 %}
-{% set plan = {dog: dog, mode: mode, intro: intro, badge: badge, days: days, price: price, perDay: perDay, firstCharge: firstCharge, cards: cards} %}
+{% set plan = {dog: dog, mode: mode, intro: intro, badge: badge, days: days, price: price, fullPrice: fullPrice, perDay: perDay, firstCharge: firstCharge, cards: cards} %}
 
 {% block body %}
 <section class="today-head trial-head">

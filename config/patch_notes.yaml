@@ -1,5 +1,9 @@
 # The public "What's new" page (/whats-new, App\Controller\PatchNotesController), newest first.
 # One entry per release: date (YYYY-MM-DD), title, items (plain English, one change each).
+- date: '2026-12-23'
+  title: 'A link for influencers'
+  items:
+    - '?offer=30d gives an influencer’s followers 30 free days, then half price: €9.99 every month instead of €19.99. It is for a first plan only, and promotion codes can’t be added on top.'
 - date: '2026-12-22'
   title: '7-day free trial, and offers chosen by link'
   items:

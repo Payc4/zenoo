@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  *   ?offer=deal     the intro deal: first month at the coupon price (SUBSCRIPTION_COUPON_ID), then full price
  *   ?offer=trial    a free trial: FREE_TRIAL_DAYS free days (default 7), then full price
+ *   ?offer=30d      the influencer link: 30 free days, then half price (€9.99) every month
  *   ?offer=default  back to the address's own offer
  *
  * The choice is kept in the zn_offer cookie for 90 days (OfferSubscriber), like ?usd for the currency,
@@ -21,7 +22,9 @@ final class Offer
     public const COOKIE = 'zn_offer';
     public const DEAL = 'deal';
     public const TRIAL = 'trial';
-    public const ALL = [self::DEAL, self::TRIAL];
+    /** For influencers' followers. The name is neutral because followers see it in the link. */
+    public const PARTNER = '30d';
+    public const ALL = [self::DEAL, self::TRIAL, self::PARTNER];
     /** Clears the choice. */
     public const DEFAULT = 'default';
 
